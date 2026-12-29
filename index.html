@@ -2269,7 +2269,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 @media (max-width: 350px) { .tiles { gap: 6px; } }
 @media (max-width: 310px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tile { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 104px; padding: 6px 4px 7px; border: 2.5px solid var(--ink); border-radius: 17px; background: #FFFDF7; box-shadow: 0 2.5px 0 var(--ink); color: var(--ink); font: 800 12px/1.15 var(--font-storybook); text-align: center; cursor: pointer; touch-action: manipulation; }
+.tile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 2px; min-height: 104px; padding: 6px 4px 7px; border: 2.5px solid var(--ink); border-radius: 17px; background: #FFFDF7; box-shadow: 0 2.5px 0 var(--ink); color: var(--ink); font: 800 12px/1.15 var(--font-storybook); text-align: center; cursor: pointer; touch-action: manipulation; }
 .tile:active { transform: translateY(2px); box-shadow: 0 .5px 0 var(--ink); }
 .tile canvas { display: block; }
 .tile .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 27px; align-content: center; }
@@ -2301,6 +2301,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .luck i.is-off { filter: grayscale(1); opacity: .32; }
 .tiles.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 350px) { .tiles.is-four { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 660px) { .is-wide [data-view="room"] .tiles.is-four { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 #place[data-view="rail"] #place-pane { top: 0; padding-top: calc(max(var(--safe-top), 6px) + 62px); background: linear-gradient(180deg, #7A4A2B, #5E3720); color: #FFF1D2; }
 #place[data-view="rail"]::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(max(var(--safe-top), 6px) + 62px); background: linear-gradient(180deg, #7A4A2B 78%, rgba(122, 74, 43, 0)); pointer-events: none; }
 .has-dev #place[data-view="rail"] #place-pane > p:first-child { padding-right: 50px; }
@@ -3011,7 +3012,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.1.4", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.1.5", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -22046,7 +22047,12 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         cam.x = was.x; cam.y = was.y;
         return to;
       },
-      home: () => ({ x: clamp(-80 * k + (W - 390 * k) / 2, Math.min(0, W - w), 0), y: Math.min(0, H - h) * 0.3 }),
+      home(foot) {
+        const r = BAF.FarmArt.reach('farmhouse', s ? s.fh : 1), low = Math.min(0, H - h);
+        const top = view.y + (K.sy(F.HOUSE[0], F.HOUSE[1]) + r.y - MIDDLE) * view.s;
+        const y = Math.max(H - (foot || 0) - 6 - (top + r.h * view.s), 16 - top);
+        return { x: clamp(-80 * k + (W - 390 * k) / 2, Math.min(0, W - w), 0), y: clamp(Math.min(low * 0.3, y), low, 0) };
+      },
       draw(t, live) {
         if (!s || !W) return;
         const lv = s.lv;
@@ -22074,7 +22080,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         had = { all, parts };
         const cx = Math.round(cam.x * dpr) / dpr, cy = Math.round(cam.y * dpr) / dpr;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
-        if (h + cy < H) { ctx.fillStyle = s.night ? '#38558A' : '#79BC58'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+        if (h + cy < H) {
+          ctx.fillStyle = s.fh < 4 ? (s.night ? '#365F49' : '#74B455') : s.night ? '#38634C' : '#79BC58';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
         ctx.drawImage(base, Math.round(cx * dpr), Math.round(cy * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         F.live(ctx, s.fh, { s: view.s, x: view.x + cx, y: view.y + cy }, t, Object.assign({ night: s.night, lv, date: BAF.Clock.date() }, live));
@@ -22103,7 +22112,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const farm = () => Store.raw().farm;
   let on = false, away = false, raf = 0, lastTick = 0, lastDraw = 0;
-  let opening = null;
+  let rest = null;
   let pic = null, hot = null;
   let spare = 0;
   let night = null;
@@ -22428,6 +22437,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (ev.detail && performance.now() < quietUntil) return;
     act(b.dataset.act, /^\d+$/.test(b.dataset.arg) ? Number(b.dataset.arg) : b.dataset.arg);
   }
+  function atRest() { return rest = pic.home(document.querySelector('.farm-foot').offsetHeight); }
   function lookAt(p, ms) {
     const { W, H } = pic.size, top = 70;
     glide(pic.aim(p[0], p[1], W / 2, spare ? top + (H - spare - top) * 0.56 : H * 0.46, spare), ms);
@@ -22513,6 +22523,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     });
     if (farm().fh >= 10 && isNight() && !calm.matches) { const c = pic.ctx; c.save(); A.fireworks(c, pic.size.W, pic.size.H * 0.44, t); c.restore(); }
   }
+  function paint() {
+    lastDraw = performance.now();
+    if (BAF.Rooms.isOpen()) BAF.Rooms.frame(lastDraw / 1000); else draw(lastDraw / 1000);
+  }
   let faceKey = '';
   function showFaces() {
     const home = Farm.home(), plan = Farm.plan('farmhouse');
@@ -22589,12 +22603,12 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     const movers = big.map((n) => n.mover).filter(Boolean);
     movers.forEach((f) => { delete crew[f]; });
     BAF.Guide.bigNews(last, movers, () => {
-      pic.cam = Object.assign(pic.cam, pic.home());
+      Object.assign(pic.cam, atRest());
       movers.forEach((f, i) => { place(f, [6.35, 18.6 + i * 0.7]); const g = Farm.gear(Farm.wearing(f)); crew[f].hat = g.hatId; crew[f].fit = g.outfitId; crew[f].job = Farm.jobOf(f); crew[f].was = crew[f].job + asleep(); });
       if (movers.length) {
         lookAt(origin([6.35, 13]), 1);
         const at = { x: pic.cam.x, y: pic.cam.y };
-        window.setTimeout(() => { if (clear() && !press && !camTo && Math.abs(pic.cam.x - at.x) < 40) glide(pic.home(), 700); }, 2600);
+        window.setTimeout(() => { if (clear() && !press && !camTo && Math.abs(pic.cam.x - at.x) < 40) glide(atRest(), 700); }, 2600);
       } else slideHot();
       for (let i = 0; i < 6; i++) puffs.push({ x: 4.6 + i * 0.75, y: 8.6 - (i % 2) * 1.6, s: 1.5, t: secs() });
       refresh();
@@ -22650,18 +22664,19 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   }
   function layout() {
     const st = $('stage');
-    if (!pic || !shape()) return;
+    if (!pic || !shape()) return false;
     const sky = $('topbar').offsetHeight || 60, cam = pic.cam;
-    const still = !opening || (cam.x === opening.x && cam.y === opening.y);
+    if (camTo && (pic.size.W !== st.clientWidth || pic.size.H !== st.clientHeight)) { cam.x = camTo.x; cam.y = camTo.y; camTo = null; }
+    const still = !rest || Math.hypot(cam.x - rest.x, cam.y - rest.y) < 1;
     pic.show(state());
-    if (!pic.resize(st.clientWidth, st.clientHeight, sky)) return;
-    if (still) Object.assign(cam, pic.home());
+    if (!pic.resize(st.clientWidth, st.clientHeight, sky)) return false;
+    if (still) Object.assign(cam, atRest());
     pic.hold(spare);
-    if (still) opening = { x: cam.x, y: cam.y };
     slideHot();
     placeHot();
     lastDraw = 0;
     BAF.Rooms.layout();
+    return true;
   }
   const clear = () => on && !away && !BAF.Rooms.isOpen() && !BAF.Sheets.isOpen() && !BAF.Guide.busy() && !UI.isCovered();
   let ready = false;
@@ -22688,7 +22703,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     $('btn-climb').addEventListener('click', () => { if (clear()) UI.climb(); });
     $('farm-next').addEventListener('click', () => { if (todo && todo.go) { Audio.unlock(); todo.go(); refresh(); } });
     $('btn-back').addEventListener('click', () => BAF.Rooms.back());
-    window.addEventListener('resize', () => { shape(); if (on) layout(); });
+    window.addEventListener('resize', () => { shape(); if (on && layout()) paint(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && on) tick(); });
   }
   BAF.Home = {
@@ -22705,6 +22720,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       UI.syncPurse();
       BAF.Guide.begin();
       refresh();
+      paint();
       lastTick = performance.now();
       if (!raf) raf = window.requestAnimationFrame(loop);
       window.setTimeout(news, 350);
@@ -27243,7 +27259,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         }
       });
     }
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      if (mode !== 'title') render();
+    });
     window.addEventListener('orientationchange', () => {
       setTimeout(resizeCanvas, 80);
       if (isTilting()) stepAway();

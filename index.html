@@ -1661,6 +1661,7 @@ html, body {
 #recap-gain.is-none { color: var(--ink-soft); font-size: 12px; }
 .mission-bar { position: relative; flex: 1 1 auto; height: 17px; border: 2px solid var(--ink); border-radius: 999px; background: #EFE3CB; overflow: hidden; }
 @media (max-width: 350px) { .mission-bar b { display: none; } }
+@media (max-width: 310px) { .recap-xp-line { white-space: normal; } }
 .mission-bar div { height: 100%; background: #9ADE86; transform-origin: 0 50%; }
 .mission-bar span {
   position: absolute;
@@ -2143,7 +2144,8 @@ html, body {
 #place-title { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.05; color: #FFFDF5; text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink), 1.5px 1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink); }
 .is-indoors #btn-back { display: inline-flex; }
 .is-indoors #btn-settings { display: none; }
-.is-indoors #place[data-view="rail"] ~ #topbar .purse { display: none; }
+.is-indoors #place[data-view="rail"] ~ #topbar .purse,
+.is-indoors #place[data-view="barn"] ~ #topbar #purse-coins { display: none; }
 @media (max-width: 350px) { #topbar { gap: 5px; } #topbar .purse { gap: 5px; } #topbar .sb-pill { font-size: 14px; padding: 5px 9px 5px 7px; } #place-title { font-size: 16px; } }
 #farm-faces { position: absolute; z-index: 6; left: calc(var(--safe-left) + 10px); top: calc(max(var(--safe-top), 6px) + 54px); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
 #farm-faces > * { position: relative; pointer-events: auto; width: 42px; height: 42px; padding: 0; border: 2.5px solid var(--ink); border-radius: 50%; background: #DDF1FB; box-shadow: 0 2.5px 0 var(--ink); }
@@ -2265,6 +2267,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .wearing.is-idle { background: #EFE5D2; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 @media (max-width: 350px) { .tiles { gap: 6px; } }
+@media (max-width: 310px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tile { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 104px; padding: 6px 4px 7px; border: 2.5px solid var(--ink); border-radius: 17px; background: #FFFDF7; box-shadow: 0 2.5px 0 var(--ink); color: var(--ink); font: 800 12px/1.15 var(--font-storybook); text-align: center; cursor: pointer; touch-action: manipulation; }
 .tile:active { transform: translateY(2px); box-shadow: 0 .5px 0 var(--ink); }
 .tile canvas { display: block; }
@@ -2315,6 +2318,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .lane .place { flex: 0 0 auto; width: 27px; font-size: 19px; font-weight: 900; text-align: center; }
 @media (max-width: 350px) { .lane { gap: 7px; } .lane canvas { width: 62px; height: 52px; } .lane .place { width: 20px; } }
 .lane .m { margin-left: auto; font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 310px) { .lane { flex-wrap: wrap; row-gap: 0; } .lane canvas { display: none; } .lane > span:nth-of-type(2) { flex: 1 1 0; min-width: 0; } }
 #friends-page .page-card, #howto-page .page-card { background: linear-gradient(180deg, #FFFDF5, #E6F3FB); }
 .how { display: flex; gap: 11px; align-items: flex-start; padding: 9px 2px; text-align: left; }
 .how + .how { border-top: 2px dashed rgba(74, 46, 27, .2); }
@@ -2350,7 +2354,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .dev-head { display: flex; align-items: center; gap: 9px; padding: 10px 10px 7px 15px; }
 .dev-head b { font-size: 17px; font-weight: 900; }
 .dev-head span { flex: 1 1 auto; font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--ink-soft); }
-.dev-head .sb-icon-btn { width: 36px; height: 36px; border-radius: 13px; }
+.dev-head .sb-icon-btn { flex: none; width: 36px; height: 36px; border-radius: 13px; }
 .dev-tabs { flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 12px 10px; }
 .dev-tabs button { min-height: 34px; padding: 7px 4px 8px; border: 2.2px solid var(--ink); border-radius: 99px; background: #FFFDF5; color: var(--ink); font: 900 13.5px/1 var(--font-storybook); cursor: pointer; touch-action: manipulation; }
 .dev-tabs button[aria-selected="true"] { background: #6A4B9A; color: #FFFDF5; }
@@ -3006,7 +3010,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.1.2", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.1.3", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -15242,7 +15246,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     });
     out.shelf = {};
     GOODS.forEach(function (g) { out.shelf[g] = whole(o.shelf && o.shelf[g], 9999); });
-    out.orders = list(o.orders).slice(0, 5).map(function (r) {
+    out.orders = list(o.orders).slice(0, places(out)).map(function (r) {
       r = r || {};
       var note = BAF.Notes.get(r.note);
       var base = { from: whole(r.from), at: whole(r.at) };
@@ -15281,8 +15285,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     }).map(function (b) {
       return { what: b.what, i: whole(b.i), to: whole(b.to), who: b.who, from: whole(b.from), at: whole(b.at) };
     });
-    out.news = list(o.news).slice(-12).filter(function (n) { return n && MOST[n.what]; }).map(function (n) {
-      return { what: n.what, i: whole(n.i, 11), to: whole(n.to, 10), who: R.NAME[n.who] ? n.who : '', mover: R.NAME[n.mover] ? n.mover : '' };
+    out.news = list(o.news).slice(-12).filter(function (n) { return n && MOST[n.what] >= n.to && whole(n.to); }).map(function (n) {
+      return { what: n.what, i: whole(n.i, 11), to: whole(n.to), who: R.WHO.indexOf(n.who) !== -1 ? n.who : '', mover: R.WHO.indexOf(n.mover) !== -1 ? n.mover : '' };
     });
     return out;
   }
@@ -15523,7 +15527,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     save();
     return { things: things, won: won };
   }
-  function slots() { var s = F(); return s.post ? R.post.orders[s.post] : (s.fh >= R.stall.from ? R.stall.orders : 0); }
+  function places(s) { return s.post ? R.post.orders[s.post] : (s.fh >= R.stall.from ? R.stall.orders : 0); }
+  function slots() { return places(F()); }
   function orderWorth() { var s = F(); return s.post ? R.post.worth[s.post] : R.stall.worth; }
   function orderMins() { return (F().post ? R.post.mins2 : R.stall.mins2) / bonus('guard'); }
   function newOrder(k) {
@@ -16016,7 +16021,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function whole(v, max) {
     var n = Math.floor(Number(v) || 0);
     if (!(n > 0)) return 0;
-    return max !== undefined && n > max ? max : n;
+    return Math.min(n, max === undefined ? 1e15 : max);
   }
   function list(v) { return Array.isArray(v) ? v : []; }
   function items(slot, fid) { return ((slot === 'outfit' ? BAF.WARDROBE.outfits : BAF.WARDROBE.hats)[fid] || []).filter(function (it) { return it.id !== 'none'; }); }
@@ -16043,7 +16048,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     var s = {
       savedAt: whole(o.savedAt),
       turn: whole(o.turn),
-      shift: whole(o.shift),
+      shift: whole(o.shift, 3e12),
       dev: o.dev === undefined ? DEV_BUILD : o.dev === true,
       name: typeof o.name === 'string' ? o.name.replace(/[\u0000-\u001f<>]/g, '').slice(0, 16) : '',
       highScore: whole(o.highScore, 1e7),
@@ -19618,7 +19623,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     n = Math.max(0, Math.floor(Number(n) || 0));
     if (n < 1e6) return formatNum(n);
     var unit = n < 1e9 ? 1e6 : 1e9, places = n < unit * 10 ? 100 : n < unit * 100 ? 10 : 1;
-    return formatNum(n / unit) + String(Math.floor(n * places / unit) % places / places).slice(1) + (unit === 1e6 ? 'm' : 'bn');
+    return formatNum(n / unit) + String(Math.floor(n * places / unit) % places / places).slice(1) + (unit === 1e6 ? 'M' : 'B');
   }
   function drawFace(canvas, formId, size, gear) {
     var ctx = canvas && canvas.getContext('2d');
@@ -21827,13 +21832,14 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     el: 'days-page',
     enter: () => {
       const M = BAF.Missions, day = Storage.getDay(), f = M.flame(day.streak);
+      days.until = BAF.Clock.now() + day.left;
       $('day-flame').innerHTML = M.flameArt(day.streak);
       $('day-hero').classList.toggle('is-lit', day.done);
       $('day-title').textContent = day.streak ? many(day.streak, 'day') + ' in a row!' : (day.lost ? 'Light a new flame!' : 'Light your first flame!');
       $('day-note').textContent = day.done ? 'Lit for today. See you tomorrow!'
         : day.lost ? 'Your ' + day.lost + '-day flame went out. Can you beat it?'
         : day.saves ? '\u2602\uFE0F Your umbrella kept it dry. Climb today!'
-        : day.streak ? BAF.Clock.left(day.left) + ' left to climb today' : 'Climb 300m today to start a streak';
+        : day.streak ? BAF.Clock.left(Math.min(day.left, 86340000)) + ' left to climb today' : 'Climb 300m today to start a streak';
       $('day-best').textContent = 'Best: ' + many(day.best, 'day');
       $('day-umbrellas').textContent = '\u2602\uFE0F ' + many(day.umbrellas, 'umbrella');
       const week = $('day-row');
@@ -21920,6 +21926,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     UI.setOverlay(name, false);
     if (!stack.length && from && from.isConnected && from.focus && document.activeElement === document.body) from.focus({ preventScroll: true });
   }
+  function tick() { if (stack[stack.length - 1] === 'days' && BAF.Clock.now() >= days.until) days.enter(); }
   function on(id, fn) {
     $(id).addEventListener('click', (ev) => { ev.stopPropagation(); Audio.unlock(); fn(ev); });
   }
@@ -21929,7 +21936,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     UI.stopEvents(node);
     node.addEventListener('click', (ev) => { if (ev.target === node || (ev.target.closest && ev.target.closest('[data-close-page]'))) closeTop(); });
   });
-  BAF.Pages = { open, back: closeTop, current: () => stack.length ? stack[stack.length - 1] : null };
+  BAF.Pages = { open, back: closeTop, tick, current: () => stack.length ? stack[stack.length - 1] : null };
 })();
 </script>
 <script data-file="farm/picture.js">
@@ -22563,6 +22570,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (Farm.tick()) faceKey = '';
     if (BAF.Rooms.isOpen()) BAF.Rooms.tick(); else { refresh(); news(); }
     BAF.Sheets.tick();
+    BAF.Pages.tick();
     if (BAF.Dev && BAF.Dev.isOpen()) BAF.Dev.tick();
   }
   function loop() {

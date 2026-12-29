@@ -3142,7 +3142,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.2.1", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.3.0", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -3211,8 +3211,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   var LEVELS = [null,
     { name: 'The wreck', brings: 'Three patches, a barn and most of a roof.' },
     { name: 'A tarpaulin', brings: 'Pobble moves in and opens the Jam Kitchen.' },
-    { name: 'New thatch', brings: 'Pigeozzle moves in with the Pigeon Post, for bigger orders from London. There\u2019s a well to dig, too.' },
-    { name: 'A burrow next door', brings: 'Kwobble digs a room under the house, and there are bees to keep.' },
+    { name: 'New thatch', brings: 'Pigeozzle moves in with the Pigeon Post, for bigger orders from London. There\u2019s a well to dig, too, so patches give more.' },
+    { name: 'A burrow next door', brings: 'Kwobble digs a room under the house, and there are bees to keep, so patches grow faster.' },
     { name: 'A brick farmhouse', brings: 'Deer moves in to mind the gate, and Sunshine Blues can be planted.' },
     { name: 'Blueberry Manor', who: 'kiwi', brings: 'The hall, the store and the garden can be done up, and every piece adds 1% to what London pays.' },
     { name: 'Big Bob', who: 'pigeon', brings: 'A clock tower with a bell. Tap it, and every clock on the farm jumps an hour. There\u2019s a second well, too.' },
@@ -3249,13 +3249,13 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     ],
     patchesAt: [0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     patchCost: [0, 0, 0, 200, 400, 1000, 2500, 5000, 12000, 25000, 50000, 80000],
-    soil: { berries: [0, 0, 60, 300, 900, 2500, 6000, 12000, 22000, 40000, 70000], mins: [0, 0, 2, 20, 60, 180, 360, 720, 1080, 1440, 2160], gives: [0, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.5], maxAt: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+    soil: { berries: [0, 0, 60, 300, 900, 2500, 6000, 12000, 22000, 40000, 70000], mins: [0, 0, 2, 20, 60, 180, 360, 720, 1080, 1440, 2160], speed: [0, 1, 1.2, 1.2, 1.4, 1.4, 1.6, 1.6, 1.8, 1.8, 2], gives: [0, 1, 1, 1.3, 1.3, 1.6, 1.6, 2, 2, 2.5, 2.5], maxAt: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
     kitchen: { from: 2, coins: [0, 0, 60, 400, 8000, 35000], mins: [0, 0, 20, 180, 2160, 5760], maxAt: [0, 0, 1, 2, 3, 3, 4, 4, 5, 5, 5], pans: [0, 2, 4, 6, 8, 10] },
     post: { from: 3, coins: [0, 0, 120, 1200, 17000, 50000], mins: [0, 0, 30, 360, 2880, 7200], maxAt: [0, 0, 0, 1, 2, 3, 3, 4, 4, 5, 5], orders: [0, 2, 3, 4, 4, 5], worth: [0, 40, 90, 180, 350, 600], mins2: 30, more: 5 },
     local: { from: 2, orders: [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 3], worth: [0, 0, 25, 30, 40, 60, 90, 120, 160, 220, 300], mins2: 20 },
     tree: { from: 1, coins: [0, 0, 80, 1000, 14000, 45000], mins: [0, 0, 20, 240, 2160, 5760], maxAt: [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], berries: [0, 24, 40, 80, 160, 300], golden: [0, 20, 25, 30, 35, 40], more: [0, 0, 25, 50, 75, 100] },
-    wells: { at: [3, 7], coins: [0, 60, 3000, 12000], mins: [0, 30, 720, 2880], maxAt: [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3], reach: 2.6, gives: [0, 0.2, 0.5, 1] },
-    hives: { at: [4, 6, 8], coins: [0, 200, 6000, 24000], mins: [0, 60, 720, 2160], maxAt: [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3], reach: 3, gives: [0, 0.3, 0.75, 1.5] },
+    wells: { at: [3, 7], coins: [0, 60, 3000, 12000], mins: [0, 30, 720, 2880], maxAt: [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3], reach: 2.6, gives: [0, 0.25, 0.6, 1.2] },
+    hives: { at: [4, 6, 8], coins: [0, 200, 6000, 24000], mins: [0, 60, 720, 2160], maxAt: [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3], reach: 3, speed: [0, 0.25, 0.5, 0.75] },
     place: {
       patches: [[8.9, 8.9], [8.9, 11.3], [11.3, 8.9], [8.9, 13.7], [11.3, 13.7], [13.7, 8.9], [13.7, 11.3], [13.7, 13.7], [2.5, 13.7], [16.1, 8.9], [0.1, 13.7], [16.1, 13.7]],
       wells: [[11.55, 11.55], [16.35, 11.55]],
@@ -15604,7 +15604,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     });
     return best;
   }
-  function beside(i) { return 1 + R.wells.gives[near(i, 'wells')] + R.hives.gives[near(i, 'hives')]; }
+  function richness(i) { return R.soil.gives[F().patches[i].lv] * (1 + R.wells.gives[near(i, 'wells')]); }
+  function speed(i) { return R.soil.speed[F().patches[i].lv] * (1 + R.hives.speed[near(i, 'hives')]); }
   function helps(kind, k) {
     var b = R.place[kind][k];
     var size = kind === 'wells' ? 0.75 : 0.5;
@@ -15615,8 +15616,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   function isRipe(p) { return Boolean(p.crop) && p.at <= now(); }
   function yieldOf(i, crop) {
-    var p = F().patches[i];
-    var plain = R.crop(crop).berries * R.soil.gives[p.lv] * beside(i);
+    var plain = R.crop(crop).berries * richness(i);
     return { berries: Math.round(plain * bonus('gardener')), plain: Math.round(plain) };
   }
   function stage(i) {
@@ -15627,17 +15627,16 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   function crops() { return R.crops.filter(function (c) { return c.fh <= F().fh; }); }
   function bare() { return F().patches.filter(function (p) { return !p.crop; }).length; }
-  function cropMins(crop) { return !S().stats.picked && crop === R.crops[0] ? R.first.crop : crop.mins; }
+  function cropMins(crop, i) { return (!S().stats.picked && crop === R.crops[0] ? R.first.crop : crop.mins) / speed(i); }
   function plant(id, i) {
     var crop = R.crop(id);
     if (!crop || crop.fh > F().fh) return [];
     var out = [];
-    var mins = cropMins(crop);
     F().patches.forEach(function (p, k) {
       if (p.crop || (i !== undefined && k !== i)) return;
       p.crop = id;
       p.from = now();
-      p.at = now() + mins * MIN;
+      p.at = now() + Math.round(cropMins(crop, k) * MIN);
       out.push(k);
     });
     if (out.length) save();
@@ -15869,11 +15868,17 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     var s = F();
     s.builds.splice(s.builds.indexOf(b), 1);
     var mover = '';
+    var was = s.patches.map(function (p, i) { return speed(i); });
     if (b.what === 'farmhouse') mover = reach(b.to);
     else if (b.what === 'soil') s.patches[b.i].lv = b.to;
     else if (b.what === 'well') s.wells[b.i] = b.to;
     else if (b.what === 'hive') s.hives[b.i] = b.to;
     else s[b.what] = b.to;
+    s.patches.forEach(function (p, i) {
+      if (!p.crop || p.at <= b.at || speed(i) === was[i]) return;
+      var from = Math.max(b.at, p.from);
+      p.at = Math.round(from + (p.at - from) * was[i] / speed(i));
+    });
     fitPans();
     var gift = b.what === 'farmhouse' ? R.wins.house[b.to] : 0;
     s.news.push({ what: b.what, i: b.i, to: b.to, who: b.who, mover: mover, coins: gift });
@@ -15894,7 +15899,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (fillOrders()) changed = true;
     var cap = function (x, key, mins) { if (x[key] > t + mins * MIN + 1000) { x[key] = t + mins * MIN; changed = true; } };
     var since = function (x, mins) { cap(x, 'at', mins); if (x.from > t) x.from = t; };
-    s.patches.forEach(function (p) { if (p.crop) since(p, R.crop(p.crop).mins); });
+    s.patches.forEach(function (p, i) { if (p.crop) since(p, R.crop(p.crop).mins / speed(i)); });
     s.pans.forEach(function (p) { if (p.good) since(p, R.good(p.good).mins); });
     s.orders.concat(s.local).forEach(function (o) { if (!o.good) since(o, R.post.mins2 * 4); });
     s.builds.forEach(function (b) { if (b.from > t + 1000) { b.at -= b.from - t; b.from = t; changed = true; } });
@@ -15994,7 +15999,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     isOut: function (id) { return S().decorPlaced.indexOf(id) !== -1; },
     halves: halves, gear: gear, ownsSet: ownsSet, isPair: isPair, worth: worth, allSets: allSets, mySets: mySets, setName: setName,
     wearing: wearing, wearer: wearer, jobOf: jobOf, settling: settling, dress: dress, gain: gain, total: total, bonus: bonus, ahead: ahead, star: star,
-    beside: beside, near: near, helps: helps, yieldOf: yieldOf, stage: stage, crops: crops, bare: bare, isRipe: isRipe,
+    richness: richness, speed: speed, near: near, helps: helps, yieldOf: yieldOf, stage: stage, crops: crops, bare: bare, isRipe: isRipe,
     plant: plant, cropMins: cropMins, cookMins: cookMins, pick: pickPatch, nextPatch: nextPatch, dig: dig,
     goods: goods, cook: cook, takePans: takePans, isDone: isDone, slots: slots, orders: ordersAt, orderWorth: orderWorth, pay: pay, over: over, canSend: canSend, send: sendOrder, bin: binOrder,
     levelOf: levelOf, plan: plan, afford: afford, build: build, buildOf: buildOf, idle: idle, minsWith: minsWith, bestBuilder: bestBuilder, reach: reach, fixClothes: fixClothes,
@@ -22240,7 +22245,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   const HOW = [
     ['tree', 'Climb', 'Steer left and right, bounce on ledges and catch blueberries. Every 1,000m takes seconds off every clock on the farm, and more of them the grander the farmhouse. A better tree brings more blueberries home.'],
     ['bluecrop', 'Grow', 'Every patch can have something different in it. Tap a seed to plant one patch, or hold it to plant every empty one. When they’re ripe, slide a finger across them. Nothing ever goes off.'],
-    ['patch', 'Better soil', 'Tap a patch to improve its soil. Everything planted there grows more, for good. Each Farmhouse Level brings another level of soil, all the way to Level 10.'],
+    ['patch', 'Better soil', 'Tap a patch to improve its soil. One level makes everything there grow faster, for good, and the next makes it give more. Each Farmhouse Level brings another level of soil, all the way to Level 10.'],
+    ['well', 'Wells and bees', 'A well makes the patches beside it give more. A beehive makes the patches beside it grow faster.'],
     ['jam', 'Cook', 'Blueberries go into the Jam Kitchen. When something’s ready, open the kitchen and tap it on the shelf to take it.'],
     ['coin', 'Sell', 'Local Orders come from people passing the gate, who buy what you’ve cooked. From Farmhouse Level 3 there’s the Pigeon Post as well: bigger orders from London, that pay over the odds. Both give you Bobcoins.'],
     ['chair', 'Furnish', 'Bobcoins buy furniture. It makes that friend a level better: in climbs, at their job, and at building.'],
@@ -23185,11 +23191,17 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       return ['Climbs bring home ' + pc(R.tree.more[to]) + ' more blueberries' + (R.tree.more[to - 1] ? ', up from ' + pc(R.tree.more[to - 1]) : ''),
         'About ' + R.tree.berries[to] + ' in the basket, up from ' + R.tree.berries[to - 1], 'A Golden Start lasts ' + R.tree.golden[to] + ' seconds'];
     }
-    if (what === 'soil') return ['Everything grown here gives ' + richer(to) + ' than in plain earth' + (to > 2 ? ', up from ' + pc(R.soil.gives[to - 1] * 100 - 100) : '')];
+    if (what === 'soil') {
+      const key = soilDoes(to), was = R.soil[key][to - 1] * 100 - 100;
+      return ['Everything here ' + (key === 'speed' ? 'grows ' : 'gives ') + soilMore(key, to) + ' than in plain earth' + (was ? ', up from ' + pc(was) : '')];
+    }
     const kind = what === 'well' ? 'wells' : 'hives', n = Farm.helps(kind, i);
-    return [pc(R[kind].gives[to] * 100) + ' more from every patch beside it' + (to > 1 ? ', up from ' + pc(R[kind].gives[to - 1] * 100) : '') + (n ? '. That’s ' + many(n, 'patch', 'patches') + ' so far' : '')];
+    const by = what === 'well' ? R.wells.gives : R.hives.speed;
+    return [(what === 'well' ? pc(by[to] * 100) + ' more from every patch beside it' : 'Every patch beside it grows ' + pc(by[to] * 100) + ' faster') + (to > 1 ? ', up from ' + pc(by[to - 1] * 100) : '') + (n ? '. That’s ' + many(n, 'patch', 'patches') + ' so far' : '')];
   }
-  const richer = (lv) => R.pct(R.soil.gives[lv] * 100 - 100) + ' more';
+  const soilDoes = (lv) => R.soil.speed[lv] > R.soil.speed[lv - 1] ? 'speed' : 'gives';
+  const soilMore = (key, lv) => R.pct(R.soil[key][lv] * 100 - 100) + (key === 'speed' ? ' faster' : ' more');
+  const soilHas = (lv) => ['speed', 'gives'].filter((key) => R.soil[key][lv] > 1).map((key) => (key === 'speed' ? 'grows ' : 'gives ') + soilMore(key, lv));
   const TITLE = { kitchen: 'The Jam Kitchen', post: 'The Pigeon Post', tree: 'The Climbing Tree', soil: 'Better soil', well: 'The well', hive: 'The beehive', farmhouse: 'The farmhouse' };
   function builders(plan, again) {
     const idle = Farm.idle();
@@ -23253,8 +23265,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         const rows = R.crops.map((c) => {
           if (c.fh > s.fh) return c.fh > s.fh + 2 ? null : h('div.row.is-shut', null, cropPic(c.id), h('span.mid', null, h('b', null, c.name), h('small', null, 'Farmhouse Level ' + c.fh)), D.pic('lock', 26));
           const gives = Farm.yieldOf(mine, c.id).berries;
-          const row = h('button.row.is-seed', { 'data-quiet': true, 'data-crop': c.id, label: 'Plant ' + c.name + ' in patch ' + (mine + 1) + ': ' + D.words('berries', gives) + ' in ' + Clock.words(Farm.cropMins(c) * Clock.MIN) },
-            h('i.fill', { 'aria-hidden': 'true' }), cropPic(c.id), h('span.mid', null, h('b', null, c.name), h('small', null, c.note)), h('span.end', null, h('b', null, D.price('berries', gives)), h('span', null, Clock.left(Farm.cropMins(c) * Clock.MIN))));
+          const row = h('button.row.is-seed', { 'data-quiet': true, 'data-crop': c.id, label: 'Plant ' + c.name + ' in patch ' + (mine + 1) + ': ' + D.words('berries', gives) + ' in ' + Clock.words(Farm.cropMins(c, mine) * Clock.MIN) },
+            h('i.fill', { 'aria-hidden': 'true' }), cropPic(c.id), h('span.mid', null, h('b', null, c.name), h('small', null, c.note)), h('span.end', null, h('b', null, D.price('berries', gives)), h('span', null, Clock.left(Farm.cropMins(c, mine) * Clock.MIN))));
           tapOrHold(row, () => sow(c, mine), () => sow(c), bare.length > 1);
           return row;
         });
@@ -23272,7 +23284,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     },
     soil: {
       key: (i) => farm().patches[i].lv + '|' + builds(),
-      make: (i, again) => [head('Better soil', 'Patch ' + (i + 1) + '. The richer the soil, the more it grows, whatever’s planted. It can be planted and picked while it’s being dug.'),
+      make: (i, again) => [head('Better soil', 'Patch ' + (i + 1) + '. Each level makes everything here grow faster or give more, by turns. It can be planted and picked while it’s being dug.'),
         h('div.soilbox', null, soilLine(i)), upgrade('soil', i, again)]
     },
     dig: {
@@ -23399,7 +23411,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   function soilLine(i) {
     const s = farm(), lv = s.patches[i].lv, top = R.soil.gives.length - 1, open1 = R.soil.maxAt[s.fh];
-    return [D.pic('patch', 40), h('div.mid', null, h('b', null, 'Soil Level ' + lv), h('small', null, lv > 1 ? 'Everything here grows ' + richer(lv) : 'Plain earth, so far'),
+    return [D.pic('patch', 40), h('div.mid', null, h('b', null, 'Soil Level ' + lv), h('small', null, lv > 1 ? 'Everything here ' + soilHas(lv).join(' and ') : 'Plain earth, so far'),
       h('span.pips', { 'aria-hidden': 'true' }, Array.from({ length: top }, (x, k) => h('i' + (k < lv ? '.is-on' : k < open1 ? '.is-open' : '')))))];
   }
   function soilBox(i) {
@@ -23408,7 +23420,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (p.on) return [line, progress(p.on)];
     if (p.why === 'farmhouse') return [line, h('button.pay.is-wide', { off: true, css: 'font-size:15.5px' }, 'Level ' + p.to + ' soil comes with Farmhouse Level ' + p.at)];
     return [line, h('button.pay.is-wide.is-honey.is-soil', { 'data-quiet': true, label: 'Improve the soil to Level ' + p.to + ' for ' + D.words('berries', p.berries), go: () => { Audio.playTap(1); BAF.Home.open('soil', i); } },
-      h('span', null, 'Improve the soil', h('small', null, 'Level ' + p.to + ': grows ' + richer(p.to))), h('span.cost', null, D.price('berries', p.berries)))];
+      h('span', null, 'Improve the soil', h('small', null, 'Level ' + p.to + ': ' + (soilDoes(p.to) === 'speed' ? 'grows ' : 'gives ') + soilMore(soilDoes(p.to), p.to))), h('span.cost', null, D.price('berries', p.berries)))];
   }
   function take(k, b, again) {
     const from = D.middle(b), got = Farm.takePans(k);
@@ -23440,14 +23452,14 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function beside(what, i, again) {
     const lv = Farm.levelOf(what, i), kind = what === 'well' ? 'wells' : 'hives', n = Farm.helps(kind, i);
     const title = what === 'well' ? (lv ? 'The well' : 'Dig a well') : (lv ? 'The beehive' : 'Keep some bees');
-    return [head(title, lv ? 'Level ' + lv + '. ' + (n ? many(n, 'patch gives', 'patches give') + ' ' + R.pct(R[kind].gives[lv] * 100) + ' more for being beside it.' : 'There’s nothing planted beside it yet.') : (what === 'well' ? 'Water for the patches beside it.' : 'Bees are good for blueberries.')), upgrade(what, i, again)];
+    return [head(title, lv ? 'Level ' + lv + '. ' + (n ? (what === 'well' ? many(n, 'patch gives', 'patches give') + ' ' + R.pct(R.wells.gives[lv] * 100) + ' more' : many(n, 'patch grows', 'patches grow') + ' ' + R.pct(R.hives.speed[lv] * 100) + ' faster') + ' for being beside it.' : 'There’s nothing planted beside it yet.') : (what === 'well' ? 'Water makes the patches beside it give more.' : 'Bees make the patches beside them grow faster.')), upgrade(what, i, again)];
   }
   function worth(i, y, c) {
     const s = farm(), out = [], p = s.patches[i];
-    if (p.lv > 1) out.push(richer(p.lv) + ' for Level ' + p.lv + ' soil');
+    soilHas(p.lv).forEach((t) => out.push('It ' + t + ' for Level ' + p.lv + ' soil'));
     const w = Farm.near(i, 'wells'), v = Farm.near(i, 'hives');
     if (w) out.push(R.pct(R.wells.gives[w] * 100) + ' more for the well beside it');
-    if (v) out.push(R.pct(R.hives.gives[v] * 100) + ' more for the bees');
+    if (v) out.push(R.pct(R.hives.speed[v] * 100) + ' faster for the bees beside it');
     const g = Farm.total('gardener');
     if (g) out.push(R.pct(g) + ' more for what ' + D.list(Farm.home().filter((f) => Farm.gain(f, 'gardener')).map((f) => R.NAME[f])) + ' ' + (Farm.home().filter((f) => Farm.gain(f, 'gardener')).length > 1 ? 'are' : 'is') + ' wearing');
     return h('ul.facts', null, h('li', null, 'It’ll be ', h('b', null, D.words('berries', y.berries)), out.length ? '' : ', the same as any ' + c.name), out.map((t) => h('li', null, t)));
@@ -24468,8 +24480,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       else {
         const can = Farm.afford(Farm.plan('soil', i));
         if (at === 'sheet soil') return can ? step('dig', 'Choose who’s going to do it, and then this button starts them off.', { el: inSheet('.pay.is-wide.is-honey') }) : step('rich', 'It takes blueberries. Come back when there are enough.', { el: inSheet('.soilbox'), got: 'soil' });
-        if (at === 'sheet patch' || at === 'sheet seeds') return can ? step('soil', 'This makes the soil better, and then everything grown here gives more, for good. It goes all the way to Level 10.', { el: inSheet('.is-soil') })
-          : step('soil', 'This is how good the soil is. Improve it, and everything grown here gives more, for good. It takes blueberries, and it goes all the way to Level 10.', { el: inSheet('.soilbox'), got: 'soil' });
+        if (at === 'sheet patch' || at === 'sheet seeds') return can ? step('soil', 'This makes the soil better, and then everything here grows faster, for good. The level after that makes it give more. It goes all the way to Level 10.', { el: inSheet('.is-soil') })
+          : step('soil', 'This is how good the soil is. Improve it, and everything here grows faster, for good. The level after that makes it give more. It takes blueberries, and it goes all the way to Level 10.', { el: inSheet('.soilbox'), got: 'soil' });
         return onFarm(at, step('earth', 'One last thing. Tap this patch again.', { hot: 'patch' + i }));
       }
     }

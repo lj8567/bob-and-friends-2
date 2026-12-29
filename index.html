@@ -2128,6 +2128,7 @@ html, body {
 #farm-hot, #place-hot { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
 #farm-hot { will-change: transform; }
 #farm-hot button, #place-hot button { position: absolute; padding: 0; border: 0; background: none; border-radius: 18px; cursor: pointer; touch-action: none; }
+#farm-hot i { position: absolute; border-radius: 18px; cursor: pointer; touch-action: none; }
 #farm-hot button.dia { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 #farm-hot button:focus-visible, #place-hot button:focus-visible { outline: 3px solid #FFFDF5; outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--ink); }
 #topbar { position: absolute; z-index: 14; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; pointer-events: none;
@@ -3010,7 +3011,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.1.3", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.1.4", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -18955,6 +18956,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     }
   }
   B.farmhouse = farmhouse; B.farmhouseLive = farmhouseLive; B.crown = crown; B.giantBerry = giantBerry; B.clockHands = hands; B.balconyRail = balconyRail; B.BALCONY = { x0: 0.98, x1: 2.92, y: 3.84, z: 37 };
+  B.belfry = function (lv) { var x = BOB.x0 + BOB.w / 2, y = BOB.y0 + BOB.w / 2, ten = lv === 10; return [sx(x, y) - (ten ? 7 : 0), sy(x, y, BOB.h + 50) + (ten ? 4.4 : 0)]; };
 })();
 </script>
 <script data-file="farm/garden.js">
@@ -19734,6 +19736,38 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       }));
     }).catch(function () {});
   }
+  if (window.ResizeObserver) {
+    var stage = $('stage');
+    var stageSize = function () { return stage.clientWidth + ' x ' + stage.clientHeight; };
+    var heard = stageSize();
+    window.addEventListener('resize', function () { heard = stageSize(); });
+    new window.ResizeObserver(function () { if (stageSize() !== heard) window.dispatchEvent(new Event('resize')); }).observe(stage);
+  }
+  var newer = false, opened = Date.now(), isAgain = Boolean(window.performance && performance.navigation && performance.navigation.type === 1);
+  function changeOver() {
+    if (!newer || !BAF.Home.isClear() || BAF.Dev.isOpen() || (isAgain && Date.now() - opened < 600000)) return;
+    newer = false;
+    Storage.flush();
+    window.location.reload();
+  }
+  if (navigator.serviceWorker && window.caches) {
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      var worker = navigator.serviceWorker.controller;
+      var look = function () {
+        if (worker.state !== 'activated') return;
+        window.caches.keys().then(function (names) {
+          newer = names.join(' ').indexOf('baf2-') !== -1 && names.indexOf('baf2-' + BAF.VERSION) === -1;
+        }).catch(function () {});
+      };
+      if (!worker) return;
+      worker.addEventListener('statechange', look);
+      look();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); }).catch(function () {});
+    });
+  }
   var BITS = ['#FFD24D', '#FF7B89', '#6BCB63', '#6D8CF0', '#FFFDF5'];
   function juiceBit(tag, x, y, ms) {
     var n = document.createElement(tag);
@@ -20397,6 +20431,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     many: many,
     formatNum: formatNum,
     shortNum: shortNum,
+    changeOver: changeOver,
     stopEvents: stopEvents,
     showTitleBerries: function () { syncPurse('berries'); }
   };
@@ -21971,7 +22006,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         view.y += Math.max(0, room + 6 - top);
       }
       w = Math.ceil(Math.max(W, 640 * k, view.x + (K.sx(g[2], g[1]) + 26) * view.s));
-      h = Math.ceil(Math.max(H, 800 * k, view.y + (K.sy(g[2], g[3]) + 60 - MIDDLE) * view.s));
+      const last = Math.max(...F.PATCHES.slice(0, R.patchesAt[s ? s.fh : 1]).map((p) => K.sy(p[0] + 1, p[1] + 1)));
+      h = Math.ceil(Math.max(H, 800 * k, view.y + (K.sy(g[2], g[3]) + 60 - MIDDLE) * view.s, view.y + (last - MIDDLE) * view.s + (W < 340 ? 204 : 186)));
     }
     const P = {
       cam, view,
@@ -22010,7 +22046,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         cam.x = was.x; cam.y = was.y;
         return to;
       },
-      home: () => ({ x: clamp(-96 * k + (W - 390 * k) / 2, Math.min(0, W - w), 0), y: Math.min(0, H - h) * 0.3 }),
+      home: () => ({ x: clamp(-80 * k + (W - 390 * k) / 2, Math.min(0, W - w), 0), y: Math.min(0, H - h) * 0.3 }),
       draw(t, live) {
         if (!s || !W) return;
         const lv = s.lv;
@@ -22066,7 +22102,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   const secs = () => performance.now() / 1000;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const farm = () => Store.raw().farm;
-  let on = false, away = false, raf = 0, lastTick = 0, lastDraw = 0, looked = false;
+  let on = false, away = false, raf = 0, lastTick = 0, lastDraw = 0;
+  let opening = null;
   let pic = null, hot = null;
   let spare = 0;
   let night = null;
@@ -22224,11 +22261,12 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     const next = Farm.nextPatch();
     if (next && next.ready) for (let i = s.patches.length; i < R.patchesAt[s.fh]; i++) { const o = patchAt(i); put('dig' + i, 'dig', i, 'Room for another patch', [o[0], o[1], 94, 60], true); }
     if (s.post) put('post', 'post', '', 'The Pigeon Post' + (r.orders ? ', ' + n(r.orders, 'order') + ' ready to send' : ''), boxFor('post', s.post, F.POST, 0.8, 0.92));
-    else if (Farm.slots() || BAF.Guide.coinsDue()) put('post', 'post', '', 'The honesty box' + (r.orders ? ', somebody is waiting to buy' : BAF.Guide.coinsDue() ? ', with something in it' : ''), [sx(F.POST[0] + 1, F.POST[1] + 1), sy(F.POST[0] + 1, F.POST[1] + 1) - 14, 82, 74]);
+    else put('post', 'post', '', 'The honesty box' + (r.orders ? ', somebody is waiting to buy' : BAF.Guide.coinsDue() ? ', with something in it' : ''), [sx(F.POST[0] + 1, F.POST[1] + 1), sy(F.POST[0] + 1, F.POST[1] + 1) - 14, 82, 74]);
     if (Store.oldBest()) put('stone', 'stone', '', 'A stone with your old best on it', at(F.STONE, -14, 40, 42));
     put('sign', 'sign', '', 'The signpost to everybody else’s farms', at(F.SIGN, -22, 48, 56));
     if (r.basket) put('basket', 'basket', '', 'A full basket at the foot of the tree', [BASKET[0], BASKET[1] - 4, 50, 46]);
     Object.keys(crew).forEach((f) => { const m = crew[f]; put(f, 'friend', f, R.NAME[f], [sx(m.x, m.y), sy(m.x, m.y) - 21, 40, 50]); });
+    hanging().forEach((b) => out.push({ id: b.id + ' over', act: b.act, arg: b.arg, box: b.bar ? [b.x, b.y - 4, 68, 32] : [b.x, b.y + 2 * b.size, 30 * b.size, 34 * b.size], over: true }));
     return out;
   }
   const buttons = {};
@@ -22239,9 +22277,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       let n = buttons[b.id];
       seen[b.id] = true;
       if (!n) {
-        n = buttons[b.id] = document.createElement('button');
-        n.type = 'button';
-        n.setAttribute('data-quiet', '');
+        n = buttons[b.id] = document.createElement(b.over ? 'i' : 'button');
+        if (!b.over) { n.type = 'button'; n.setAttribute('data-quiet', ''); }
         n.dataset.id = b.id;
         n.dataset.act = b.act;
         n.dataset.arg = b.arg;
@@ -22250,11 +22287,11 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       const z = pic.box(b.box[0], b.box[1], b.box[2], b.box[3]);
       const css = 'left:' + z.left.toFixed(1) + 'px;top:' + z.top.toFixed(1) + 'px;width:' + z.width.toFixed(1) + 'px;height:' + z.height.toFixed(1) + 'px;z-index:' + (k + 1);
       if (n.dataset.css !== css) { n.dataset.css = css; n.style.cssText = css; }
-      if (n.getAttribute('aria-label') !== b.name) n.setAttribute('aria-label', b.name);
+      if (!b.over && n.getAttribute('aria-label') !== b.name) n.setAttribute('aria-label', b.name);
       if (!n.parentNode) hot.appendChild(n);
     });
     Object.keys(buttons).forEach((id) => {
-      if (seen[id]) return;
+      if (seen[id] || (press && press.on === buttons[id])) return;
       if (buttons[id] === document.activeElement && buttons[id].matches(':focus-visible')) lost = true;
       buttons[id].remove();
       delete buttons[id];
@@ -22280,6 +22317,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     kitchen: () => { takePans(); openSheet('kitchen'); },
     post: () => {
       if (BAF.Guide.takeCoins()) return;
+      if (!Farm.slots()) { UI.toast('Nobody’s stopping to buy yet. They will once the roof’s mended.', 2600); return; }
       const b = Farm.box();
       if (b && b.ready) treat('box', Farm.takeBox(), 'post');
       openSheet('post');
@@ -22340,7 +22378,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   }
   let press = null, quietUntil = 0;
   function patchUnder(x, y) {
-    const e = document.elementFromPoint(x, y), b = e && e.closest && e.closest('#farm-hot button[data-act="patch"]');
+    const e = document.elementFromPoint(x, y), b = e && e.closest && e.closest('#farm-hot [data-act="patch"]');
     return b ? Number(b.dataset.arg) : -1;
   }
   function down(ev) {
@@ -22349,8 +22387,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     quietUntil = 0;
     slide = 0;
     camTo = null;
-    const b = ev.target.closest('button');
-    press = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, cx: pic.cam.x, cy: pic.cam.y, moved: false, picking: false, lx: ev.clientX, vx: 0, onBtn: Boolean(b) };
+    const b = ev.target.closest('[data-act]');
+    press = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, cx: pic.cam.x, cy: pic.cam.y, moved: false, picking: false, lx: ev.clientX, vx: 0, on: b };
     if (b && b.dataset.act === 'patch' && Farm.isRipe(farm().patches[Number(b.dataset.arg)])) {
       press.picking = true;
       if (BAF.Sheets.isOpen()) BAF.Sheets.close();
@@ -22378,12 +22416,14 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (!press || ev.pointerId !== press.id) return;
     const p = press;
     press = null;
+    tapped = { on: ev.type === 'pointerup' ? p.on : null, t: performance.now() };
     if (p.picking) { quietUntil = performance.now() + 400; window.setTimeout(sowNext, 420); return; }
     if (p.moved) { quietUntil = performance.now() + 400; slide = calm.matches ? 0 : clamp(p.vx, -30, 30); return; }
-    if (!p.onBtn && ev.type === 'pointerup' && BAF.Sheets.isOpen()) BAF.Sheets.close();
+    if (!p.on && ev.type === 'pointerup' && BAF.Sheets.isOpen()) BAF.Sheets.close();
   }
+  let tapped = { on: null, t: 0 };
   function click(ev) {
-    const b = ev.target.closest('button');
+    const b = (ev.detail && performance.now() - tapped.t < 700 && tapped.on) || ev.target.closest('[data-act]');
     if (!b) return;
     if (ev.detail && performance.now() < quietUntil) return;
     act(b.dataset.act, /^\d+$/.test(b.dataset.arg) ? Number(b.dataset.arg) : b.dataset.arg);
@@ -22426,41 +22466,38 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       gift: BAF.Guide.coinsDue(), house: !plan.why && Farm.afford(plan), spin: Store.raw().freeBoxes > 0, news: Store.raw().news
     };
   }
+  function hanging() {
+    const s = farm(), time = Clock.now(), out = [];
+    const bubble = (id, act, arg, x, y, size, beat, fn) => out.push({ id, act, arg, x, y, size, beat, fn });
+    s.builds.forEach((b) => {
+      const o = b.what === 'farmhouse' ? origin([6.4, 6.4]) : spotFor(b.what, b.i), up = b.what === 'farmhouse' ? 96 : b.what === 'soil' ? 26 : 14;
+      out.push({ id: b.what + (b.i || 0), act: b.what === 'farmhouse' ? 'house' : b.what === 'soil' ? 'patch' : b.what, arg: b.i || 0, x: o[0], y: o[1] - up, bar: b, foot: o[1] + (b.what === 'farmhouse' ? -24 : b.what === 'soil' ? 4 : 22) });
+    });
+    s.patches.forEach((p, i) => { if (p.crop && p.at <= time && !Farm.buildOf('soil', i)) bubble('patch' + i, 'patch', i, patchAt(i)[0], patchAt(i)[1] - 35, 1.22, i, fruit(p.crop)); });
+    if (s.kitchen && signs.pan && !Farm.buildOf('kitchen')) { const o = over('kitchen', s.kitchen, F.KITCHEN); bubble('kitchen', 'kitchen', '', o[0], o[1] - 14, 1.36, 0, good(signs.pan)); }
+    if (signs.gift || (Farm.slots() && !Farm.buildOf('post') && (signs.orders || signs.box))) {
+      const o = s.post ? over('post', s.post, F.POST) : [sx(7.85, 15), sy(7.85, 15) - 56];
+      bubble('post', 'post', '', o[0], o[1] - 14, 1.36, 1, signs.orders || signs.gift ? (q) => B.bobcoin(q, 0, -0.6, 8.6) : mark('parcel'));
+    }
+    if (signs.basket) bubble('basket', 'basket', '', BASKET[0] - 2, BASKET[1] - 40, 1.16, 2, mark('berries'));
+    if (signs.house) { const o = origin([6.4, 6.4]); bubble('house', 'house', '', o[0] - 12, o[1] - 118, 1.5, 0, mark('hammer')); }
+    else if (signs.bell) { const o = origin(F.HOUSE), up = B.belfry(s.fh); bubble('house', 'house', '', o[0] + up[0], o[1] + up[1] - 25, 1.4, 0, mark('bell')); }
+    if (signs.spin) { const o = origin(F.SPIN); bubble('spin', 'barn', '', o[0], o[1] - 82, 1.25, 3, mark('spin')); }
+    if (signs.news) { const o = origin(F.BOARD); bubble('board', 'board', '', o[0], o[1] - 62, 1.1, 4, mark('star')); }
+    return out;
+  }
   function overFarm(c, t) {
     const s = farm(), time = Clock.now();
-    s.patches.forEach((p, i) => {
-      const o = patchAt(i), b = Farm.buildOf('soil', i);
-      if (b) { A.works(c, o[0], o[1] - 26, o[1] + 4, 1 - (b.at - time) / Math.max(1, b.at - b.from), Clock.left(b.at - time), t); return; }
-      if (!p.crop) return;
-      if (p.at <= time) F.bubble(c, o[0], o[1] - 35, 1.22, t + i, fruit(p.crop), HONEY);
-      else A.pill(c, o[0], o[1] + 6, Clock.left(p.at - time));
-    });
-    s.builds.forEach((b) => {
-      if (b.what === 'soil') return;
-      const q = 1 - (b.at - time) / Math.max(1, b.at - b.from), txt = Clock.left(b.at - time);
-      if (b.what === 'farmhouse') { const o = origin([6.4, 6.4]); A.works(c, o[0], o[1] - 96, o[1] - 24, q, txt, t); return; }
-      const o = spotFor(b.what, b.i);
-      A.works(c, o[0], o[1] - 14, o[1] + 22, q, txt, t);
-    });
-    if (s.kitchen && !Farm.buildOf('kitchen')) {
-      const o = over('kitchen', s.kitchen, F.KITCHEN);
-      if (signs.pan) F.bubble(c, o[0], o[1] - 14, 1.36, t, good(signs.pan), HONEY);
-      else if (signs.cooking) A.pill(c, o[0] + 2, o[1] + 104, Clock.left(signs.cooking.at - time));
-    }
-    if ((Farm.slots() || signs.gift) && !Farm.buildOf('post')) {
-      const o = s.post ? over('post', s.post, F.POST) : [sx(7.85, 15), sy(7.85, 15) - 56];
-      if (signs.orders || signs.gift) F.bubble(c, o[0], o[1] - 14, 1.36, t + 1, (q) => B.bobcoin(q, 0, -0.6, 8.6), HONEY);
-      else if (signs.box) F.bubble(c, o[0], o[1] - 14, 1.36, t + 1, mark('parcel'), HONEY);
-    }
-    if (signs.basket) F.bubble(c, BASKET[0] - 2, BASKET[1] - 40, 1.16, t + 2, mark('berries'), HONEY);
-    if (signs.house) { const o = origin([6.4, 6.4]); F.bubble(c, o[0] - 12, o[1] - 118, 1.5, t, mark('hammer'), HONEY); }
-    else if (signs.bell) { const o = over('farmhouse', s.fh, F.HOUSE); F.bubble(c, o[0] + 30, o[1] + 34, 1.4, t, mark('bell'), HONEY); }
-    if (signs.spin) { const o = origin(F.SPIN); F.bubble(c, o[0], o[1] - 82, 1.25, t + 3, mark('spin'), HONEY); }
-    if (signs.news) { const o = origin(F.BOARD); F.bubble(c, o[0], o[1] - 62, 1.1, t + 4, mark('star'), HONEY); }
+    s.patches.forEach((p, i) => { if (p.crop && p.at > time && !Farm.buildOf('soil', i)) A.pill(c, patchAt(i)[0], patchAt(i)[1] + 6, Clock.left(p.at - time)); });
+    if (s.kitchen && !signs.pan && signs.cooking && !Farm.buildOf('kitchen')) { const o = over('kitchen', s.kitchen, F.KITCHEN); A.pill(c, o[0] + 2, o[1] + 104, Clock.left(signs.cooking.at - time)); }
     s.wells.forEach((lv, i) => { if (!lv && s.fh >= R.wells.at[i] && !Farm.buildOf('well', i)) A.plus(c, wellAt(i)[0], wellAt(i)[1] - 3, 1, t); });
     s.hives.forEach((lv, i) => { if (!lv && s.fh >= R.hives.at[i] && !Farm.buildOf('hive', i)) A.plus(c, hiveAt(i)[0], hiveAt(i)[1] - 3, 0.86, t + 1); });
     const next = Farm.nextPatch();
     if (next && next.ready) for (let i = s.patches.length; i < R.patchesAt[s.fh]; i++) A.plus(c, patchAt(i)[0], patchAt(i)[1] - 3, 1.1, t + i);
+    hanging().forEach((b) => {
+      if (b.bar) A.works(c, b.x, b.y, b.foot, 1 - (b.bar.at - time) / Math.max(1, b.bar.at - b.bar.from), Clock.left(b.bar.at - time), t);
+      else F.bubble(c, b.x, b.y, b.size, t + b.beat, b.fn, HONEY);
+    });
     Object.keys(crew).forEach((f) => { const m = crew[f]; if (m.asleep && !m.q.length) A.zzz(c, sx(m.x, m.y), sy(m.x, m.y) - 44, t + m.i); });
     puffs = puffs.filter((p) => t - p.t < 0.6);
     puffs.forEach((p) => A.puff(c, sx(p.x, p.y), sy(p.x, p.y), p.s, (t - p.t) / 0.6));
@@ -22572,6 +22609,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     BAF.Sheets.tick();
     BAF.Pages.tick();
     if (BAF.Dev && BAF.Dev.isOpen()) BAF.Dev.tick();
+    if (!press) UI.changeOver();
   }
   function loop() {
     raf = on ? window.requestAnimationFrame(loop) : 0;
@@ -22613,11 +22651,13 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function layout() {
     const st = $('stage');
     if (!pic || !shape()) return;
-    const sky = $('topbar').offsetHeight || 60;
+    const sky = $('topbar').offsetHeight || 60, cam = pic.cam;
+    const still = !opening || (cam.x === opening.x && cam.y === opening.y);
     pic.show(state());
     if (!pic.resize(st.clientWidth, st.clientHeight, sky)) return;
-    if (!looked) { looked = true; Object.assign(pic.cam, pic.home()); }
+    if (still) Object.assign(cam, pic.home());
     pic.hold(spare);
+    if (still) opening = { x: cam.x, y: cam.y };
     slideHot();
     placeHot();
     lastDraw = 0;

@@ -2355,7 +2355,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 #dev { position: absolute; z-index: 68; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; max-height: 58%; padding-bottom: max(var(--safe-bottom), 8px); border-top: 3px solid var(--ink); border-radius: 22px 22px 0 0; background: #F3EEFF; box-shadow: 0 -8px 26px rgba(43, 30, 70, .3); color: var(--ink); animation: sheetUp 200ms ease-out; }
 .dev-head { display: flex; align-items: center; gap: 9px; padding: 10px 10px 7px 15px; }
 .dev-head b { font-size: 17px; font-weight: 900; }
-.dev-head span { flex: 1 1 auto; font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--ink-soft); }
+.dev-head span { flex: 1 1 auto; font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--ink-soft); white-space: pre-line; }
 .dev-head .sb-icon-btn { flex: none; width: 36px; height: 36px; border-radius: 13px; }
 .dev-tabs { flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 12px 10px; }
 .dev-tabs button { min-height: 34px; padding: 7px 4px 8px; border: 2.2px solid var(--ink); border-radius: 99px; background: #FFFDF5; color: var(--ink); font: 900 13.5px/1 var(--font-storybook); cursor: pointer; touch-action: manipulation; }
@@ -3012,7 +3012,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.1.5", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.1.6", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -24323,7 +24323,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   }
   function clock() {
     const d = Clock.date(), days = Math.round(Clock.shift() / 864e5 * 10) / 10;
-    $('dev-clock').textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' }) + (Clock.shift() ? ' (' + (days >= 1 ? many(days, 'day') : Clock.left(Clock.shift())) + ' ahead)' : '');
+    $('dev-clock').textContent = 'Version ' + BAF.VERSION + '\n' + d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' }) + (Clock.shift() ? ' (' + (days >= 1 ? many(days, 'day') : Clock.left(Clock.shift())) + ' ahead)' : '');
   }
   function open() {
     if (UI.mode() === 'gameover') { UI.toast('Back on the farm first.', 1600); return; }

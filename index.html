@@ -8,9 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Bob &amp; Friends 2" />
   <meta name="theme-color" content="#CBEBFB" />
+  <meta name="color-scheme" content="only light" />
   <title>Bob and Friends 2</title>
   <style>
 :root {
+  color-scheme: only light;
   --ink: #4A2E1B;
   --ink-soft: #7B563D;
   --cream: #FFFDF5;
@@ -2130,6 +2132,7 @@ html, body {
 #topbar { position: absolute; z-index: 14; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; pointer-events: none;
   padding: calc(max(var(--safe-top), 6px) + 6px) calc(var(--safe-right) + 10px) 0 calc(var(--safe-left) + 10px); }
 #topbar > *, .purse > * { pointer-events: auto; }
+#topbar > .sb-icon-btn { flex: none; }
 #topbar .purse { display: flex; gap: 7px; margin-left: auto; pointer-events: none; }
 #topbar .sb-pill { min-height: 38px; padding: 5px 12px 5px 9px; font-size: 16px; font-variant-numeric: tabular-nums; }
 #topbar .sb-pill b { font-weight: 900; }
@@ -2140,6 +2143,7 @@ html, body {
 #place-title { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.05; color: #FFFDF5; text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink), 1.5px 1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink); }
 .is-indoors #btn-back { display: inline-flex; }
 .is-indoors #btn-settings { display: none; }
+.is-indoors #place[data-view="rail"] ~ #topbar .purse { display: none; }
 @media (max-width: 350px) { #topbar { gap: 5px; } #topbar .purse { gap: 5px; } #topbar .sb-pill { font-size: 14px; padding: 5px 9px 5px 7px; } #place-title { font-size: 16px; } }
 #farm-faces { position: absolute; z-index: 6; left: calc(var(--safe-left) + 10px); top: calc(max(var(--safe-top), 6px) + 54px); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
 #farm-faces > * { position: relative; pointer-events: auto; width: 42px; height: 42px; padding: 0; border: 2.5px solid var(--ink); border-radius: 50%; background: #DDF1FB; box-shadow: 0 2.5px 0 var(--ink); }
@@ -2292,6 +2296,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .luck i { font-style: normal; }
 .luck i.is-off { filter: grayscale(1); opacity: .32; }
 .tiles.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 350px) { .tiles.is-four { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 #place[data-view="rail"] #place-pane { top: 0; padding-top: calc(max(var(--safe-top), 6px) + 62px); background: linear-gradient(180deg, #7A4A2B, #5E3720); color: #FFF1D2; }
 #place[data-view="rail"]::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(max(var(--safe-top), 6px) + 62px); background: linear-gradient(180deg, #7A4A2B 78%, rgba(122, 74, 43, 0)); pointer-events: none; }
 .has-dev #place[data-view="rail"] #place-pane > p:first-child { padding-right: 50px; }
@@ -3001,7 +3006,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.1.1", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.1.2", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -16037,6 +16042,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     var M = BAF.Missions;
     var s = {
       savedAt: whole(o.savedAt),
+      turn: whole(o.turn),
       shift: whole(o.shift),
       dev: o.dev === undefined ? DEV_BUILD : o.dev === true,
       name: typeof o.name === 'string' ? o.name.replace(/[\u0000-\u001f<>]/g, '').slice(0, 16) : '',
@@ -16092,9 +16098,30 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   var waiting = [];
   function readLocal() {
     try {
-      var text = window.localStorage.getItem(KEY);
-      return text ? JSON.parse(text) : null;
+      copy = window.localStorage.getItem(KEY);
+      return copy ? JSON.parse(copy) : null;
     } catch (e) { return null; }
+  }
+  var copy = null;
+  var behind = false;
+  var patched = false;
+  function look() {
+    if (behind) return true;
+    try {
+      var now = window.localStorage.getItem(KEY);
+      if (now !== null && now !== copy) behind = whole(JSON.parse(now).turn) > S.turn;
+    } catch (e) {}
+    return behind;
+  }
+  function catchUp() {
+    if (erased || !(look() || patched)) return;
+    if (BAF.Home.isOn()) { window.location.reload(); return; }
+    if (!behind) return;
+    var theirs = readLocal();
+    if (theirs) use(theirs);
+    behind = false;
+    patched = true;
+    BAF.Engine.reread();
   }
   var idb = null;
   function openIDB() {
@@ -16112,12 +16139,18 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function flush() {
     if (timer) window.clearTimeout(timer);
     timer = null;
-    if (erased || !dirty || !settled) return;
+    if (erased || !dirty || !settled || look()) return;
     dirty = false;
+    var text, same = false;
+    try { same = JSON.stringify(S) === copy && window.localStorage.getItem(KEY) === copy; } catch (e) {}
+    if (same) return;
+    S.turn++;
     S.savedAt = Date.now();
-    var text;
     try { text = JSON.stringify(S); } catch (e) { return; }
-    try { window.localStorage.setItem(KEY, text); } catch (e) {}
+    try {
+      window.localStorage.setItem(KEY, text);
+      copy = window.localStorage.getItem(KEY);
+    } catch (e) {}
     BAF.Carry.offer(text);
     openIDB().then(function (db) {
       if (!db || erased) return;
@@ -16132,7 +16165,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function settle() {
     if (settled) return;
     settled = true;
-    if (dirty) flush(); else BAF.Carry.offer(JSON.stringify(S));
+    if (dirty) flush();
+    BAF.Carry.offer(JSON.stringify(S));
     waiting.splice(0).forEach(function (fn) { fn(); });
   }
   var came = null;
@@ -16284,9 +16318,11 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     },
     touch: touch,
     flush: function () { dirty = true; flush(); },
+    catchUp: catchUp,
     whenSettled: function (fn) { if (settled) fn(); else waiting.push(fn); },
     erase: function () {
-      var keep = JSON.stringify({ muted: S.muted, musicOn: S.musicOn, tilt: S.tilt, tiltSense: S.tiltSense });
+      var turn = Math.max(S.turn, whole((readLocal() || {}).turn)) + 1;
+      var keep = JSON.stringify({ turn: turn, muted: S.muted, musicOn: S.musicOn, tilt: S.tilt, tiltSense: S.tiltSense });
       erased = true;
       if (timer) window.clearTimeout(timer);
       try { window.localStorage.setItem(KEY, keep); } catch (e) {}
@@ -16648,8 +16684,11 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   compareCopies();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
   window.addEventListener('pagehide', function () { Storage.flush(); });
+  window.addEventListener('storage', function (ev) { if (ev.key === KEY && ev.newValue && !look()) Storage.flush(); });
+  ['pageshow', 'focus'].forEach(function (what) { window.addEventListener(what, catchUp); });
+  ['pointerdown', 'keydown'].forEach(function (what) { window.addEventListener(what, function () { if (behind) catchUp(); }, true); });
   if (typeof document !== 'undefined' && document.addEventListener) {
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') Storage.flush(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') Storage.flush(); else catchUp(); });
   }
 })();
 </script>
@@ -16773,12 +16812,17 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     }
     return audioCtx;
   }
+  function wake(ctx) {
+    if (ctx.state === 'running' || ctx.state === 'closed' || typeof ctx.resume !== 'function') return;
+    try {
+      var p = ctx.resume();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
   function readyForPlay() {
     var ctx = ensureAudio();
     if (!ctx || muted) return null;
-    if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
-      try { ctx.resume(); } catch (e) {}
-    }
+    wake(ctx);
     return ctx;
   }
   function playPluck(opts) {
@@ -16853,10 +16897,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     unlock: function () {
       var ctx = ensureAudio();
       if (!ctx) return;
+      wake(ctx);
       try {
-        if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
-          ctx.resume();
-        }
         if (!unlocked) {
           unlocked = true;
           var buf = ctx.createBuffer(1, 1, ctx.sampleRate);
@@ -19572,6 +19614,12 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function formatNum(n) {
     return String(Math.max(0, Math.floor(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
+  function shortNum(n) {
+    n = Math.max(0, Math.floor(Number(n) || 0));
+    if (n < 1e6) return formatNum(n);
+    var unit = n < 1e9 ? 1e6 : 1e9, places = n < unit * 10 ? 100 : n < unit * 100 ? 10 : 1;
+    return formatNum(n / unit) + String(Math.floor(n * places / unit) % places / places).slice(1) + (unit === 1e6 ? 'm' : 'bn');
+  }
   function drawFace(canvas, formId, size, gear) {
     var ctx = canvas && canvas.getContext('2d');
     if (!ctx) return;
@@ -19720,7 +19768,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function showPurse(which, n) {
     purse[which] = n;
     var spans = document.querySelectorAll('[data-' + which + ']');
-    for (var i = 0; i < spans.length; i++) spans[i].textContent = formatNum(n);
+    for (var i = 0; i < spans.length; i++) spans[i].textContent = shortNum(n);
   }
   function hop(which) {
     var pill = $('purse-' + which);
@@ -20141,7 +20189,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         el.hudMeters.classList.toggle('is-best', Boolean(state.pastBest));
       }
       setText(el.hudRunBerries, 'runB', formatNum(state.runBerries));
-      setText(el.hudTotalBerries, 'totalB', '(' + formatNum(state.totalBerries) + ')');
+      setText(el.hudTotalBerries, 'totalB', '(' + shortNum(state.totalBerries) + ')');
       var rush = state.rush > 0 ? Math.ceil(state.rush * 20) * 5 : 0;
       if (hudLast.rush !== rush) {
         hudLast.rush = rush;
@@ -20343,6 +20391,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     hush: function () { hushToast(); hushPop(); },
     many: many,
     formatNum: formatNum,
+    shortNum: shortNum,
     stopEvents: stopEvents,
     showTitleBerries: function () { syncPurse('berries'); }
   };
@@ -20779,7 +20828,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     machine.kind = res.kind;
     machine.near = false;
     el.sign.textContent = kind === 'sure' ? 'Guaranteed Prize!' : (res.lucky ? 'Lucky Spin!' : (kind === 'free' ? 'Free Spin!' : 'Spin Machine'));
-    el.wallet.textContent = BAF.UI.formatNum(berries() - (res.outcome === 'berries' ? res.amount : 0));
+    el.wallet.textContent = BAF.UI.shortNum(berries() - (res.outcome === 'berries' ? res.amount : 0));
     var drop = function () {
       el.prompt.textContent = 'TAP BOX TO OPEN!';
       setPhase('dispensing');
@@ -20990,7 +21039,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     var next = nextKind();
     el.btnAgain.style.display = next ? '' : 'none';
     el.btnAgain.textContent = next === 'free' ? 'Free Spin!' : 'Spin Again \u2022 ' + BAF.UI.formatNum(next === 'sure' ? Storage.sureCost() : Storage.boxCost()) + BERRY;
-    el.wallet.textContent = BAF.UI.formatNum(berries());
+    el.wallet.textContent = BAF.UI.shortNum(berries());
     placeResult();
     if (colors) confettiBurst(colors, theme === 'fabtastic' ? 30 : 20);
   }
@@ -22613,6 +22662,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       window.setTimeout(news, 350);
       if (UI.byKey()) focusNext();
       BAF.Carry.again();
+      BAF.Storage.catchUp();
     },
     hide: () => {
       BAF.Sheets.close();
@@ -27216,7 +27266,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     togglePause,
     goHome,
     cheat,
-    getState
+    getState,
+    reread: () => { loadPersistentState(); syncHUD(true); }
   };
   if (/^(([\w-]+\.)*localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)) window.BAF.game = {
     start,

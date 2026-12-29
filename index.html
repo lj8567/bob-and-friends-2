@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Bob &amp; Friends 2" />
-  <meta name="theme-color" content="#CBEBFB" />
+  <meta name="theme-color" content="#79BC58" />
   <meta name="color-scheme" content="only light" />
   <title>Bob and Friends 2</title>
   <style>
@@ -961,6 +961,7 @@ html, body {
   .recap-stamp { font-size: 17px; margin-top: -6px; right: 66px; }
 }
 #juice { position: fixed; inset: 0; z-index: 400; overflow: hidden; pointer-events: none; }
+.edge { position: fixed; z-index: 401; left: 0; right: 0; height: 6px; pointer-events: none; }
 #juice i, #juice span { position: absolute; left: 0; top: 0; }
 #juice i { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; animation: juiceBit 0.46s ease-out forwards; }
 #juice span { font-size: 17px; font-weight: 900; color: #FFFDF5; text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink); white-space: nowrap; animation: juiceWord 0.95s ease-out forwards; }
@@ -2119,6 +2120,8 @@ html, body {
 #opening > * { animation: openingIn 300ms ease-out 400ms both; }
 #opening b { font-size: 25px; font-weight: 900; line-height: 1.1; color: #FFFDF5; text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink), 1.5px 1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink), -1.5px -1.5px 0 var(--ink); }
 #opening small { max-width: 270px; min-height: 2.6em; font-size: 14px; font-weight: 800; line-height: 1.3; color: #23401A; animation-delay: 12s; }
+.is-opening.is-dark > #opening { background: #365F49; }
+.is-dark > #opening small { color: #E4F0D6; }
 @keyframes openingIn { from { opacity: 0; transform: translateY(6px); } }
 #farm, #place { position: absolute; inset: 0; overflow: hidden; background: #79BC58; }
 #farm { z-index: 5; }
@@ -2531,6 +2534,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   </noscript>
   <div id="app-root">
     <div id="stage" class="is-opening">
+      <script>{ const h = new Date().getHours(); if (h >= 20 || h < 6) document.getElementById('stage').classList.add('is-dark'); }</script>
       <div id="opening" role="status">
         <svg width="104" height="92" viewBox="0 0 96 84" aria-hidden="true">
           <circle cx="29" cy="24" r="10" fill="#B67C4E" stroke="#4A2E1B" stroke-width="3.5"/>
@@ -3012,7 +3016,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.1.6", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.1.7", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -8515,6 +8519,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       skyTop: '#CBEBFB',
       skyMid: '#E6F5FC',
       skyBot: '#FFFDF4',
+      foot: '#7FB179',
       hillFar: '#B5D6B2',
       hillMid: '#8FBC8B',
       hillNear: '#74A874',
@@ -8528,6 +8533,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       skyTop: '#FDE2B8',
       skyMid: '#FEEEE0',
       skyBot: '#FFF5DC',
+      foot: '#CD8961',
       hillFar: '#DFAC78',
       hillMid: '#C97B4B',
       hillNear: '#A95C3A',
@@ -8541,6 +8547,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       skyTop: '#9B7BB8',
       skyMid: '#F59B82',
       skyBot: '#FFE2A8',
+      foot: '#BF87A6',
       hillFar: '#C889A7',
       hillMid: '#E89B96',
       hillNear: '#F8BE9F',
@@ -8554,6 +8561,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       skyTop: '#1F2547',
       skyMid: '#3E3B6E',
       skyBot: '#6A5A8C',
+      foot: '#695A8C',
       hillFar: '#2E2E5A',
       hillMid: '#393463',
       hillNear: '#473D6E',
@@ -8675,6 +8683,14 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       mid: 'rgb(' + Math.round(midR) + ',' + Math.round(midG) + ',' + Math.round(midB) + ')',
       bot: 'rgb(' + Math.round(botR) + ',' + Math.round(botG) + ',' + Math.round(botB) + ')'
     };
+  }
+  function edges(meters) {
+    var weights = getBiomeWeights(meters);
+    return ['skyTop', 'foot'].map(function (part) {
+      var sum = [0, 0, 0];
+      BIOMES.forEach(function (b, i) { getRgb(b[part]).forEach(function (v, k) { sum[k] += v * weights[i]; }); });
+      return sum;
+    });
   }
   function buildConstellations() {
     return [
@@ -10610,6 +10626,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     BIOMES: BIOMES,
     createBgState: createBgState,
     getBiomeInfo: getBiomeInfo,
+    edges: edges,
     drawBackground: drawBackground,
     drawPlatform: drawPlatform,
     drawHazard: drawHazard
@@ -10626,6 +10643,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   var HW = 390, HH = 570;
   var ROOMS = ['bear', 'redpanda', 'pigeon', 'kiwi', 'deer'];
   var night = false;
+  var abed = false;
   var shut = {};
   var filling = null;
   var PATHS = {};
@@ -14268,6 +14286,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (!ctx) return;
     var o = opts || {}, placed = o.placed || {}, t = o.time || 0, n = o.berries || 0, i;
     night = !!o.night;
+    abed = night && !o.up;
     shut = o.shut || {};
     filling = o.filling && shut[o.filling.key] ? { key: o.filling.key, q: Math.round(Math.max(0, Math.min(1, o.filling.q || 0)) * 100) / 100 } : null;
     var sc = bakeScale(o.pxScale, 4);
@@ -14300,9 +14319,9 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (shut[key]) return;
     inRoom(c, key, function () {
       liveLayer(c, key, placed, t, 'live', n);
-      if (ROOMS.indexOf(key) !== -1) animal(c, key, t, gearFor(gear, key), pose || (night ? sleepPose(key, t) : null), 0.92);
+      if (ROOMS.indexOf(key) !== -1) animal(c, key, t, gearFor(gear, key), pose || (abed ? sleepPose(key, t) : null), 0.92);
       liveLayer(c, key, placed, t, 'over', n);
-      if (night && !pose && ROOMS.indexOf(key) !== -1) snores(c, key, t);
+      if (abed && !pose && ROOMS.indexOf(key) !== -1) snores(c, key, t);
     }, true);
   }
   function bounceRoom(c, key, k, img, sc, placed, t, n, gear) {
@@ -22117,7 +22136,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   let spare = 0;
   let night = null;
   let camTo = null;
-  let slide = 0;
+  const slide = { x: 0, y: 0 };
   const crew = {};
   let puffs = [];
   const SPOT = {
@@ -22394,10 +22413,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (press || (ev.button && ev.pointerType === 'mouse')) return;
     Audio.unlock();
     quietUntil = 0;
-    slide = 0;
+    slide.x = slide.y = 0;
     camTo = null;
     const b = ev.target.closest('[data-act]');
-    press = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, cx: pic.cam.x, cy: pic.cam.y, moved: false, picking: false, lx: ev.clientX, vx: 0, on: b };
+    press = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, cx: pic.cam.x, cy: pic.cam.y, moved: false, picking: false, lx: ev.clientX, ly: ev.clientY, lt: performance.now(), vx: 0, vy: 0, on: b };
     if (b && b.dataset.act === 'patch' && Farm.isRipe(farm().patches[Number(b.dataset.arg)])) {
       press.picking = true;
       if (BAF.Sheets.isOpen()) BAF.Sheets.close();
@@ -22414,8 +22433,13 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     const dx = ev.clientX - press.x, dy = ev.clientY - press.y;
     if (!press.moved && Math.hypot(dx, dy) < 7) return;
     press.moved = true;
-    press.vx = press.vx * 0.6 + (ev.clientX - press.lx) * 0.4;
-    press.lx = ev.clientX;
+    const now = performance.now(), gap = now - press.lt;
+    if (gap >= 4) {
+      const q = 1 - Math.pow(0.6, gap / 17);
+      press.vx += ((ev.clientX - press.lx) / gap * 1000 - press.vx) * q;
+      press.vy += ((ev.clientY - press.ly) / gap * 1000 - press.vy) * q;
+      press.lx = ev.clientX; press.ly = ev.clientY; press.lt = now;
+    }
     pic.cam.x = press.cx + dx;
     pic.cam.y = press.cy + dy;
     pic.hold(spare);
@@ -22427,7 +22451,11 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     press = null;
     tapped = { on: ev.type === 'pointerup' ? p.on : null, t: performance.now() };
     if (p.picking) { quietUntil = performance.now() + 400; window.setTimeout(sowNext, 420); return; }
-    if (p.moved) { quietUntil = performance.now() + 400; slide = calm.matches ? 0 : clamp(p.vx, -30, 30); return; }
+    if (p.moved) {
+      quietUntil = performance.now() + 400;
+      if (!calm.matches && performance.now() - p.lt < 90) { slide.x = clamp(p.vx, -1800, 1800); slide.y = clamp(p.vy, -1800, 1800); }
+      return;
+    }
     if (!p.on && ev.type === 'pointerup' && BAF.Sheets.isOpen()) BAF.Sheets.close();
   }
   let tapped = { on: null, t: 0 };
@@ -22443,6 +22471,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     glide(pic.aim(p[0], p[1], W / 2, spare ? top + (H - spare - top) * 0.56 : H * 0.46, spare), ms);
   }
   function glide(to, ms) {
+    slide.x = slide.y = 0;
     if (calm.matches || !(ms > 1)) { pic.cam.x = to.x; pic.cam.y = to.y; camTo = null; slideHot(); return; }
     camTo = { x0: pic.cam.x, y0: pic.cam.y, x: to.x, y: to.y, t: secs(), d: ms / 1000 };
   }
@@ -22640,9 +22669,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       if (q >= 1) camTo = null;
       slideHot();
       busy = true;
-    } else if (Math.abs(slide) > 0.4) {
-      pic.cam.x += slide;
-      slide *= 0.93;
+    } else if (Math.hypot(slide.x, slide.y) > 24) {
+      const left = Math.pow(0.013, Math.min(50, ms - lastDraw) / 1000), far = (1 - left) / 4.343;
+      pic.cam.x += slide.x * far; pic.cam.y += slide.y * far;
+      slide.x *= left; slide.y *= left;
       pic.hold(spare);
       slideHot();
       busy = true;
@@ -22741,7 +22771,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     isClear: clear,
     under,
     isOn: () => on,
-    refresh, cover, act, onScreen, focusNext, lookAt: (what, i) => lookAt(spotFor(what, i), 320), open: openSheet, won, isNight,
+    refresh, cover, act, onScreen, focusNext, lookAt: (what, i) => lookAt(spotFor(what, i), 320), open: openSheet, won, isNight, asleep,
     news,
     setNight: (v) => { night = v; if (pic) pic.forget(); lastDraw = 0; },
     send: () => { muster(); lastDraw = 0; },
@@ -23207,7 +23237,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     const s = Store.raw(), placed = {}, worn = {};
     s.decorPlaced.forEach((id) => { placed[id] = true; });
     Farm.home().forEach((f) => { worn[f] = Farm.gear(Farm.wearing(f)); });
-    return { fh: s.farm.fh, placed, gear: worn, berries: s.totalBlueberries, night: BAF.Home.isNight() };
+    return { fh: s.farm.fh, placed, gear: worn, berries: s.totalBlueberries, night: BAF.Home.isNight(), up: !BAF.Home.asleep() };
   }
   const SHUT = (fh) => { const o = {}; R.WHO.forEach((f, i) => { if (i >= fh) o[f] = 'Level ' + (i + 1); }); if (fh < R.grounds.from) { o.hall = 'Level ' + R.grounds.from; o.store = 'Level ' + R.grounds.from; } return o; };
   function fitHouse(w, hi, top, foot) {
@@ -23223,7 +23253,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     c.translate(z.x, z.y);
     c.scale(z.s, z.s);
     House.beside(c, -z.x / z.s, (w - z.x) / z.s, -z.y / z.s, t, who.night);
-    House.drawHouse(c, { placed: who.placed, time: t, pxScale: Math.min(window.devicePixelRatio || 1, 2) * z.s, berries: who.berries, gear: who.gear, shut: SHUT(who.fh), night: who.night });
+    House.drawHouse(c, { placed: who.placed, time: t, pxScale: Math.min(window.devicePixelRatio || 1, 2) * z.s, berries: who.berries, gear: who.gear, shut: SHUT(who.fh), night: who.night, up: who.up });
   }
   let inside = null;
   VIEWS.inside = {
@@ -23562,6 +23592,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   const SECOND = { gardener: [8.45, 13.35], cook: [3.4, 12.7], postie: [6.1, 14.4], guard: [5.6, 16.9], explorer: [3.7, 7.7], crown: [5.4, 8.5] };
   const ASLEEP = [[3, 9.7], [4.1, 10.3], [5, 9.8], [3.1, 8.7], [5.1, 8.8]];
   let pic = null, who = null, crew = [], press = null;
+  const dark = (n) => Boolean(n.night) || BAF.Home.isNight();
+  const abed = (n) => Boolean(n.night) || BAF.Home.asleep();
   function owned(n) {
     const out = {};
     Object.keys(n.rooms).forEach((f) => Farm.pieces(f).slice(0, n.rooms[f]).forEach((p) => { out[p.id] = true; }));
@@ -23569,7 +23601,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   }
   function state(n) {
     return {
-      fh: n.fh, night: Boolean(n.night), stone: 0, flags: [[P.flagAt(n.best), '#F2684A']], basket: true,
+      fh: n.fh, night: dark(n), stone: 0, flags: [[P.flagAt(n.best), '#F2684A']], basket: true,
       lv: { kitchen: n.kitchen, post: n.post, wells: n.wells, hives: n.hives, patches: n.patches.map((p) => p[0]) }, plots: {},
       crop: (i) => n.patches[i][1] || 'bluecrop', stage: (i) => n.patches[i][2]
     };
@@ -23577,9 +23609,9 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function muster(n) {
     const used = {};
     crew = Object.keys(n.worn).map((f, i) => {
-      const job = R.JOB_OF[n.worn[f]], g = Farm.gear(n.worn[f], true), p = n.night ? ASLEEP[i] : used[job] ? SECOND[job] : SPOT[job];
+      const job = R.JOB_OF[n.worn[f]], g = Farm.gear(n.worn[f], true), p = abed(n) ? ASLEEP[i] : used[job] ? SECOND[job] : SPOT[job];
       used[job] = true;
-      return { form: f, i, x: p[0], y: p[1], s: 0.8, flip: p[0] > 8 || p[1] > 15 ? -1 : 1, hat: g.hatId, fit: g.outfitId, asleep: Boolean(n.night) };
+      return { form: f, i, x: p[0], y: p[1], s: 0.8, flip: p[0] > 8 || p[1] > 15 ? -1 : 1, hat: g.hatId, fit: g.outfitId, asleep: abed(n) };
     });
   }
   function slide() { $('place-hot').style.transform = 'translate3d(' + pic.cam.x.toFixed(1) + 'px,' + pic.cam.y.toFixed(1) + 'px,0)'; }
@@ -23633,7 +23665,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     paint: (t) => {
       if (!pic.size.W) return;
       pic.show(state(who));
-      pic.draw(t, { crew, fire: true, over: (c, q) => { if (who.night) crew.forEach((m) => BAF.FarmArt.zzz(c, K.sx(m.x, m.y), K.sy(m.x, m.y) - 44, (calm.matches ? 1 : q) + m.i)); } });
+      pic.draw(t, { crew, fire: true, over: (c, q) => { crew.filter((m) => m.asleep).forEach((m) => BAF.FarmArt.zzz(c, K.sx(m.x, m.y), K.sy(m.x, m.y) - 44, (calm.matches ? 1 : q) + m.i)); } });
     }
   });
   let z = null;
@@ -23646,7 +23678,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       if (!z) return;
       const gear = {};
       Object.keys(who.worn).forEach((f) => { gear[f] = Farm.gear(who.worn[f], true); });
-      Rooms.drawHouse(c, w, hi, t, { fh: who.fh, placed: owned(who), gear, berries: 100 * Math.pow(3, who.fh), night: Boolean(who.night) }, z);
+      Rooms.drawHouse(c, w, hi, t, { fh: who.fh, placed: owned(who), gear, berries: 100 * Math.pow(3, who.fh), night: dark(who), up: !abed(who) }, z);
     }
   });
 })();
@@ -26028,6 +26060,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       }
     } else {
       player.vy += GRAVITY * dt;
+      player.y += GRAVITY * dt * (1 / 60 - dt) / 2;
     }
     puffShown = lerp(puffShown, formId === 'redpanda' ? puff / perks.redpanda.boom : 0, Math.min(1, dt * 11));
     player.y += player.vy * dt;
@@ -27378,6 +27411,100 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   } else {
     init();
   }
+})();
+</script>
+<script data-file="farm/edges.js">
+(function () {
+  'use strict';
+  const BAF = window.BAF, { UI } = BAF;
+  const $ = (id) => document.getElementById(id);
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const iphone = 'standalone' in window.navigator;
+  const OVER = ['pause-modal', 'gameover-modal', 'secondlife-modal', 'letter', 'recap', 'recap-streak', 'recap-moment', 'bignews', 'stats-page', 'missions-page', 'days-page', 'friends-page', 'howto-page', 'settings-modal', 'dev', 'mystery-machine-overlay'];
+  const N = 128, row = document.createElement('canvas');
+  row.width = N;
+  row.height = 1;
+  function along(canvas, top) {
+    if (canvas.width < 2 || canvas.height < 16) return null;
+    const c = row.getContext('2d', { willReadFrequently: true });
+    c.clearRect(0, 0, N, 1);
+    c.drawImage(canvas, 0, top ? 1 : canvas.height - 3, canvas.width, 2, 0, 0, N, 1);
+    const d = c.getImageData(0, 0, N, 1).data;
+    const tally = {};
+    let most = null;
+    for (let k = 0; k < d.length; k += 4) {
+      if (d[k + 3] < 255) return null;
+      const near = [d[k], d[k + 1], d[k + 2]].map((v) => v >> 4).join(), t = tally[near] = tally[near] || { n: 0, sum: [0, 0, 0] };
+      t.n++;
+      t.sum.forEach((v, i) => { t.sum[i] = v + d[k + i]; });
+      if (!most || t.n > most.n) most = t;
+    }
+    if (most.n > N / 5) return most.sum.map((v) => v / most.n);
+    return [0, 1, 2].map((i) => { const v = []; for (let k = i; k < d.length; k += 4) v.push(d[k]); return v.sort((a, b) => a - b)[N / 2]; });
+  }
+  const rgba = (text) => { const n = text.match(/[\d.]+/g).map(Number); return n.length > 3 ? n : n.concat(1); };
+  const over = (under, c, q) => under.map((v, i) => v + (c[i] - v) * c[3] * (q === undefined ? 1 : q));
+  function through(under, layer, top) {
+    const s = window.getComputedStyle(layer);
+    under = over(under, rgba(s.backgroundColor));
+    s.backgroundImage.split(/(?=(?:linear|radial)-gradient\()/).reverse().forEach((g) => {
+      const c = g.match(/rgba?\([^)]*\)/g);
+      if (!c) return;
+      const first = rgba(c[0]), last = rgba(c[c.length - 1]);
+      if (/^linear/.test(g)) under = over(under, top ? first : last);
+      else { under = over(under, last); if (top) under = over(under, first, 0.4 * last[3]); }
+    });
+    return under;
+  }
+  const up = (n) => !n.classList.contains('is-hidden') && (n.parentNode.id !== 'recap' || (n.classList.contains('is-on') && up(n.parentNode)));
+  let last = [[121, 188, 88], [121, 188, 88]];
+  function colour(top) {
+    const i = top ? 0 : 1, at = top ? 3 : window.innerHeight - 3;
+    let c = null;
+    if (UI.mode() !== 'title') c = BAF.World.edges(BAF.Engine.getState().meters)[i];
+    else if (!BAF.Rooms.isOpen()) c = along($('farm-canvas'), top);
+    else {
+      const pane = $('place-pane'), box = pane.getBoundingClientRect(), solid = window.getComputedStyle(pane).backgroundImage !== 'none';
+      c = solid && box.left < 3 && box.top <= at && box.bottom >= at ? through([255, 253, 245], pane, top) : along($('place-canvas'), top);
+    }
+    c = c || last[i];
+    OVER.forEach((id) => { if (up($(id)) && !(top && id === 'dev')) c = through(c, $(id), top); });
+    return c;
+  }
+  const hex = (c) => '#' + c.map((v) => ('0' + Math.round(v).toString(16)).slice(-2)).join('');
+  let said = false;
+  function pin(c, side) {
+    const n = document.createElement('i');
+    n.className = 'edge';
+    n.style[side] = '0';
+    n.style.backgroundColor = hex(c);
+    document.body.appendChild(n);
+    window.setTimeout(() => n.remove(), 120);
+  }
+  function check(again) {
+    if (document.hidden) return;
+    const now = [colour(true), colour(false)], climbing = UI.mode() === 'playing';
+    if (said && again !== true && now.every((c, i) => c.every((v, k) => Math.abs(v - last[i][k]) < (climbing ? 10 : 4)))) return;
+    said = true;
+    last = now;
+    theme.setAttribute('content', hex(now[0]));
+    if (iphone) { pin(now[0], 'top'); pin(now[1], 'bottom'); }
+  }
+  let later = 0, key = '';
+  function look() { check(); window.clearTimeout(later); later = window.setTimeout(check, 450); }
+  function tick() {
+    if (document.hidden) return;
+    const k = UI.mode() === 'title' ? [BAF.Home.isNight(), BAF.Storage.raw().farm.fh, BAF.Rooms.view()].join() : Math.round(BAF.Engine.getState().meters / 150);
+    if (k === key) return;
+    key = k;
+    look();
+  }
+  const eye = new window.MutationObserver(look);
+  ['farm', 'place'].concat(OVER).forEach((id) => eye.observe($(id), { attributes: true, attributeFilter: ['class', 'data-view'] }));
+  window.setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', () => window.setTimeout(() => check(true), 60));
+  window.addEventListener('resize', () => { window.clearTimeout(later); later = window.setTimeout(() => check(true), 250); });
+  BAF.Edges = { check, colours: () => last.map(hex) };
 })();
 </script>
 </body>

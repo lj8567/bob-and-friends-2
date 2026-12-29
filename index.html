@@ -3016,7 +3016,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.1.7", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.1.8", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -3100,7 +3100,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     start: { coins: 60, berries: 0 },
     minutesPer1000: 1,
     farmhouse: {
-      coins: [0, 0, 40, 80, 450, 2000, 8000, 15000, 35000, 60000, 120000],
+      coins: [0, 0, 40, 80, 450, 2000, 8000, 15000, 35000, 60000, 160000],
       mins: [0, 0, 5, 45, 240, 600, 2160, 4320, 8640, 12960, 17280],
       home: [0, 0, 2, 2, 3, 4, 5, 6, 8, 9, 10]
     },
@@ -15353,10 +15353,19 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     var lv = level(f);
     return { level: lv, have: count(f), of: of, from: R.piecesFor(of, lv), to: lv < R.MAX_LEVEL ? R.piecesFor(of, lv + 1) : of };
   }
+  function keptBack() {
+    var s = F();
+    return s.fh === 1 && !buildOf('farmhouse', 0) ? R.farmhouse.coins[2] : 0;
+  }
+  function canBuy(id) {
+    var p = piece(id);
+    return Boolean(p) && S().coins - p.price >= keptBack();
+  }
   function buyPiece(id) {
     var p = piece(id);
     var ground = Boolean(p) && R.GROUNDS.indexOf(p.room) !== -1;
     if (!p || owns(id) || !(ground ? groundsOpen() : lives(p.room))) return null;
+    if (!canBuy(id)) return null;
     var was = ground ? 0 : level(p.room);
     if (!BAF.Storage.spendCoins(p.price)) return null;
     S().decorOwned.push(id);
@@ -15833,7 +15842,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   BAF.Farm = {
     clean: clean,
     home: home, lives: lives, level: level, skill: skill, progress: progress, building: building,
-    pieces: pieces, piece: piece, owns: owns, count: count, nextPiece: nextPiece, buyPiece: buyPiece, putOut: putOut,
+    pieces: pieces, piece: piece, owns: owns, count: count, nextPiece: nextPiece, buyPiece: buyPiece, canBuy: canBuy, keptBack: keptBack, putOut: putOut,
     groundsOpen: groundsOpen, groundsOwned: groundsOwned, groundsBonus: groundsBonus,
     isOut: function (id) { return S().decorPlaced.indexOf(id) !== -1; },
     halves: halves, gear: gear, ownsSet: ownsSet, isPair: isPair, worth: worth, allSets: allSets, mySets: mySets, setName: setName,
@@ -16070,7 +16079,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       savedAt: whole(o.savedAt),
       turn: whole(o.turn),
       shift: whole(o.shift, 3e12),
-      dev: o.dev === undefined ? DEV_BUILD : o.dev === true,
+      dev: DEV_BUILD && o.dev !== false,
       name: typeof o.name === 'string' ? o.name.replace(/[\u0000-\u001f<>]/g, '').slice(0, 16) : '',
       highScore: whole(o.highScore, 1e7),
       totalBlueberries: whole(o.totalBlueberries),
@@ -16097,6 +16106,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       news: o.news === true,
       boost: o.boost ? 1 : 0,
       told: whole(o.told),
+      left: o.left && whole(o.left.m) ? { id: whole(o.left.id, 9e15), m: whole(o.left.m, 1e7), b: whole(o.left.b), t: whole(o.left.t, 9e15) } : null,
+      counted: o.counted && whole(o.counted.id, 9e15) ? { id: whole(o.counted.id, 9e15), m: whole(o.counted.m, 1e7), b: whole(o.counted.b) } : null,
       week: weekEntry(o.week),
       lastWeek: weekEntry(o.lastWeek)
     };
@@ -16130,6 +16141,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   }
   var copy = null;
   var behind = false;
+  var climbId = 0;
   var patched = false;
   function look() {
     if (behind) return true;
@@ -16179,7 +16191,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     } catch (e) {}
     BAF.Carry.offer(text);
     openIDB().then(function (db) {
-      if (!db || erased) return;
+      if (!db || erased || !heard) return;
       try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(text, KEY); } catch (e) {}
     });
   }
@@ -16196,23 +16208,39 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     waiting.splice(0).forEach(function (fn) { fn(); });
   }
   var came = null;
+  var heard = false;
   function compareCopies() {
+    var from = S.savedAt;
+    var done = function () { heard = true; settle(); };
     window.setTimeout(settle, 2500);
     openIDB().then(function (db) {
-      if (!db) return settle();
+      if (!db) return done();
       try {
         var req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(KEY);
-        req.onerror = settle;
+        req.onerror = done;
         req.onsuccess = function () {
           var other = null;
           try { other = req.result ? JSON.parse(req.result) : null; } catch (e) {}
           if (other && !settled && (came || whole(other.savedAt) > S.savedAt)) {
             use(other);
             dirty = true;
+          } else if (other && settled && !erased && !behind && whole(other.savedAt) > from) {
+            var put = false;
+            try {
+              other.turn = Math.max(whole(other.turn), S.turn) + 1;
+              window.localStorage.setItem(KEY, JSON.stringify(other));
+              put = window.localStorage.getItem(KEY) !== copy;
+            } catch (e) {}
+            heard = true;
+            if (put) { catchUp(); return; }
+            use(other);
+            dirty = true;
+            BAF.Engine.reread();
+            if (BAF.Home.isOn()) BAF.Home.show();
           }
-          settle();
+          done();
         };
-      } catch (e) { settle(); }
+      } catch (e) { done(); }
     });
   }
   var oldBest = 0;
@@ -16348,7 +16376,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     whenSettled: function (fn) { if (settled) fn(); else waiting.push(fn); },
     erase: function () {
       var turn = Math.max(S.turn, whole((readLocal() || {}).turn)) + 1;
-      var keep = JSON.stringify({ turn: turn, muted: S.muted, musicOn: S.musicOn, tilt: S.tilt, tiltSense: S.tiltSense });
+      var keep = JSON.stringify({ turn: turn, name: S.name, muted: S.muted, musicOn: S.musicOn, tilt: S.tilt, tiltSense: S.tiltSense });
       erased = true;
       if (timer) window.clearTimeout(timer);
       try { window.localStorage.setItem(KEY, keep); } catch (e) {}
@@ -16448,6 +16476,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       return true;
     },
     beginClimb: function () {
+      S.left = null;
+      climbId = Date.now();
       climbWon = [];
       dropFinished();
       climbFrom = fillMissions().map(function (m) { return m.p; });
@@ -16509,8 +16539,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     getRank: function () { return BAF.Loops.rank(S.xp); },
     rankPay: rankPay,
     dayPay: dayPay,
-    getDay: function () {
-      var now = BAF.Clock.date();
+    getDay: function (at) {
+      var now = at || BAF.Clock.date();
       var today = dayOf(now);
       var done = S.lastDay >= today;
       var missed = done || !S.lastDay ? 0 : Math.max(0, Math.round((Date.parse(today) - Date.parse(S.lastDay)) / 864e5) - 1);
@@ -16525,18 +16555,22 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         left: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now
       };
     },
-    endClimb: function (meters, berries) {
-      var now = BAF.Clock.date();
+    endClimb: function (meters, berries, id, at) {
+      var now = at || BAF.Clock.date();
       var today = dayOf(now);
       var out = { day: null, found: 0 };
       climb = null;
+      S.left = null;
       out.rank = BAF.Loops.rank(S.xp);
       out.rank.ups = ups.splice(0);
-      out.farm = BAF.Farm.climbed(whole(meters), whole(berries));
+      var which = id || climbId;
+      var had = S.counted && S.counted.id === which ? S.counted : null;
+      out.farm = BAF.Farm.climbed(Math.max(0, whole(meters) - (had ? had.m : 0)), Math.max(0, whole(berries) - (had ? had.b : 0)));
+      if (had || id) S.counted = { id: which, m: Math.max(whole(meters), had ? had.m : 0), b: Math.max(whole(berries), had ? had.b : 0) };
       if (!(meters >= 300)) return out;
       if (S.lastDay > dayOf(new Date(now.getTime() + 36 * 3600 * 1000))) S.lastDay = today;
       if (S.lastDay < today) {
-        out.day = Storage.getDay();
+        out.day = Storage.getDay(at);
         S.days++;
         S.lastDay = today;
         S.streak = out.day.day;
@@ -16554,6 +16588,20 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       }
       touch(true);
       return out;
+    },
+    keepClimb: function (meters, berries) {
+      if (!(meters > 0) || !climbId) return;
+      S.left = { id: climbId, m: whole(meters, 1e7), b: whole(berries), t: BAF.Clock.now() };
+      touch(true);
+    },
+    settleClimb: function () {
+      var l = S.left;
+      if (!l || !l.id) return null;
+      S.left = null;
+      var score = Storage.recordScore(l.m);
+      var end = Storage.endClimb(l.m, l.b, l.id, l.t && l.t < BAF.Clock.now() ? new Date(l.t) : undefined);
+      touch(true);
+      return { meters: l.m, isNewBest: score.isNewBest, end: end };
     },
     isFresh: function (setId) {
       if (setId === 'farm') return false;
@@ -16599,19 +16647,21 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       return { left: of - Math.min(of, S.luck), of: of };
     },
     neverLucky: neverLucky,
+    DEV_BUILD: DEV_BUILD,
     rollMysteryBox: function (kind) {
       var sure = kind === 'sure';
       var free = kind === 'free';
       if (free && !S.freeBoxes) return { ok: false, reason: 'none' };
       var cost = free ? 0 : (sure ? Storage.sureCost() : Storage.boxCost());
       if (S.totalBlueberries < cost) return { ok: false, reason: 'insufficient', totalBlueberries: S.totalBlueberries };
+      var empty = !Storage.hasPrizesLeft();
+      if (empty && !free) return { ok: false, reason: 'complete', totalBlueberries: S.totalBlueberries };
       if (free) S.freeBoxes--;
       if (!sure && S.welcome === 1) {
         S.totalBlueberries -= cost;
         S.stats.spent += cost;
         return Storage.openWelcomeBox();
       }
-      if (sure && !Storage.hasPrizesLeft()) return { ok: false, reason: 'complete', totalBlueberries: S.totalBlueberries };
       var never = !sure && neverLucky();
       var lucky = !sure && !never && S.luck >= BAF.Missions.LUCKY_AFTER && Storage.hasPrizesLeft();
       sure = sure || lucky;
@@ -16629,7 +16679,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         tier = r < line[2] ? 'cool' : (r < line[3] ? 'epic' : 'fabtastic');
         if (!fresh[tier].length) tier = null;
       }
-      if (!sure && r < line[0]) {
+      if (!sure && r < line[0] && !(empty && !never)) {
         res = { outcome: 'miss' };
       } else if (!tier) {
         var back = Math.round(Storage.boxCost() / 2);
@@ -19720,7 +19770,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   }
   function openSettings() {
     el.settingsModal.classList.remove('is-hidden', 'is-asking');
-    el.btnDev.classList.toggle('is-hidden', !BAF.Dev);
+    el.btnDev.classList.toggle('is-hidden', !BAF.Dev || !Storage.DEV_BUILD);
     $('btn-keep').classList.toggle('is-hidden', !BAF.Carry.canKeep);
     setOverlay('settings', true);
     if (cameFrom) el.btnSettingsClose.focus({ preventScroll: true });
@@ -19765,7 +19815,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   }
   var newer = false, opened = Date.now(), isAgain = Boolean(window.performance && performance.navigation && performance.navigation.type === 1);
   function changeOver() {
-    if (!newer || !BAF.Home.isClear() || BAF.Dev.isOpen() || (isAgain && Date.now() - opened < 600000)) return;
+    if (!newer || !BAF.Home.isClear() || (BAF.Dev && BAF.Dev.isOpen()) || (isAgain && Date.now() - opened < 600000)) return;
     newer = false;
     Storage.flush();
     window.location.reload();
@@ -20877,7 +20927,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     var s = Storage.raw();
     if (kind === 'free') return s.freeBoxes > 0;
     if (kind === 'sure') return s.totalBlueberries >= Storage.sureCost() && Storage.hasPrizesLeft();
-    return s.totalBlueberries >= Storage.boxCost();
+    return s.totalBlueberries >= Storage.boxCost() && Storage.hasPrizesLeft();
   }
   function start(kind, done) {
     if (machine.phase !== 'idle') return false;
@@ -21986,7 +22036,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     $(id).addEventListener('click', (ev) => { ev.stopPropagation(); Audio.unlock(); fn(ev); });
   }
   on('day-play', () => { closeTop(); UI.climb(); });
-  on('btn-free-box', () => { closeTop(); Audio.playDoor(); BAF.Rooms.open('barn'); BAF.Spin.start('free', () => BAF.Rooms.again()); });
+  on('btn-free-box', () => { closeTop(); Audio.playDoor(); BAF.Rooms.open('barn'); BAF.Spin.start('free', (won) => { if (won) BAF.Rooms.open('rail', won); else BAF.Rooms.again(); }); });
   Array.prototype.forEach.call(document.querySelectorAll('.page'), (node) => {
     UI.stopEvents(node);
     node.addEventListener('click', (ev) => { if (ev.target === node || (ev.target.closest && ev.target.closest('[data-close-page]'))) closeTop(); });
@@ -22034,7 +22084,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       get size() { return { W, H, w, h, k }; },
       resize(width, height, sky) {
         const d = Math.min(window.devicePixelRatio || 1, 2);
-        if (W === width && H === height && d === dpr && room === (sky || 0)) return false;
+        if (W === width && H === height && d === dpr && room === (sky || 0) && canvas.width === Math.round(W * dpr) && canvas.height === Math.round(H * dpr)) return false;
         const mid = W && s ? [(W / 2 - view.x - cam.x) / view.s, (H / 2 - view.y - cam.y) / view.s] : null;
         W = width; H = height; dpr = d; room = sky || 0;
         k = clamp(W / 390, 0.8, 1.25);
@@ -22615,7 +22665,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     lastDraw = 0;
   }
   function news() {
-    if (!farm().news.length || away || BAF.Rooms.isOpen() || BAF.Guide.busy() || UI.isCovered()) return;
+    if (!on || !farm().news.length || away || BAF.Rooms.isOpen() || BAF.Guide.busy() || UI.isCovered()) return;
     const list = Farm.takeNews();
     const big = list.filter((n) => n.what === 'farmhouse');
     const small = list.filter((n) => n.what !== 'farmhouse');
@@ -23080,6 +23130,12 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       show(name, i);
     },
     close,
+    toBuild: () => {
+      const body = $('sheet-body'), btn = open && body.querySelector('button.pay.is-wide.is-honey');
+      if (!btn) return;
+      const over = btn.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom + 14;
+      if (over > 0) body.scrollTop += over;
+    },
     isOpen: () => Boolean(open),
     name: () => open ? open.name : '',
     tick: () => {
@@ -23310,6 +23366,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   const isGround = (f) => R.GROUNDS.indexOf(f) !== -1;
   let tab = 'things';
   let bounce = 0;
+  let bought = -9;
   let close1 = '';
   const TALL = { deer_10: 15, bear_12: 15, pigeon_11: 11, kiwi_11: 9, bear_10: 7, redpanda_10: 6, pigeon_10: 6, redpanda_11: 4, pigeon_9: 9, pigeon_6: 3 };
   const clothesIcon = (id, w, hi, all) => D.cv(w, hi, (c) => {
@@ -23325,14 +23382,20 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   }
   function buy(p, b, redo) {
     const s = Store.raw();
+    if (secs() - bought < 0.45) return;
     if (s.coins < p.price) {
       Audio.playBoxMiss();
       UI.toast(D.words('coins', p.price - s.coins) + ' more for that.', 2000);
       return;
     }
+    if (!Farm.canBuy(p.id)) {
+      Audio.playBoxMiss();
+      UI.toast('The roof first! It takes ' + D.words('coins', Farm.keptBack()) + ', and there’s nothing to sell until it’s mended.', 3200);
+      return;
+    }
     const at = D.middle(b), got = Farm.buyPiece(p.id);
     if (!got) return;
-    bounce = secs();
+    bounce = bought = secs();
     close1 = isGround(p.room) ? p.id : '';
     Audio.playHatBuy();
     UI.burst(at[0], at[1], '', 12);
@@ -23344,11 +23407,11 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     else UI.toast(isGround(p.room) ? p.name + '. London pays ' + R.pct(Farm.groundsBonus()) + ' more in all.' : p.desc, 2600);
   }
   function things(f, redo) {
-    const all = Farm.pieces(f), first = Farm.nextPiece(f), coins = Store.raw().coins;
+    const all = Farm.pieces(f), first = Farm.nextPiece(f);
     const want = all.filter((p) => !Farm.owns(p.id)), got = all.filter((p) => Farm.owns(p.id));
     const tile = (p) => {
       const mineToo = Farm.owns(p.id), out = mineToo && Farm.isOut(p.id);
-      return h('button.tile' + (first && p.id === first.id && coins >= p.price ? '.is-first' : ''), {
+      return h('button.tile' + (first && p.id === first.id && Farm.canBuy(p.id) ? '.is-first' : ''), {
         'data-quiet': true, 'data-k': p.id, pressed: mineToo ? (out ? true : 'no') : undefined, title: p.desc,
         label: p.name + (mineToo ? (out ? ', out' : ', put away') : ', ' + D.words('coins', p.price)),
         go: (ev, b) => {
@@ -23360,7 +23423,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
           redo();
         }
       }, D.cv(82, 58, (c, w, hi) => House.drawIcon(c, p.id, w, hi, 1)), h('span.name', null, p.name),
-      mineToo ? h('span.state', null, out ? 'Out' : 'Put away') : h('span.price' + (coins >= p.price ? '' : '.is-dear'), null, D.price('coins', p.price)));
+      mineToo ? h('span.state', null, out ? 'Out' : 'Put away') : h('span.price' + (Farm.canBuy(p.id) ? '' : '.is-dear'), null, D.price('coins', p.price)));
     };
     return [want.length ? h('div.tiles', null, want.map(tile)) : null, got.length ? h('p.sh-sub', null, want.length ? 'Already here' : 'Everything there is. Tap to put it away.') : null, got.length ? h('div.tiles', null, got.map(tile)) : null];
   }
@@ -23416,7 +23479,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       }
       const p = Farm.progress(f), bar = D.bar(p.have / p.of);
       for (let lv = 2; lv < R.MAX_LEVEL; lv++) bar.appendChild(h('u', { css: 'left:' + (R.piecesFor(p.of, lv) / p.of * 100).toFixed(1) + '%' }));
-      const next = Farm.nextPiece(f), tempt = next && Store.raw().coins >= next.price;
+      const next = Farm.nextPiece(f), tempt = next && Farm.canBuy(next.id);
       const t = (id, name, dot) => h('button', { pressed: tab === id ? true : 'no', go: () => { tab = id; redo(); $('place-pane').scrollTop = 0; } }, name, dot && h('i', { 'aria-hidden': 'true' }));
       return [h('div.rm-head', null, h('h2', null, R.NAME[f]), h('span.lvl', null, 'Level ' + p.level)),
         h('div.rm-meter', null, bar, h('small', null, levelLine(f, p))),
@@ -23486,8 +23549,9 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       const buttons = h('div.spins');
       if (s.freeBoxes) buttons.appendChild(button('free', '.sb-btn-play.is-only', 'Free spin!', s.freeBoxes === 1 ? 'You’ve got one waiting' : 'You’ve got ' + s.freeBoxes + ' waiting'));
       const short = cost - s.totalBlueberries;
-      buttons.appendChild(button('box', '.sb-btn-berry' + (first ? '.is-only' : ''), 'Spin ' + UI.formatNum(cost), short > 0 ? D.words('berries', short) + ' to go' : first ? 'Your very first!' : 'Could be anything!'));
-      if (!first) buttons.appendChild(button('sure', '.sb-btn-honey', 'Sure Spin ' + UI.formatNum(sure), !left ? 'You’ve won the lot!' : s.totalBlueberries < sure ? D.words('berries', sure - s.totalBlueberries) + ' to go' : 'Always a prize!'));
+      const lot = Farm.home().length < R.WHO.length ? 'The rest come with friends' : 'You’ve won the lot!';
+      buttons.appendChild(button('box', '.sb-btn-berry' + (first ? '.is-only' : ''), 'Spin ' + UI.formatNum(cost), !left ? lot : short > 0 ? D.words('berries', short) + ' to go' : first ? 'Your very first!' : 'Could be anything!'));
+      if (!first) buttons.appendChild(button('sure', '.sb-btn-honey', 'Sure Spin ' + UI.formatNum(sure), !left ? lot : s.totalBlueberries < sure ? D.words('berries', sure - s.totalBlueberries) + ' to go' : 'Always a prize!'));
       out.push(buttons);
       if (!first && !Store.neverLucky() && left) {
         const luck = Store.getLuck(), row = h('span', { 'aria-hidden': 'true' });
@@ -23536,13 +23600,15 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function tile(id, redo) {
     const rare = R.rarity(id), mine = Farm.ownsSet(id), pair = Farm.isPair(id), who = Farm.wearer(id), b = bolts(id), name = Farm.setName(id);
     const togo = b && !pair ? Math.max(b.hat < 5 ? b.hat : 0, b.outfit < 5 ? b.outfit : 0) : 0;
-    const note = !mine ? (togo ? togo + ' of 5 bolts' : rare === 'cool' ? 'To win' : rare.charAt(0).toUpperCase() + rare.slice(1)) : pair ? 'Pair' : Farm.halves(id).hat ? 'Hat only' : 'No hat';
+    const brings = mine ? '' : R.WHO.filter((f) => R.FIRST[f] === id && !Farm.lives(f))[0] || '';
+    const note = !mine ? (brings ? 'With ' + R.NAME[brings] : togo ? togo + ' of 5 bolts' : rare === 'cool' ? 'To win' : rare.charAt(0).toUpperCase() + rare.slice(1)) : pair ? 'Pair' : Farm.halves(id).hat ? 'Hat only' : 'No hat';
     return h('button.tile' + (mine ? '' : '.is-shut') + (rare === 'cool' ? '' : '.r-' + rare), {
       'data-quiet': true, 'data-k': id, pressed: mine ? (choosing === id ? true : 'no') : undefined,
-      label: name + (mine ? ', ' + note + ', worth ' + R.pct(Farm.worth(id)) + (who ? ', ' + R.NAME[who] + ' has it on' : '') : ', not won yet' + (togo ? ', ' + togo + ' of 5 bolts' : '')),
+      label: name + (mine ? ', ' + note + ', worth ' + R.pct(Farm.worth(id)) + (who ? ', ' + R.NAME[who] + ' has it on' : '') : brings ? ', ' + R.NAME[brings] + ' arrives in it' : ', not won yet' + (togo ? ', ' + togo + ' of 5 bolts' : '')),
       go: () => {
         if (!mine) {
           Audio.playBoxMiss();
+          if (brings) { UI.toast(R.NAME[brings] + ' arrives in ' + name + ', at Farmhouse Level ' + (R.WHO.indexOf(brings) + 1) + '.', 2800); return; }
           UI.toast(b ? name + ' is Fabtastic: it takes five bolts of cloth from the Spin Machine' + (togo ? ', and you’ve ' + togo + '.' : '.') : 'Win ' + name + ' on the Spin Machine.', 2800);
           return;
         }
@@ -23696,6 +23762,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reading = false;
   function begin() {
+    if (farm().began && reading) { reading = false; $('letter').classList.add('is-hidden'); $('farm').classList.remove('is-quiet'); }
     if (farm().began || reading) return;
     reading = true;
     $('letter').classList.remove('is-hidden');
@@ -23715,18 +23782,26 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     BAF.Home.refresh();
     BAF.Home.lookAt('post');
   }
-  const coinsDue = () => farm().step === 1;
+  function short() {
+    const s = Store.raw(), f = s.farm;
+    if (f.fh !== 1 || f.step < 2 || Farm.plan('farmhouse').on) return 0;
+    const piece = Farm.level('bear') < R.farmhouse.home[2] ? Farm.nextPiece('bear') : null;
+    return Math.max(0, R.farmhouse.coins[2] + (piece ? piece.price : 0) - s.coins);
+  }
+  const coinsDue = () => farm().step === 1 || short() > 0;
+  let took = -9;
   function takeCoins() {
-    if (!coinsDue()) return false;
-    const s = farm();
-    s.step = 2;
-    Store.addCoins(R.start.coins);
+    if (!coinsDue()) return performance.now() - took < 1500;
+    const s = farm(), first = s.step === 1, n = first ? R.start.coins : short();
+    s.step = Math.max(2, s.step);
+    took = performance.now();
+    Store.addCoins(n);
     Store.touch(true);
     const p = BAF.Home.onScreen('post');
-    UI.burst(p.x, p.y - 16, '+' + R.start.coins, 12);
-    UI.earn('coins', R.start.coins, p.x, p.y);
-    Audio.playCoins(R.start.coins);
-    UI.toast(R.start.coins + ' Bobcoins from Great-Uncle Bob. They mend roofs and buy furniture.', 3400);
+    UI.burst(p.x, p.y - 16, '+' + n, 12);
+    UI.earn('coins', n, p.x, p.y);
+    Audio.playCoins(n);
+    UI.toast(first ? n + ' Bobcoins from Great-Uncle Bob. They mend roofs and buy furniture.' : many(n, 'more Bobcoin') + ', tucked right at the back. That’s the roof paid for.', 3400);
     return true;
   }
   const act = (what, arg) => () => BAF.Home.act(what, arg);
@@ -23810,7 +23885,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     const b = R.NAME[Farm.bestBuilder()], NAMES = { kitchen: 'the Jam Kitchen', post: 'the Pigeon Post', tree: 'the Climbing Tree' };
     const text = p.what === 'soil' ? b + ' could improve the soil in patch ' + (p.i + 1) + '.' : p.what === 'well' ? (p.from ? b + ' could deepen the well.' : 'There’s room for a well.') : p.what === 'hive' ? (p.from ? b + ' could add to the beehive.' : 'There’s room for a beehive.') : b + ' could make ' + NAMES[p.what] + ' better.';
     const icon = p.what === 'soil' ? 'patch' : p.what;
-    return { key: p.what + p.i + p.to, icon, text, go: () => { Audio.unlock(); Audio.playTap(2); BAF.Home.open(p.what === 'soil' ? 'soil' : p.what, p.i); } };
+    return { key: p.what + p.i + p.to, icon, text, go: () => { Audio.unlock(); Audio.playTap(2); BAF.Home.open(p.what === 'soil' ? 'soil' : p.what, p.i); BAF.Sheets.toBuild(); } };
   }
   let news = null;
   function bigNews(n, movers, done) {
@@ -24226,8 +24301,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function pretend(m) {
     const berries = Math.round(m / 1000 * (14 + Math.random() * 8));
     Store.beginClimb();
-    Store.addStats({ plays: 1, seconds: Math.round(m / 45), distance: m, berries });
-    Store.tally('climbs', 1);
+    Store.addStats({ plays: 1, seconds: Math.round(m / 45), distance: m });
+    Store.tally('plays', 1);
     Store.addBlueberries(berries);
     Store.recordScore(m);
     const end = Store.endClimb(m, berries);
@@ -24320,7 +24395,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         title('Next climb'), row(b(s.boost ? 'Golden Start: ready' : 'Get a Golden Start', () => { s.boost = 1; settle(); }), b('Climb now', () => { close(); UI.climb(); }, '.is-big')),
         note('Once you’re climbing, the 🛠️ button jumps higher, adds hearts and calls friends.'),
         title('Best height'), row(field(s.highScore, (n) => { s.highScore = Math.min(1e7, n); settle(); }, 'Best height, in metres')),
-        title('Missions and ranks'), row(b('Finish all three missions', () => { const won = Store.devMissions(); if (won.length) UI.showMissionDone(won[won.length - 1]); settle(); }), b('New missions', () => { Store.devMissions(); Store.renewMissions(); settle(); })),
+        title('Missions and ranks'), row(b('Finish all three missions', () => { const won = Store.devMissions(); if (won.length) UI.showMissionDone(won[won.length - 1]); const up = Store.takeUps().pop(); if (up) UI.toast('Rank ' + up.rank + ': ' + BAF.Loops.rankName(up.rank) + '!', 2600); settle(); }), b('New missions', () => { Store.devMissions(); Store.renewMissions(); settle(); })),
         title('Day streak'), row([0, 1, 6, 7, 30, 100, 365].map((n) => b(n ? many(n, 'day') : 'None', () => { const d = new Date(Clock.now()); s.streak = n; s.bestStreak = Math.max(n, s.bestStreak); s.dayShift = 0; s.lastDay = n ? new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10) : ''; settle(); })))];
     }],
     save: ['Save', () => {
@@ -24358,6 +24433,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     $('dev-clock').textContent = 'Version ' + BAF.VERSION + '\n' + d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' }) + (Clock.shift() ? ' (' + (days >= 1 ? many(days, 'day') : Clock.left(Clock.shift())) + ' ahead)' : '');
   }
   function open() {
+    if (!Store.DEV_BUILD) return;
     if (UI.mode() === 'gameover') { UI.toast('Back on the farm first.', 1600); return; }
     raw().dev = true;
     if (UI.mode() === 'playing') BAF.Engine.cheat('pause');
@@ -27308,6 +27384,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       clearInputs();
       stepAway();
       if (mode === 'playing' || mode === 'transforming') bankRun();
+      if (/^(playing|transforming|paused|dying|secondlife)$/.test(mode) && typeof safeStorage().keepClimb === 'function') safeStorage().keepClimb(meters, runBerries);
       safeStorage().flush();
     };
     document.addEventListener('visibilitychange', () => {
@@ -27323,9 +27400,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     window.addEventListener('keyup', onKeyUp);
     document.addEventListener('touchmove', (e) => {
       const target = e.target;
-      if (!target || typeof target.closest !== 'function' || !target.closest('.page-scroll, .dev-tabs')) {
-        e.preventDefault();
-      }
+      if (!target || typeof target.closest !== 'function') { e.preventDefault(); return; }
+      if (target.closest('.page-scroll, .dev-tabs')) return;
+      const card = target.closest('.modal-card, #mm-reveal');
+      if (!card || card.scrollHeight <= card.clientHeight + 1) e.preventDefault();
     }, { passive: false });
     canvas.addEventListener('touchstart', (e) => {
       if (mode === 'playing' || mode === 'transforming') e.preventDefault();
@@ -27338,6 +27416,16 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (rafId) window.cancelAnimationFrame(rafId);
     rafId = window.requestAnimationFrame(loop);
     window.BAF.Home.show();
+    if (typeof safeStorage().whenSettled === 'function') safeStorage().whenSettled(() => {
+      const left = safeStorage().settleClimb();
+      if (!left) return;
+      loadPersistentState();
+      window.BAF.Home.refresh();
+      const ui = safeUI();
+      if (ui && typeof ui.toast === 'function') {
+        window.setTimeout(() => ui.toast('Your last climb stopped at ' + ui.formatNum(left.meters) + 'm. It’s been counted' + (left.isNewBest ? ', and it’s your best yet!' : left.end.day ? ', and so has today.' : '.'), 4200), 900);
+      }
+    });
   }
   function cheat(what, n) {
     if (!safeStorage().raw || !safeStorage().raw().dev) return false;

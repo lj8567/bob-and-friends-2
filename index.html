@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Bob and Friends 2" />
+  <meta name="apple-mobile-web-app-title" content="Bob &amp; Friends 2" />
   <meta name="theme-color" content="#CBEBFB" />
   <title>Bob and Friends 2</title>
   <style>
@@ -46,6 +46,8 @@
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
 }
+button { color: var(--ink); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body {
   margin: 0;
   padding: 0;
@@ -182,7 +184,7 @@ html, body {
   box-shadow: 0 5px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.55);
 }
 .sb-btn-berry {
-  background: linear-gradient(180deg, #8BA4F7 0%, var(--berry) 72%, #4C69D1 100%);
+  background: linear-gradient(180deg, #6C88EC 0%, #506BD9 46%, #4560C8 100%);
   color: #FFFDF5;
   text-shadow: 0 1.5px 0 rgba(36, 46, 102, 0.45);
   box-shadow: 0 5px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.35);
@@ -193,7 +195,7 @@ html, body {
   box-shadow: 0 5px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.65);
 }
 .sb-btn-coral {
-  background: linear-gradient(180deg, #FCA891 0%, var(--coral) 100%);
+  background: linear-gradient(180deg, #DB6450 0%, #C24C37 52%, #AF3F2C 100%);
   color: #FFFDF5;
   text-shadow: 0 1.5px 0 rgba(102, 36, 24, 0.35);
 }
@@ -1180,8 +1182,10 @@ html, body {
 }
 .mm-bulb:nth-child(2n) { animation-delay: 0.18s !important; }
 .mm-bulb:nth-child(3n) { animation-delay: 0.34s !important; }
-.mm-rig { position: relative; z-index: 2; flex: 0 0 auto; display: flex; align-items: center; width: min(100%, 400px); transition: transform 420ms cubic-bezier(.4, 0, .2, 1); }
-[data-phase="pull"] .mm-rig, [data-phase="spinning"] .mm-rig { transform: translateY(var(--mid, 0px)); }
+.mm-rig { position: relative; z-index: 2; flex: 0 0 auto; display: flex; align-items: center; width: min(100%, 400px); }
+.mm-rig, .mm-wallet-pill { transition: transform 420ms cubic-bezier(.4, 0, .2, 1); }
+[data-phase="pull"] :is(.mm-rig, .mm-wallet-pill), [data-phase="spinning"] :is(.mm-rig, .mm-wallet-pill) { transform: translateY(var(--mid, 0px)); }
+.is-still .mm-rig, .is-still .mm-wallet-pill { transition: none; }
 .mm-rig.is-pulled .mm-cabinet { animation: mmThud 300ms ease-out; }
 @keyframes mmThud { 25% { transform: translateY(7px) rotate(0.7deg); } 60% { transform: translateY(-3px); } }
 .mm-window { position: relative; }
@@ -1546,6 +1550,15 @@ html, body {
 }
 .mm-rays,
 .mm-banner { display: none; }
+@media (max-height: 500px) {
+  .mm-reels { --cell: 44px; }
+  .mm-lever { --len: 54px; }
+  .mm-chute { height: 9px; border-top: 0; }
+  .mm-chute-flap { display: none; }
+  .mm-wallet-pill { margin-top: 11px; }
+  #mm-box { zoom: 0.8; }
+  [data-phase="pull"] #mm-prompt { font-size: 21px; }
+}
 .mm-confetti-bit.is-rain {
   top: -18px;
   width: 10px;
@@ -2097,6 +2110,13 @@ html, body {
   border: 2px solid var(--ink);
 }
 .ic { display: inline-block; flex: 0 0 auto; width: 22px; height: 22px; background: center / contain no-repeat; vertical-align: -5px; }
+.is-opening > * { visibility: hidden; }
+#opening { display: none; }
+.is-opening > #opening { position: absolute; z-index: 99; inset: 0; visibility: visible; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 34px; text-align: center; background: #79BC58; }
+#opening > * { animation: openingIn 300ms ease-out 400ms both; }
+#opening b { font-size: 25px; font-weight: 900; line-height: 1.1; color: #FFFDF5; text-shadow: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink), 1.5px 1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink), -1.5px -1.5px 0 var(--ink); }
+#opening small { max-width: 270px; min-height: 2.6em; font-size: 14px; font-weight: 800; line-height: 1.3; color: #23401A; animation-delay: 12s; }
+@keyframes openingIn { from { opacity: 0; transform: translateY(6px); } }
 #farm, #place { position: absolute; inset: 0; overflow: hidden; background: #79BC58; }
 #farm { z-index: 5; }
 #place { z-index: 10; background: #FFFDF5; }
@@ -2203,6 +2223,11 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .facts { display: grid; gap: 5px; margin: 9px 0 0; padding: 0; list-style: none; font-size: 13.5px; font-weight: 700; line-height: 1.32; }
 .facts li { position: relative; padding-left: 17px; }
 .facts li::before { content: ""; position: absolute; left: 3px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--berry); }
+.steps { counter-reset: step; display: grid; gap: 9px; margin: 9px 0 0; padding: 0; list-style: none; font-size: 14.5px; font-weight: 700; line-height: 1.32; }
+.steps li { counter-increment: step; display: flex; gap: 9px; }
+.steps li::before { content: counter(step); flex: 0 0 25px; height: 25px; border: 2.2px solid var(--ink); border-radius: 50%; background: var(--honey); font-weight: 900; font-size: 14px; line-height: 20px; text-align: center; }
+.steps b { font-weight: 900; }
+.phone-pic { width: 20px; height: 20px; margin: -2px 0 0 4px; vertical-align: -4px; }
 .bar { position: relative; height: 15px; border: 2.2px solid var(--ink); border-radius: 99px; background: #E9DFC9; overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(180deg, #FFD966, #FFB63C); transform-origin: 0 50%; }
 .bar.is-berry i { background: linear-gradient(180deg, #8BA4F7, #5E7CE6); }
@@ -2283,6 +2308,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .lane canvas { flex: 0 0 auto; width: 74px; height: 62px; display: block; }
 .lane b { display: block; font-size: 16.5px; font-weight: 900; line-height: 1.15; }
 .lane .place { flex: 0 0 auto; width: 27px; font-size: 19px; font-weight: 900; text-align: center; }
+@media (max-width: 350px) { .lane { gap: 7px; } .lane canvas { width: 62px; height: 52px; } .lane .place { width: 20px; } }
 .lane .m { margin-left: auto; font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #friends-page .page-card, #howto-page .page-card { background: linear-gradient(180deg, #FFFDF5, #E6F3FB); }
 .how { display: flex; gap: 11px; align-items: flex-start; padding: 9px 2px; text-align: left; }
@@ -2314,6 +2340,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 #dev-tab { position: absolute; z-index: 16; right: calc(var(--safe-right) + 10px); top: calc(max(var(--safe-top), 6px) + 58px); width: 42px; height: 42px; padding: 0; border: 2.5px dashed #6A4B9A; border-radius: 15px; background: rgba(238, 230, 255, .95); font-size: 20px; line-height: 1; cursor: pointer; touch-action: manipulation; }
 .is-climbing #dev-tab { z-index: 66; right: auto; left: calc(50% - 21px); top: auto; bottom: calc(max(var(--safe-bottom), 10px) + 6px); opacity: .5; }
 .is-climbing:not([data-mode="playing"]):not([data-mode="paused"]) #dev-tab { display: none; }
+.is-climbing .is-low #dev-tab { left: calc(var(--safe-left) + 23px); bottom: calc(var(--safe-bottom) + 86px); }
 #dev { position: absolute; z-index: 68; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; max-height: 58%; padding-bottom: max(var(--safe-bottom), 8px); border-top: 3px solid var(--ink); border-radius: 22px 22px 0 0; background: #F3EEFF; box-shadow: 0 -8px 26px rgba(43, 30, 70, .3); color: var(--ink); animation: sheetUp 200ms ease-out; }
 .dev-head { display: flex; align-items: center; gap: 9px; padding: 10px 10px 7px 15px; }
 .dev-head b { font-size: 17px; font-weight: 900; }
@@ -2372,14 +2399,81 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .is-wide .letter-paper p { margin-bottom: 7px; font-size: 16px; line-height: 1.32; }
 .is-wide .letter-paper .letter-sign { margin: 6px 0 10px; }
 .is-wide .letter-paper .sb-btn { padding: 9px 18px 11px; font-size: 19px; }
+.is-low .sheet-card { max-height: calc(var(--stage-h) - 64px - max(var(--safe-bottom), 6px)); }
+.is-low #dev { max-height: calc(100% - 52px); }
+.is-low .dev-tabs { grid-template-columns: repeat(7, 1fr); }
+.is-low .modal-card { max-width: 660px; max-height: 100%; padding: 12px 15px 14px; overflow-y: auto; }
+.is-low #settings-modal .modal-card { max-width: 356px; }
+@media (pointer: coarse) {
+  .is-climbing .is-low #hud::after { content: "It\2019s bigger with your phone upright"; position: absolute; right: calc(var(--safe-right) + 14px); top: calc(max(var(--safe-top), 6px) + 54px); padding: 5px 13px 6px; border-radius: 99px; background: rgba(255, 253, 245, .86); color: var(--ink); font-size: 13px; font-weight: 800; animation: lowHint 7s ease-in both; }
+}
+@keyframes lowHint { 0%, 100% { opacity: 0; } 6%, 85% { opacity: 1; } }
+.is-low #pause-modal .modal-card { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; align-items: center; }
+.is-low .pause-head { grid-column: 1 / -1; margin: 0; }
+.is-low #pause-missions { grid-row: 2 / span 2; }
+.is-low #pause-modal .modal-actions { grid-column: 2; margin: 0; }
+.is-low #secondlife-modal .modal-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; align-items: center; }
+.is-low .sl-heart-badge { display: none; }
+.is-low #secondlife-modal .go-stats-grid { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.is-low #secondlife-modal .modal-actions { grid-column: 2; grid-row: 3 / span 2; margin: 8px 0 0; }
+.is-low .go-card { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 15px; padding: 9px 15px 11px; align-items: center; }
+.is-low .go-card > .sb-btn-play { padding: 8px 20px 9px; font-size: 19px; }
+.is-low .go-farm { gap: 4px; }
+.is-low .go-farm div { padding-block: 4px 5px; }
+.is-low .go-card > .modal-title { grid-area: 1 / 1; }
+.is-low .go-card > .go-best-ribbon { grid-area: 2 / 1; justify-self: center; margin: 0; }
+.is-low .go-card > .go-sum { grid-area: 3 / 1; }
+.is-low .go-card > .go-word { grid-area: 4 / 1; }
+.is-low .go-card > .go-missions { grid-area: 5 / 1 / span 2; }
+.is-low .go-card > .goal-line { grid-area: 1 / 2 / span 2; }
+.is-low .go-card > .go-farm { grid-area: 3 / 2 / span 2; }
+.is-low .go-card > .sb-btn-play { grid-area: 5 / 2; }
+.is-low .go-card > .go-foot { grid-area: 6 / 2; }
+.is-low .recap-in { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; max-width: 690px; align-items: center; }
+.is-low .recap-in > * { grid-column: 2; }
+.is-low .recap-in > #recap-cards { grid-column: 1; grid-row: 1 / span 3; }
+.is-low .recap-in > #recap-stamps { grid-column: 1; grid-row: 4; }
+.is-low .recap-result, .is-low .recap-title { grid-row: 1; }
+.is-low .recap-result { flex-direction: row; justify-content: center; gap: 12px; }
+.is-low .recap-xp { grid-row: 2; margin: 0; }
+.is-low #recap-extra { grid-row: 3; }
+.is-low .recap-foot { grid-row: 4; flex-flow: row wrap; justify-content: center; gap: 3px 12px; }
+.is-low #recap-prompt { flex: 1 0 100%; text-align: center; }
+.is-low .recap-card, .is-low .recap-xp { min-height: 50px; }
+.is-low #recap-moment { gap: 8px; padding-bottom: 3%; }
+.is-low #recap-moment-title { font-size: 40px; }
+.is-low #recap-moment .recap-badge { width: 92px; height: 92px; }
+.is-low #recap-moment .recap-badge span { font-size: 44px; }
+.is-low #recap-streak { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; gap: 9px 34px; padding-bottom: 0; }
+.is-low #recap-streak > * { grid-column: 2; }
+.is-low #recap-streak > #streak-flame { grid-column: 1; grid-row: 1 / span 4; width: 157px; height: 180px; margin: 0; }
+.is-low #mystery-machine-overlay { flex-direction: row; justify-content: center; gap: 22px; }
+.is-low .mm-rig { flex: 0 1 372px; width: auto; min-width: 0; }
+.is-low .mm-reels { --cell: clamp(36px, calc((var(--stage-h) - 200px) / 2.3), 66px); }
+.is-low .mm-lever { --len: 60px; }
+.is-low .mm-wallet-pill.mm-wallet-pill { position: absolute; z-index: 1; left: calc(var(--safe-left) + 14px); top: calc(max(var(--safe-top), 6px) + 4px); margin: 0; transform: none; }
+.is-low #mystery-machine-overlay .mm-stage { flex: 0 1 372px; align-self: stretch; justify-content: center; }
+.is-low [data-phase="pull"] #mm-box, .is-low [data-phase="spinning"] #mm-box { display: none; }
+.is-low #mm-reveal { --col: min(372px, calc((100% - var(--safe-left) - var(--safe-right) - 50px) / 2)); left: calc(50% + var(--col) / 2 + 11px); top: 50%; width: var(--col); max-height: calc(100% - 14px); padding: 11px 13px 12px; overflow-y: auto; }
+.is-low .mm-actions { flex-flow: row wrap; }
+.is-low .mm-actions .sb-btn { flex: 1 1 auto; padding: 9px 10px 10px; font-size: 14px; white-space: nowrap; }
+.is-low #mystery-machine-overlay:not([data-outcome="miss"]) #mm-reveal { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; }
+.is-low #mystery-machine-overlay:not([data-outcome="miss"]) #mm-reveal > * { grid-column: 2; }
+.is-low #mystery-machine-overlay:not([data-outcome="miss"]) #mm-reveal > #mm-prize-visual { grid-column: 1; grid-row: 1 / span 5; min-height: 0; margin: 0; }
+.is-low #mystery-machine-overlay:not([data-outcome="miss"]) #mm-reveal > .mm-actions { grid-column: 1 / -1; }
+.is-low #mm-rarity { justify-self: center; }
+.is-low #mm-prize-visual canvas.is-worn { width: 156px; height: 110px; margin: 0; }
+.is-low #mm-prize-visual.is-pair { flex-direction: column; }
+.is-low #mm-prize-visual.is-pair svg { width: 62px; height: 60px; }
+.is-low #mm-prize-visual.is-pair canvas { width: 110px; height: 84px; }
 @media (prefers-reduced-motion: reduce) {
   .sheet-card, .letter-paper, #farm-next.is-new, #topbar .sb-pill.is-paid, .bignews-words h2, #dev { animation: none; }
 }
 </style>
-  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <script>
+  if (navigator.standalone === undefined) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'manifest', href: './manifest.webmanifest' }));
   if ('serviceWorker' in navigator) window.addEventListener('load', function () {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
   });
@@ -2425,7 +2519,26 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     </div>
   </noscript>
   <div id="app-root">
-    <div id="stage">
+    <div id="stage" class="is-opening">
+      <div id="opening" role="status">
+        <svg width="104" height="92" viewBox="0 0 96 84" aria-hidden="true">
+          <circle cx="29" cy="24" r="10" fill="#B67C4E" stroke="#4A2E1B" stroke-width="3.5"/>
+          <circle cx="67" cy="24" r="10" fill="#B67C4E" stroke="#4A2E1B" stroke-width="3.5"/>
+          <circle cx="29" cy="25" r="5" fill="#EAC19A"/>
+          <circle cx="67" cy="25" r="5" fill="#EAC19A"/>
+          <ellipse cx="48" cy="49" rx="28" ry="25" fill="#B67C4E" stroke="#4A2E1B" stroke-width="3.5"/>
+          <path d="M40 24 L45 14 L50 22 L56 15 L57 25" fill="#B67C4E" stroke="#4A2E1B" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="48" cy="57" rx="14" ry="10.5" fill="#F7E5C8" stroke="#4A2E1B" stroke-width="2.5"/>
+          <circle cx="38" cy="45" r="3.8" fill="#4A2E1B"/>
+          <circle cx="58" cy="45" r="3.8" fill="#4A2E1B"/>
+          <circle cx="36.8" cy="43.6" r="1.3" fill="#FFFDF5"/>
+          <circle cx="56.8" cy="43.6" r="1.3" fill="#FFFDF5"/>
+          <path d="M43 52 Q48 49 53 52 Q50 57 48 57 Q46 57 43 52 Z" fill="#4A2E1B"/>
+          <path d="M43 60 Q48 64 53 60" fill="none" stroke="#4A2E1B" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <b>Bob and Friends 2</b>
+        <small>The gate&rsquo;s a bit stiff today. If it won&rsquo;t open, close this and try again.</small>
+      </div>
       <canvas id="game-canvas" width="390" height="844"></canvas>
       <section id="farm" aria-label="The farm">
         <canvas id="farm-canvas" aria-hidden="true"></canvas>
@@ -2837,6 +2950,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
             </div>
             <button type="button" class="setting" id="btn-stats-title"><span class="setting-icon" aria-hidden="true">📖</span><span class="setting-name">Bob&rsquo;s Scrapbook</span><span class="setting-go" aria-hidden="true"></span></button>
             <button type="button" class="setting" id="btn-howto"><span class="setting-icon" aria-hidden="true">🐾</span><span class="setting-name">How It All Works</span><span class="setting-go" aria-hidden="true"></span></button>
+            <button type="button" class="setting is-hidden" id="btn-keep"><span class="setting-icon" aria-hidden="true">📲</span><span class="setting-name">Add to Home Screen</span><span class="setting-go" aria-hidden="true"></span></button>
             <button type="button" class="setting is-hidden" id="btn-dev"><span class="setting-icon" aria-hidden="true">🛠️</span><span class="setting-name">Developer Tools</span><span class="setting-go" aria-hidden="true"></span></button>
             <button type="button" class="setting-reset" id="btn-reset">Start Again</button>
           </div>
@@ -2887,7 +3001,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.1.0" };</script>
+<script>window.BAF = { VERSION: "2.1.1", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -15761,6 +15875,57 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   };
 })();
 </script>
+<script data-file="carry.js">
+(function () {
+  'use strict';
+  const BAF = (window.BAF = window.BAF || {});
+  const MARK = '#farm=';
+  const here = window.location;
+  const inBrowser = window.navigator.standalone === false;
+  const agent = window.navigator.userAgent || '';
+  let front = null, timer = 0, asked = false;
+  const pack = (text) => window.btoa(Array.from(new TextEncoder().encode(text), (n) => String.fromCharCode(n)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unpack = (code) => new TextDecoder().decode(Uint8Array.from(window.atob(code.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)));
+  function brought() {
+    if ((here.hash || '').indexOf(MARK) !== 0) return null;
+    const code = here.hash.slice(MARK.length);
+    try { window.history.replaceState(null, '', here.pathname + here.search); } catch (e) {   }
+    try { return JSON.parse(unpack(code)); } catch (e) { return null; }
+  }
+  function offer(text) {
+    if (!inBrowser) return;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const home = new URL('./', here.href).href, next = document.createElement('head');
+      const about = Object.assign({}, BAF.MANIFEST, {
+        id: home, scope: home, start_url: home + MARK + pack(text),
+        icons: BAF.MANIFEST.icons.map((i) => Object.assign({}, i, { src: new URL(i.src, home).href }))
+      });
+      const link = (rel, href) => { const n = document.createElement('link'); n.rel = rel; n.href = href; next.appendChild(n); };
+      link('apple-touch-icon', home + 'apple-touch-icon.png');
+      link('manifest', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(about)));
+      if (!front) { front = document.createElement('head'); document.documentElement.insertBefore(front, document.head); }
+      front.textContent = '';
+      front.after(next);
+      front.remove();
+      front = next;
+    }, 250);
+  }
+  function again() { if (asked && BAF.Home.isClear()) here.reload(); }
+  if (inBrowser && window.visualViewport) {
+    const view = window.visualViewport;
+    view.addEventListener('resize', () => {
+      const typing = /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '');
+      if (view.scale < 1.05 && view.height < window.innerHeight * 0.75 && !typing) asked = true;
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
+  }
+  BAF.Carry = {
+    pack, brought, offer, again,
+    canKeep: inBrowser && /Version\/[\d.]+.* Safari\//.test(agent) && !/CriOS|FxiOS|EdgiOS|OPT\/|DuckDuckGo/.test(agent)
+  };
+})();
+</script>
 <script data-file="store.js">
 (function () {
   'use strict';
@@ -15899,6 +16064,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       xp: whole(o.xp, 1e7),
       news: o.news === true,
       boost: o.boost ? 1 : 0,
+      told: whole(o.told),
       week: weekEntry(o.week),
       lastWeek: weekEntry(o.lastWeek)
     };
@@ -15952,6 +16118,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     var text;
     try { text = JSON.stringify(S); } catch (e) { return; }
     try { window.localStorage.setItem(KEY, text); } catch (e) {}
+    BAF.Carry.offer(text);
     openIDB().then(function (db) {
       if (!db || erased) return;
       try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(text, KEY); } catch (e) {}
@@ -15965,9 +16132,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function settle() {
     if (settled) return;
     settled = true;
-    if (dirty) flush();
+    if (dirty) flush(); else BAF.Carry.offer(JSON.stringify(S));
     waiting.splice(0).forEach(function (fn) { fn(); });
   }
+  var came = null;
   function compareCopies() {
     window.setTimeout(settle, 2500);
     openIDB().then(function (db) {
@@ -15978,7 +16146,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
         req.onsuccess = function () {
           var other = null;
           try { other = req.result ? JSON.parse(req.result) : null; } catch (e) {}
-          if (other && !settled && whole(other.savedAt) > S.savedAt) {
+          if (other && !settled && (came || whole(other.savedAt) > S.savedAt)) {
             use(other);
             dirty = true;
           }
@@ -16472,7 +16640,11 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     }
   };
   BAF.Storage = Storage;
-  use(readLocal());
+  var kept = readLocal();
+  came = BAF.Carry.brought();
+  if (kept) came = null;
+  use(kept || came);
+  if (came) dirty = true;
   compareCopies();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
   window.addEventListener('pagehide', function () { Storage.flush(); });
@@ -19357,13 +19529,6 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     '<path d="M4 4l16 16"/></svg>';
   function $(id) { return document.getElementById(id); }
   function S() { return Storage.raw(); }
-  function detectBrowserMode() {
-    try {
-      var standaloneIOS = Boolean(window.navigator && window.navigator.standalone);
-      var standaloneMQ = Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-      if (!standaloneIOS && !standaloneMQ) document.body.classList.add('is-browser-mode');
-    } catch (e) {}
-  }
   function cacheElements() {
     var ids = {
       settingsModal: 'settings-modal', btnSettings: 'btn-settings', btnSettingsClose: 'btn-settings-close', btnMusicSet: 'btn-music-set', btnSoundSet: 'btn-sound-set',
@@ -19481,6 +19646,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   function openSettings() {
     el.settingsModal.classList.remove('is-hidden', 'is-asking');
     el.btnDev.classList.toggle('is-hidden', !BAF.Dev);
+    $('btn-keep').classList.toggle('is-hidden', !BAF.Carry.canKeep);
     setOverlay('settings', true);
     if (cameFrom) el.btnSettingsClose.focus({ preventScroll: true });
   }
@@ -19824,6 +19990,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       ev.preventDefault();
     }, true);
   }
+  var LEAN = { deer_hat_10: [-7, 7], bear_hat_12: [1, 6.5], bear_hat_10: [-9, 0], pigeon_hat_10: [-6, 0], pigeon_hat_11: [0, 2] };
   function drawItem(canvas, slot, itemId, lw, lh, scaleMul, time) {
     var ctx = canvas && canvas.getContext('2d');
     if (!ctx) return;
@@ -19836,7 +20003,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, lw, lh);
     if (slot === 'outfit') BAF.Characters.drawOutfitIcon(ctx, itemId, lw * 0.5, lh * 0.52, scaleMul, time || 0);
-    else BAF.Characters.drawHatIcon(ctx, itemId, lw * 0.5, lh * 0.56, 1.08 * scaleMul, time || 0);
+    else {
+      var lean = LEAN[itemId] || [0, 0];
+      BAF.Characters.drawHatIcon(ctx, itemId, lw * 0.5 + lean[0] * scaleMul / 1.8, lh * 0.56 + lean[1] * scaleMul / 1.8, 1.08 * scaleMul, time || 0);
+    }
   }
   function stopEvents(node) {
     if (!node) return;
@@ -19845,6 +20015,9 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     node.addEventListener('touchstart', stop, { passive: true });
     node.addEventListener('mousedown', stop);
   }
+  var byKey = false;
+  window.addEventListener('keydown', function () { byKey = true; }, true);
+  window.addEventListener('pointerdown', function () { byKey = false; }, true);
   var openOverlays = {};
   var cameFrom = null;
   function setOverlay(name, isOpen) {
@@ -19877,7 +20050,6 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     init: function (cbs) {
       for (var key in callbacks) callbacks[key] = (cbs && cbs[key]) || null;
       if (initialized) return;
-      detectBrowserMode();
       cacheElements();
       initialized = true;
       [el.pauseModal, el.goModal, el.slModal, el.btnPause, el.btnMuteHud, el.settingsModal, $('farm'), $('place'), $('topbar'), $('sheet'), $('letter'), $('bignews'), $('dev'), $('dev-tab'), $('mystery-machine-overlay')].forEach(stopEvents);
@@ -19905,6 +20077,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       on(el.btnDev, function () { closeSettings(); BAF.Dev.open(); });
       on($('btn-stats-title'), function () { closeSettings(); BAF.Pages.open('stats'); });
       on($('btn-howto'), function () { closeSettings(); BAF.Pages.open('howto'); });
+      on($('btn-keep'), function () { closeSettings(); BAF.Rooms.close(); BAF.Home.open('keep'); });
       on(el.btnReset, function () { el.settingsModal.classList.add('is-asking'); });
       on(el.btnResetNo, function () { el.settingsModal.classList.remove('is-asking'); });
       on(el.btnResetYes, resetGame);
@@ -19933,8 +20106,12 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       document.body.classList.toggle('is-climbing', !isTitle);
       document.body.dataset.mode = mode;
       el.hud.classList.toggle('is-hidden', isTitle);
+      el.hud.inert = isPaused || isGameOver || mode === 'secondlife';
       el.pauseModal.classList.toggle('is-hidden', !isPaused);
-      if (isPaused) showMissionBars(el.pauseMissions);
+      if (isPaused) {
+        showMissionBars(el.pauseMissions);
+        if (byKey) UI.focus($('btn-resume'));
+      }
       el.goModal.classList.toggle('is-hidden', !isGameOver);
       if (!isTransforming) el.transformCutscene.classList.add('is-hidden');
       if (mode !== 'secondlife') el.slModal.classList.add('is-hidden');
@@ -20151,6 +20328,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       else if (BAF.Home) BAF.Home.back();
     },
     isCovered: function () { return Object.keys(openOverlays).length > 0; },
+    focus: function (node) { if (node) node.focus({ preventScroll: true, focusVisible: byKey }); },
+    byKey: function () { return byKey; },
     burst: burst,
     earn: earn,
     syncPurse: syncPurse,
@@ -20351,6 +20530,17 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     var speed = 1 / (c + (1 - c) / REEL_BRAKE);
     return t < c ? speed * t : 1 - speed * (1 - c) / REEL_BRAKE * Math.pow((1 - t) / (1 - c), REEL_BRAKE);
   }
+  var size = { cell: 84, top: 0 };
+  function measure() {
+    var reel = el.reels.children[0];
+    var one = reel.firstElementChild.firstElementChild;
+    size.cell = (one && one.offsetHeight) || 84;
+    size.top = (reel.clientHeight - size.cell) / 2;
+  }
+  function seat(strip, at) {
+    strip.seat = at;
+    strip.style.transform = 'translate3d(0, ' + (size.top - at * size.cell).toFixed(2) + 'px, 0)';
+  }
   function spin(res, done) {
     var plan = reelsFor(res);
     var faces = plan.faces;
@@ -20358,14 +20548,13 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     var tense = faces[0] === faces[1];
     var ms = [1500, 2450, tense ? 5400 : 3400];
     var nodes = Array.prototype.slice.call(el.reels.children);
-    var cell = nodes[0].firstElementChild.firstElementChild.offsetHeight || 84;
-    var top = (nodes[0].clientHeight - cell) / 2;
     var over = false;
     var stopped = 0;
     var began = 0;
     var ticked = 0;
     var since = Date.now();
     el.cabinet.classList.remove('is-jackpot', 'is-tense');
+    measure();
     var reels = nodes.map(function (node, i) {
       var strip = node.firstElementChild;
       var now = Array.prototype.map.call(strip.children, function (c) { return c.getAttribute('data-face'); }).slice(0, 3);
@@ -20385,7 +20574,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       var r = { node: node, strip: strip, from: n + 1, ms: ms[i], c: c, at: 0, speed: REEL_PACE, seen: 0, soon: null, fast: true };
       r.move = function (at) {
         r.at = at;
-        strip.style.transform = 'translate3d(0, ' + (top - at * cell).toFixed(2) + 'px, 0)';
+        seat(strip, at);
       };
       r.move(r.from);
       return r;
@@ -20553,13 +20742,27 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     });
   }
   function centreRig() {
-    el.rig.style.transition = 'none';
+    el.overlay.classList.add('is-still');
     var all = el.overlay.getBoundingClientRect();
     var rig = el.rig.offsetHeight;
     var room = all.height - el.rig.offsetTop - rig;
-    el.rig.style.setProperty('--mid', Math.max(0, Math.round((room - el.rig.offsetTop) / 2 - 12)) + 'px');
+    el.overlay.style.setProperty('--mid', Math.max(0, Math.round((room - el.rig.offsetTop) / 2 - 12)) + 'px');
     void el.rig.offsetWidth;
-    el.rig.style.transition = '';
+    el.overlay.classList.remove('is-still');
+  }
+  function placeResult() {
+    el.reveal.style.top = '';
+    if (el.overlay.getAttribute('data-outcome') !== 'miss') return;
+    var stage = el.prompt.parentNode;
+    var half = el.reveal.offsetHeight / 2;
+    el.reveal.style.top = Math.round(stage.offsetTop + Math.min(stage.offsetHeight / 2, stage.offsetHeight - half)) + 'px';
+  }
+  function turned() {
+    if (machine.phase === 'idle') return;
+    centreRig();
+    measure();
+    Array.prototype.forEach.call(el.reels.children, function (reel) { seat(reel.firstElementChild, reel.firstElementChild.seat || 0); });
+    placeResult();
   }
   function canSpin(kind) {
     var s = Storage.raw();
@@ -20610,13 +20813,13 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     void el.overlay.offsetWidth;
     setPhase('pull');
     centreRig();
+    measure();
     Array.prototype.forEach.call(el.reels.children, function (reel) {
       var strip = reel.firstElementChild;
-      var cell = strip.firstElementChild.offsetHeight;
-      strip.style.transform = 'translate3d(0, ' + ((reel.clientHeight - cell) / 2 - cell) + 'px, 0)';
+      seat(strip, 1);
       while (strip.children.length > 3) strip.removeChild(strip.lastElementChild);
     });
-    try { el.lever.focus({ preventScroll: true }); } catch (e) {}
+    BAF.UI.focus(el.lever);
     return true;
   }
   function tapBox() {
@@ -20687,9 +20890,14 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, PRIZE_W, PRIZE_H);
     ctx.save();
-    ctx.translate(PRIZE_W / 2, PRIZE_H * 0.58);
+    ctx.translate(PRIZE_W / 2, PRIZE_H / 2);
+    ctx.scale(1, 0.71);
     ctx.rotate(t * 0.35);
-    ctx.fillStyle = 'rgba(255, 206, 84, 0.34)';
+    var ray = ctx.createRadialGradient(0, 0, 30, 0, 0, 104);
+    ray.addColorStop(0, 'rgba(255, 200, 70, 0.5)');
+    ray.addColorStop(0.6, 'rgba(255, 206, 84, 0.34)');
+    ray.addColorStop(1, 'rgba(255, 206, 84, 0)');
+    ctx.fillStyle = ray;
     ctx.beginPath();
     for (var i = 0; i < 12; i++) {
       var a = i * Math.PI / 6;
@@ -20783,12 +20991,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     el.btnAgain.style.display = next ? '' : 'none';
     el.btnAgain.textContent = next === 'free' ? 'Free Spin!' : 'Spin Again \u2022 ' + BAF.UI.formatNum(next === 'sure' ? Storage.sureCost() : Storage.boxCost()) + BERRY;
     el.wallet.textContent = BAF.UI.formatNum(berries());
-    el.reveal.style.top = '';
-    if (res.outcome === 'miss') {
-      var stage = el.prompt.parentNode;
-      var half = el.reveal.offsetHeight / 2;
-      el.reveal.style.top = Math.round(stage.offsetTop + Math.min(stage.offsetHeight / 2, stage.offsetHeight - half)) + 'px';
-    }
+    placeResult();
     if (colors) confettiBurst(colors, theme === 'fabtastic' ? 30 : 20);
   }
   function nextKind() {
@@ -20845,6 +21048,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     el.btnAgain.addEventListener('click', another);
     el.btnBack.addEventListener('click', function () { close(); });
     bindLever();
+    window.addEventListener('resize', function () { window.requestAnimationFrame(turned); });
   }
   init();
   BAF.Spin = {
@@ -21342,6 +21546,18 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       settle();
     }
   }
+  function fit() {
+    if (!run) return;
+    var box = $('recap');
+    var all = box.querySelector('.recap-in');
+    var s = window.getComputedStyle(box);
+    var room = box.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
+    all.style.zoom = '';
+    if (all.offsetHeight > room) all.style.zoom = Math.max(0.6, Math.floor(100 * room / all.offsetHeight) / 100);
+  }
+  function fitSoon() { window.requestAnimationFrame(fit); }
+  if (window.ResizeObserver) new window.ResizeObserver(fitSoon).observe($('recap').querySelector('.recap-in'));
+  window.addEventListener('resize', fitSoon);
   $('recap').addEventListener('click', tap);
   $('recap-again').addEventListener('click', playAgain);
   window.addEventListener('keydown', function (ev) {
@@ -21988,7 +22204,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       delete buttons[id];
     });
   }
-  function focusNext() { ($('farm-next').classList.contains('is-hidden') ? $('btn-climb') : $('farm-next')).focus({ preventScroll: true }); }
+  function focusNext() { UI.focus(BAF.Rooms.isOpen() ? $('btn-back') : $('farm-next').classList.contains('is-hidden') ? $('btn-climb') : $('farm-next')); }
   function slideHot() { hot.style.transform = 'translate3d(' + pic.cam.x.toFixed(1) + 'px,' + pic.cam.y.toFixed(1) + 'px,0)'; }
   function treat(kind, got, what) {
     if (!got) return false;
@@ -22246,7 +22462,12 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     b.classList.toggle('is-golden', gold);
     b.setAttribute('aria-label', gold ? 'Climb, with a Golden Start' : 'Climb');
   }
+  function under() {
+    const all = away || !$('letter').classList.contains('is-hidden');
+    [['farm', all || BAF.Rooms.isOpen()], ['place', all], ['topbar', all], ['sheet', all]].forEach((x) => { const n = $(x[0]); if (n.inert !== x[1]) n.inert = x[1]; });
+  }
   function refresh() {
+    under();
     if (!on || !farm().began) return;
     muster();
     readSigns();
@@ -22324,11 +22545,17 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     wander(t);
     draw(t);
   }
+  function shape() {
+    const st = $('stage'), w = st.clientWidth, h = st.clientHeight, wide = w > h * 1.2;
+    if (!w || !h) return false;
+    st.style.setProperty('--stage-h', h + 'px');
+    st.classList.toggle('is-wide', wide);
+    st.classList.toggle('is-low', wide && h < 520);
+    return true;
+  }
   function layout() {
     const st = $('stage');
-    if (!pic || !st.clientWidth || !st.clientHeight) return;
-    st.style.setProperty('--stage-h', st.clientHeight + 'px');
-    st.classList.toggle('is-wide', st.clientWidth > st.clientHeight * 1.2);
+    if (!pic || !shape()) return;
     const sky = $('topbar').offsetHeight || 60;
     pic.show(state());
     if (!pic.resize(st.clientWidth, st.clientHeight, sky)) return;
@@ -22364,12 +22591,13 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     $('btn-climb').addEventListener('click', () => { if (clear()) UI.climb(); });
     $('farm-next').addEventListener('click', () => { if (todo && todo.go) { Audio.unlock(); todo.go(); refresh(); } });
     $('btn-back').addEventListener('click', () => BAF.Rooms.back());
-    window.addEventListener('resize', () => { if (on) layout(); });
+    window.addEventListener('resize', () => { shape(); if (on) layout(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && on) tick(); });
   }
   BAF.Home = {
     show: () => {
       if (!ready) init();
+      $('stage').classList.remove('is-opening');
       on = true;
       away = UI.isCovered();
       $('farm').classList.remove('is-hidden');
@@ -22383,6 +22611,8 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       lastTick = performance.now();
       if (!raf) raf = window.requestAnimationFrame(loop);
       window.setTimeout(news, 350);
+      if (UI.byKey()) focusNext();
+      BAF.Carry.again();
     },
     hide: () => {
       BAF.Sheets.close();
@@ -22392,9 +22622,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       $('farm').classList.add('is-hidden');
       $('topbar').classList.add('is-hidden');
     },
-    covered: (is) => { const was = away; away = is; if (was && !is && on) { faceKey = ''; tick(); lastDraw = 0; } },
+    covered: (is) => { const was = away; away = is; under(); if (was && !is && on) { faceKey = ''; tick(); lastDraw = 0; } },
     back: () => { if (BAF.Sheets.isOpen()) BAF.Sheets.close(); else if (BAF.Rooms.isOpen()) BAF.Rooms.back(); },
     isClear: clear,
+    under,
     isOn: () => on,
     refresh, cover, act, onScreen, focusNext, lookAt: (what, i) => lookAt(spotFor(what, i), 320), open: openSheet, won, isNight,
     news,
@@ -22424,6 +22655,11 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   const goodPic = (id, w, hi) => D.cv(w, hi, (c) => { const k = Math.min(w, hi) / 40; c.translate((w - 40 * k) / 2, (hi - 40 * k) / 2); c.scale(k, k); A.ICON[id](c); });
   const head = (title, ...lines) => h('div.sh-head', null, h('h2', null, title), lines.filter(Boolean).map((l) => h('p', null, l)));
   const has = (p) => Farm.afford(p);
+  function phonePic(path) {
+    const n = document.createElement('span');
+    n.innerHTML = '<svg class="phone-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+    return n.firstChild;
+  }
   function brings(what, to, i) {
     const s = farm(), pc = R.pct;
     if (what === 'kitchen') return ['Room for ' + many(R.kitchen.pans[to], 'pan') + ' at once'];
@@ -22611,7 +22847,20 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
       }
     },
     well: { key: (i) => farm().wells[i] + '|' + builds(), make: (i, again) => beside('well', i, again) },
-    hive: { key: (i) => farm().hives[i] + '|' + builds(), make: (i, again) => beside('hive', i, again) }
+    hive: { key: (i) => farm().hives[i] + '|' + builds(), make: (i, again) => beside('hive', i, again) },
+    keep: {
+      key: () => '',
+      make: () => {
+        Store.raw().told = Clock.now();
+        Store.touch();
+        return [head('Put it on your Home Screen', 'Safari can clear away a farm that it hasn’t seen for a week. On your Home Screen it’s safe, and it fills the whole phone.'),
+          h('ol.steps', null,
+            h('li', null, h('span', null, 'Tap ', h('b', null, 'Share', phonePic('M8.5 10.5H6v10h12v-10h-2.5M12 15V3.5M8.3 7.2L12 3.5l3.7 3.7')), '. It’s at the bottom, or in the menu beside the address.')),
+            h('li', null, h('span', null, 'Tap ', h('b', null, 'Add to Home Screen', phonePic('M8 4h8a4 4 0 014 4v8a4 4 0 01-4 4H8a4 4 0 01-4-4V8a4 4 0 014-4zM12 8.3v7.4M8.3 12h7.4')), '. If it isn’t there, tap View More first.')),
+            h('li', null, h('span', null, 'Open it from there. The farm comes too, just as it is now.'))),
+          h('button.pay.is-wide', { go: close }, 'Right you are')];
+      }
+    }
   };
   const builds = () => farm().builds.map((b) => b.what + b.i).join() + '|' + Store.raw().coins;
   const soilPart = (i, again) => upgrade('soil', i, again);
@@ -22669,6 +22918,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   }
   function close() {
     if (!open) return;
+    const was = open.name;
     const back = document.activeElement && $('sheet').contains(document.activeElement) && document.activeElement.matches(':focus-visible');
     open = null;
     clocks = [];
@@ -22676,6 +22926,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     D.empty($('sheet-body'));
     BAF.Home.cover(0);
     if (back) $('btn-climb').focus({ preventScroll: true });
+    if (was === 'keep') window.setTimeout(BAF.Carry.again, 60);
   }
   let wired = false;
   BAF.Sheets = {
@@ -22770,6 +23021,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     place.classList.remove('is-hidden');
     $('stage').classList.add('is-indoors');
     $('stage').classList.toggle('is-in-room', at.view === 'room');
+    BAF.Home.under();
     if (v.enter) v.enter(at.arg, back);
     title();
     fill(true);
@@ -22778,6 +23030,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (keys) $('btn-back').focus({ preventScroll: true });
   }
   function open(view, arg, deeper) {
+    if (!VIEWS[view]) return;
     BAF.Sheets.close();
     const at = here();
     if (at && VIEWS[at.view].leave) VIEWS[at.view].leave();
@@ -22798,6 +23051,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (here()) show(true); else shut();
   }
   function shut() {
+    const act = document.activeElement, lost = !act || act === document.body || act === $('btn-back') || $('place').contains(act);
     UI.hush();
     stack = [];
     clocks = [];
@@ -22807,7 +23061,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     D.empty($('place-pane'));
     D.empty($('place-hot'));
     BAF.Home.refresh();
-    if (from && from.isConnected && from.matches && document.activeElement === document.body) from.focus({ preventScroll: true });
+    if (lost && from && from.isConnected && from !== document.body) from.focus({ preventScroll: true });
     from = null;
     window.setTimeout(BAF.Home.news, 60);
   }
@@ -22913,10 +23167,12 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
   let tab = 'things';
   let bounce = 0;
   let close1 = '';
+  const TALL = { deer_10: 15, bear_12: 15, pigeon_11: 11, kiwi_11: 9, bear_10: 7, redpanda_10: 6, pigeon_10: 6, redpanda_11: 4, pigeon_9: 9, pigeon_6: 3 };
   const clothesIcon = (id, w, hi, all) => D.cv(w, hi, (c) => {
-    const g = Farm.gear(id, all), k = hi / 62;
-    if (g.outfitId !== 'none') C.drawOutfitIcon(c, g.outfitId, w / 2, (g.hatId === 'none' ? 34 : 42) * k, 0.95 * k, 1);
-    if (g.hatId !== 'none') C.drawHatIcon(c, g.hatId, w / 2, (g.outfitId === 'none' ? 34 : 15.5) * k, 0.95 * k, 1);
+    const g = Farm.gear(id, all), hat = g.hatId !== 'none', fit = g.outfitId !== 'none';
+    const over = hat && fit ? TALL[id] || (R.rarity(id) === 'fabtastic' ? 3 : 0) : 0, k = hi / (62 + over);
+    if (fit) C.drawOutfitIcon(c, g.outfitId, w / 2, (over + (hat ? 42 : 34)) * k, 0.95 * k, 1);
+    if (hat) C.drawHatIcon(c, g.hatId, w / 2, (over + (fit ? 15.5 : 34)) * k, 0.95 * k, 1);
   });
   function levelLine(f, p) {
     if (p.level >= R.MAX_LEVEL) return 'Every piece, and as good as anybody gets.';
@@ -23298,7 +23554,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     reading = true;
     $('letter').classList.remove('is-hidden');
     $('farm').classList.add('is-quiet');
-    $('btn-letter').focus({ preventScroll: true });
+    UI.focus($('btn-letter'));
   }
   function openGate() {
     if (!reading) return;
@@ -23377,6 +23633,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     if (s.freeBoxes) return { key: 'free', icon: 'spin', text: 'You’ve got a free spin in the barn!', go: act('barn') };
     if (r.basket) return { key: 'basket', icon: 'basket', text: 'The basket’s full, and the next climb can start golden.', go: act('basket') };
     if (r.box) return { key: 'boxed', icon: 'parcel', text: 'Pigeozzle’s brought a Berry Box.', go: act('post') };
+    if (BAF.Carry.canKeep && Clock.now() - s.told > 14 * 864e5) return { key: 'keep', icon: 'house', text: 'Keep the farm safe: put it on your Home Screen.', go: () => BAF.Home.open('keep') };
     if (!house.top && !house.on) {
       const can = house.short.map((w) => ({ w, p: Farm.nextPiece(w) })).filter((x) => x.p && s.coins >= x.p.price).sort((a, b) => a.p.price - b.p.price)[0];
       if (can) return { key: 'room' + can.w, who: can.w, text: R.NAME[can.w] + ' needs to be Level ' + house.need + '. Get something for the room.', go: act('friend', can.w) };
@@ -23420,7 +23677,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     BAF.Sheets.close();
     UI.hush();
     $('bignews').classList.remove('is-hidden');
-    $('btn-bignews').focus({ preventScroll: true });
+    UI.focus($('btn-bignews'));
     Audio.playBuilt(true);
     UI.setOverlay('bignews', true);
     BAF.Spin.confetti(60, $('bignews-confetti'));
@@ -23965,7 +24222,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
     $('dev').classList.remove('is-hidden');
     $('dev-body').scrollTop = 0;
     fill();
-    $('btn-dev-close').focus({ preventScroll: true });
+    UI.focus($('btn-dev-close'));
   }
   function close() {
     if (!on) return;

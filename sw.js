@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'baf2-2.1.0';
+const CACHE = 'baf2-2.1.1';
 const FILES = ['./', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -33,17 +33,17 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(caches.match(req).then((had) => had || fetch(req).then((res) => keep(req, res))));
     return;
   }
-  // The page itself: the newest there is, or the last one we saw if the network's slow or gone
-  event.respondWith(new Promise((resolve, reject) => {
-    const saved = () => caches.open(CACHE).then((cache) => cache.match('./'));
-    const timer = setTimeout(() => saved().then((had) => { if (had) resolve(had); }), 3500);
-    fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
-      clearTimeout(timer);
-      if (res.ok) keep('./', res);
-      resolve(res);
-    }).catch((err) => {
-      clearTimeout(timer);
-      saved().then((had) => { if (had) resolve(had); else reject(err); }, reject);
-    });
-  }));
+  // The page itself: the newest there is, if every bit of it comes in good time. If not, the last one we saw,
+  // and the new one's put by for next time.
+  event.respondWith(caches.open(CACHE).then((cache) => cache.match('./').then((had) => {
+    const page = fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' });
+    if (!had) return page.then((res) => keep('./', res));
+    const newest = page.then((res) => {
+      if (!res.ok) return had;
+      const kept = cache.put('./', res.clone()).catch(() => {});
+      return res.clone().arrayBuffer().then(() => kept).then(() => res);
+    }).catch(() => had);
+    event.waitUntil(newest);
+    return Promise.race([newest, new Promise((go) => { setTimeout(go, 3000, had); })]);
+  })));
 });

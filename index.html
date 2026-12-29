@@ -3106,8 +3106,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         <div class="letter-paper">
           <p class="letter-dear">Dear Bob,</p>
           <p>I&rsquo;ve gone to live by the sea.</p>
-          <p>The farm is yours, and so is the roof, which is mostly on the floor.</p>
-          <p>There&rsquo;s a little something in the jar by the gate. Don&rsquo;t spend it on hats.</p>
+          <p>The farm is yours, but you&rsquo;ll need to make a few repairs.</p>
+          <p>There&rsquo;s a little something in the jar by the gate.</p>
           <p class="letter-sign">Great-Uncle Bob</p>
           <button type="button" class="sb-btn sb-btn-play" id="btn-letter">Open the gate</button>
         </div>
@@ -3142,7 +3142,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.3.0", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.3.1", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -24409,7 +24409,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         const p = Farm.nextPiece('bear');
         if (at !== 'room bear') return onFarm(at, step('bob', 'This is Bob’s farm now, and Bob’s room is terribly bare. Tap Bob to go in.', { el: q('#farm-faces [data-f="bear"]') }));
         if (BAF.Rooms.trying() !== p.id) return step('try', 'It could do with ' + D.an(p.name.toLowerCase()) + '. Tap it, to see how it looks in the room.', { el: q('#place-pane [data-k="' + p.id + '"]') });
-        return step('buy', 'Very nice. Nothing’s paid for until you say so, and this is the button that says so.', { el: q('.buybar .is-buy') });
+        return step('buy', 'Very nice. Tap to buy.', { el: q('.buybar .is-buy') });
       }
       if (!knows('rooms') && at === 'room bear') return step('rooms', 'Furniture makes Bob a higher level. The higher somebody’s level is, the better they climb, and the better they are at jobs on the farm.', { el: q('#place-pane .rm-head'), got: 'rooms' });
       if (Farm.afford(house)) {

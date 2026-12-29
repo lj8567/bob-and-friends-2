@@ -3088,6 +3088,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
             <button type="button" class="setting is-hidden" id="btn-keep"><span class="setting-icon" aria-hidden="true">📲</span><span class="setting-name">Add to Home Screen</span><span class="setting-go" aria-hidden="true"></span></button>
             <button type="button" class="setting is-hidden" id="btn-dev"><span class="setting-icon" aria-hidden="true">🛠️</span><span class="setting-name">Developer Tools</span><span class="setting-go" aria-hidden="true"></span></button>
             <button type="button" class="setting-reset" id="btn-reset">Start Again</button>
+            <p class="fine" id="settings-version"></p>
           </div>
           <div class="settings-ask">
             <p class="modal-subtitle">Start again from the very beginning? The whole farm, everything in it and every score will be gone for good.</p>
@@ -3141,7 +3142,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.2.0", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.2.1", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -19962,6 +19963,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     });
   }
   function openSettings() {
+    $('settings-version').textContent = 'Version ' + BAF.VERSION;
     el.settingsModal.classList.remove('is-hidden', 'is-asking');
     el.btnDev.classList.toggle('is-hidden', !BAF.Dev || !Storage.DEV_BUILD);
     $('btn-keep').classList.toggle('is-hidden', !BAF.Carry.canKeep);
@@ -24094,7 +24096,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     const me = BAF.Online.everyone().filter((p) => p.id === n.id)[0];
     return h('div.card.visit', { css: 'pointer-events:auto' }, h('h2', null, n.name + '’s farm'), h('p', null, '“' + n.says + '”'),
       h('p', { css: 'font:800 13px/1.35 var(--font-storybook);margin-top:5px' }, 'Farmhouse Level ' + n.fh + (me ? ', number ' + me.place + ' on the lane' : ''), h('br'), 'Best ' + num(n.best) + 'm · ' + UI.many(n.streak, 'day') + ' in a row'),
-      h('button.pay.is-wide.is-honey', { 'data-quiet': true, go: () => { Audio.playDoor(); Rooms.open(inside ? 'visit' : 'peek', n.id); } }, inside ? 'Back out to the farm' : 'Look in at the windows'),
+      h('button.pay.is-wide.is-honey', { 'data-quiet': true, go: () => { Audio.playDoor(); Rooms.open(inside ? 'visit' : 'peek', n.id); } }, inside ? 'Back out to the farm' : 'View farmhouse'),
       h('span.pretend', null, 'A made-up neighbour. Your real friends come later.'));
   }
   Rooms.add('visit', {
@@ -24119,7 +24121,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     layout: (W, H, sky) => { const fresh = pic.resize(W, H, sky); pic.hold(140); if (fresh) Object.assign(pic.cam, pic.home()); slide(); },
     hot: () => {
       const o = [K.sx(F.HOUSE[0], F.HOUSE[1]), K.sy(F.HOUSE[0], F.HOUSE[1])], r = BAF.FarmArt.reach('farmhouse', who.fh), b = pic.box(o[0] + r.x + r.w / 2, o[1] + r.y + r.h / 2, r.w * 0.84, r.h * 0.9);
-      const out = [{ name: 'Look in at the windows', x: b.left, y: b.top, w: b.width, h: b.height, go: () => { Audio.playDoor(); Rooms.open('peek', who.id); } }];
+      const out = [{ name: 'View farmhouse', x: b.left, y: b.top, w: b.width, h: b.height, go: () => { Audio.playDoor(); Rooms.open('peek', who.id); } }];
       crew.forEach((m) => { const q = pic.box(K.sx(m.x, m.y), K.sy(m.x, m.y) - 21, 40, 50); out.push({ name: R.NAME[m.form] + ', in ' + Farm.setName(who.worn[m.form]), x: q.left, y: q.top, w: q.width, h: q.height, go: () => { Audio.playTap(3); UI.toast(R.NAME[m.form] + ' is ' + (m.asleep ? 'fast asleep.' : 'wearing the ' + Farm.setName(who.worn[m.form]) + '.'), 2400); } }); });
       window.setTimeout(slide, 0);
       return out;

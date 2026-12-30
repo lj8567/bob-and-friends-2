@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'baf2-2.8.3';
+const CACHE = 'baf2-2.11.0';
 const FILES = ['./', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -46,4 +46,19 @@ self.addEventListener('fetch', (event) => {
     event.waitUntil(newest);
     return Promise.race([newest, new Promise((go) => { setTimeout(go, 3000, had); })]);
   })));
+});
+
+// Somebody's been in the bushes (see push.js). One has to be shown every time, or the phone stops letting them through.
+self.addEventListener('push', (event) => {
+  let n = {};
+  try { n = event.data.json().notification || {}; } catch (e) {}
+  event.waitUntil(self.registration.showNotification(n.title || 'Bob and Friends 2', { body: n.body || 'There’s news from the farm.', tag: n.tag || 'lane', icon: './icon-192.png' }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    .then((open) => {
+      const ours = open.filter((c) => c.url.startsWith(self.registration.scope))[0];
+      return ours ? ours.focus() : self.clients.openWindow('./');
+    }));
 });

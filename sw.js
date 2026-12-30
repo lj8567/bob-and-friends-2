@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'baf2-2.8.1';
+const CACHE = 'baf2-2.8.2';
 const FILES = ['./', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

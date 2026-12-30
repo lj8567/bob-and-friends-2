@@ -2516,6 +2516,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
 #coach .go { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 9px; }
 #coach .go .sb-btn { min-height: 44px; padding: 8px 22px 10px; font-size: 17px; }
 #coach .later { min-height: 44px; padding: 6px 12px; border: 0; background: none; color: var(--ink-soft); font: 800 15px/1 var(--font-storybook); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#coach .is-skip { padding: 6px 15px 8px; border: 2.5px solid var(--ink); border-radius: 15px; background: #FFF1C4; color: var(--ink); text-decoration: none; white-space: nowrap; }
+#coach .is-skip:active { transform: translateY(2px); }
 #coach.is-in .say > * { animation: bafCoach 300ms cubic-bezier(.22, 1.4, .36, 1); }
 #coach.is-nudged .say > div { animation: coachNo 320ms ease-in-out; }
 @keyframes bafCoach { from { opacity: 0; transform: scale(.8); } }
@@ -3501,7 +3503,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.8.2", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.8.3", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -28702,7 +28704,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   const off = () => R.climbWords(farm().fh);
   function firstLessons(at) {
     const s = Store.raw(), f = s.farm, st = s.stats, r = Farm.ready(), house = Farm.plan('farmhouse'), empty = bare();
-    if (BAF.Guide.coinsDue()) return onFarm(at, step('jar', 'There’s something for you in the jar, at the stall by the gate. Tap it!', { hot: 'local' }));
+    if (BAF.Guide.coinsDue()) return onFarm(at, step('jar', 'There’s something for you in the jar, at the stall by the gate. Tap it!', { hot: 'local', skip: f.step === 1 }));
     if (f.fh === 1 && !house.on) {
       if (Farm.level('bear') < house.need) {
         const p = Farm.nextPiece('bear');
@@ -28952,14 +28954,15 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   let gone = 0;
   let loose = '';
   let kept = null;
-  let box = null, hole = null, ring = null, say = null, words = null, next = null, notNow = null;
+  let box = null, hole = null, ring = null, say = null, words = null, next = null, notNow = null, skipAll = null;
   function make() {
     ring = h('div.ring', { 'aria-hidden': 'true' });
     hole = h('button.hole', { 'data-quiet': true, go: () => { if (cur && cur.hot && !cur.got) press(); } });
     words = h('p', { role: 'status' });
     next = h('button.sb-btn.sb-btn-play', { go: () => { if (cur && cur.got) { Audio.playTap(3); Farm.learn(cur.got); look(true); } } }, 'Got it');
     notNow = h('button.later', { go: () => { if (cur && cur.later) { Audio.playTap(1); Farm.learn(cur.later); BAF.Sheets.close(); look(true); } } }, 'Not now');
-    say = h('div.say', null, D.cv(50, 50, (c) => A.oldBob(c, 50)), h('div', null, words, h('div.go', null, notNow, next)));
+    skipAll = h('button.later.is-skip', { go: (ev) => { if (cur && cur.skip) { Audio.playTap(1); skip(); if (!ev.detail) BAF.Home.focusNext(); } } }, 'Skip whole tutorial');
+    say = h('div.say', null, D.cv(50, 50, (c) => A.oldBob(c, 50)), h('div', null, words, h('div.go', null, notNow, skipAll, next)));
     box = D.add($('coach'), [ring, hole, say]);
     UI.stopEvents(box);
     ['pointerdown', 'mousedown', 'touchstart', 'click', 'dblclick', 'keydown'].forEach((what) => window.addEventListener(what, guard, { capture: true, passive: what === 'touchstart' }));
@@ -29011,9 +29014,10 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       if (s.first) s.first();
       goes = 0;
       if (s.hot || s.patches) aim(); else if (s.el) reach(s.el);
-      next.parentNode.classList.toggle('is-hidden', !s.got && !s.later);
+      next.parentNode.classList.toggle('is-hidden', !s.got && !s.later && !s.skip);
       next.classList.toggle('is-hidden', !s.got);
       notNow.classList.toggle('is-hidden', !s.later);
+      skipAll.classList.toggle('is-hidden', !s.skip);
       box.classList.toggle('is-hot', Boolean(s.hot && !s.got));
       box.classList.toggle('is-hold', Boolean(s.hold));
       box.classList.toggle('is-swipe', Boolean(s.patches));
@@ -29112,17 +29116,18 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     say.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
     box.classList.toggle('is-under', y > y0);
   }
+  function skip() {
+    ['basics', 'nine', 'helps'].concat(Object.keys(LATER).filter((k) => !LATER[k].name), WORD.slice(2).map((x) => 'kitchen' + x)).forEach((k) => Farm.learn(k));
+    doing = '';
+    hide();
+    BAF.Home.refresh();
+  }
   BAF.Lessons = {
     look: () => { if (raf && cur) return; look(); },
     on: () => Boolean(cur),
     showing: () => Boolean(farm().began) && !knows('basics'),
     step: () => cur ? cur.key : '',
-    skip: () => {
-      ['basics', 'nine', 'helps'].concat(Object.keys(LATER).filter((k) => !LATER[k].name), WORD.slice(2).map((x) => 'kitchen' + x)).forEach((k) => Farm.learn(k));
-      doing = '';
-      hide();
-      BAF.Home.refresh();
-    },
+    skip,
     again: () => { farm().learnt = {}; loose = doing = ''; Store.touch(true); hide(); BAF.Home.refresh(); }
   };
 })();

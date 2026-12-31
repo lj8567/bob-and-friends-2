@@ -2252,6 +2252,7 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .pay:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .pay:disabled { background: #DDD3BF; color: #7A6A57; box-shadow: none; cursor: default; }
 .pay.is-honey { background: linear-gradient(180deg, #FFE48A, #F5BC45); color: var(--ink); }
+.pay[aria-disabled="true"] { opacity: .45; box-shadow: none; transform: none; cursor: default; }
 .pay.is-quiet { min-width: 0; background: #FFFDF5; color: var(--ink); }
 .pay .ic { width: 19px; height: 19px; vertical-align: 0; }
 .pay .berry-svg { width: 18px; height: 18px; }
@@ -3690,7 +3691,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.12.0", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.12.1", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -26233,6 +26234,11 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         D.face(f, 42), h('span', null, R.NAME[f]), h('span', null, busy ? 'Busy' : Clock.left(Farm.minsWith(f, plan.mins) * Clock.MIN)));
     }));
   }
+  function gold(p, label, go, cls, ...kids) {
+    const none = p.why === 'nobody';
+    return h('button.pay.is-wide.is-honey' + cls, { off: !none && (Boolean(p.why) || !has(p)), 'aria-disabled': none && 'true', 'data-quiet': true, label: label + (none ? '. Everybody’s busy building' : ''),
+      go: none ? () => { Audio.playTap(2); UI.toast('Everybody’s busy building.', 2000); } : go }, ...kids);
+  }
   function start(what, i) {
     const b = Farm.build(what, i, who);
     if (!b) { UI.toast('Not just yet.', 1800); return; }
@@ -26265,9 +26271,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     }
     if (p.why === 'farmhouse') { out.push(h('button.pay.is-wide', { off: true }, 'Needs Farmhouse Level ' + p.at)); return out; }
     const cost = p.coins ? 'coins' : 'berries', n = p.coins || p.berries;
-    if (p.why === 'nobody') { out.push(h('p.sh-sub', null, 'Everybody’s busy building.')); }
     out.push(builders(p, again));
-    out.push(h('button.pay.is-wide.is-honey', { off: Boolean(p.why) || !has(p), 'data-quiet': true, label: (what === 'dig' ? 'Dig it' : what === 'straw' ? 'Smarten him up to Level ' + p.to : p.from ? 'Build Level ' + p.to : 'Build it') + ' for ' + D.words(cost, n), go: () => start(what, i) },
+    out.push(gold(p, (what === 'dig' ? 'Dig it' : what === 'straw' ? 'Smarten him up to Level ' + p.to : p.from ? 'Build Level ' + p.to : 'Build it') + ' for ' + D.words(cost, n), () => start(what, i), '',
       (what === 'soil' ? 'Improve it' : what === 'dig' ? 'Dig it' : what === 'straw' ? 'Smarten him up' : p.from ? 'Build Level ' + p.to : 'Build it') + '  ', D.price(cost, n)));
     if (!p.why && !has(p)) out.push(short(cost, n));
     return out;
@@ -26462,8 +26467,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (p.why === 'top') return [line, h('p.fine', null, 'As good as soil gets.')];
     if (p.on) return [line, progress(p.on)];
     if (p.why === 'farmhouse') return [line, h('button.pay.is-wide', { off: true, css: 'font-size:15.5px' }, 'Level ' + p.to + ' soil comes with Farmhouse Level ' + p.at)];
-    return [line, h('button.pay.is-wide.is-honey.is-soil', { off: Boolean(p.why) || !has(p), 'data-quiet': true, label: 'Improve the soil to Level ' + p.to + ' for ' + D.words('berries', p.berries), go: () => start('soil', i) },
-        h('span', null, 'Improve the soil', h('small', null, 'Level ' + p.to + ': ' + (soilDoes(p.to) === 'speed' ? 'grows ' : 'gives ') + soilMore(soilDoes(p.to), p.to))), h('span.cost', null, D.price('berries', p.berries))), p.why === 'nobody' ? h('p.sh-sub', null, 'Everybody’s busy building.') : !has(p) ? short('berries', p.berries) : null, builders(p, again)];
+    return [line, gold(p, 'Improve the soil to Level ' + p.to + ' for ' + D.words('berries', p.berries), () => start('soil', i), '.is-soil',
+        h('span', null, 'Improve the soil', h('small', null, 'Level ' + p.to + ': ' + (soilDoes(p.to) === 'speed' ? 'grows ' : 'gives ') + soilMore(soilDoes(p.to), p.to))), h('span.cost', null, D.price('berries', p.berries))), !p.why && !has(p) ? short('berries', p.berries) : null, builders(p, again)];
   }
   let told = false;
   function take(k, b, again) {

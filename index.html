@@ -2472,7 +2472,6 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
 .tile.fit .name { min-height: 24px; font-size: 11px; line-height: 1.1; }
 .tile.is-none { background: #EFE6D5; box-shadow: none; }
 .tile.is-none .name { color: var(--ink-soft); }
-.tile.is-half .state { background: #FFE0D2; color: #8A3B22; }
 .tile.fit:not(.is-half):not(.is-none) .state { background: #DDF3D3; color: var(--ink); }
 .tile.fit[aria-pressed="false"] .state { border: 2px solid var(--ink); padding: 1px 12px 2px; background: #FFFDF5; }
 .tile .bolts { position: relative; display: block; width: calc(100% - 10px); margin-top: 2px; }
@@ -2884,6 +2883,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
 .fair-lobby .row + .row { margin-top: 8px; }
 .fair-lobby .row .pic { width: 40px; height: 40px; }
 .fair-lobby .fine { margin-top: 12px; }
+.free-tag { flex: 0 0 auto; padding: 3px 9px 4px; border: 2px solid var(--ink); border-radius: 99px; background: #FFD24D; font-size: 12px; font-weight: 900; white-space: nowrap; }
 .fair-card { container-type: inline-size; padding: 9px 12px 10px; }
 .card .fair-line { display: flex; align-items: center; justify-content: center; min-height: 34px; margin: 0; font-size: 15px; font-weight: 800; line-height: 1.12; color: var(--ink); }
 .stakes { margin: 5px 0 10px; }
@@ -3780,7 +3780,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.16.0", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.17.0", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -3857,8 +3857,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   var FIRST = { bear: 'bear_4', redpanda: 'redpanda_1', pigeon: 'pigeon_1', kiwi: 'kiwi_2', deer: 'deer_1' };
   var LEVELS = [null,
     { name: 'The wreck', brings: 'Three patches, a barn and most of a roof.' },
-    { name: 'A tarpaulin', brings: 'Pobble moves in and opens the Jam Kitchen, and there\u2019s always somebody at the gate to sell to.' },
-    { name: 'New thatch', brings: 'Pigeozzle moves in with the Pigeon Post, for bigger orders from London. There\u2019s a well, a Daily Challenge, an old fair to mend, and scrumping, so Constable Straw comes on duty.' },
+    { name: 'A tarpaulin', brings: 'Pobble moves in and opens the Jam Kitchen, and there\u2019s somebody at the gate to sell to.' },
+    { name: 'New thatch', brings: 'Pigeozzle moves in with the Pigeon Post, which takes over from Local Orders, with bigger orders from London. There\u2019s a well, a Daily Challenge, an old fair to mend, and scrumping, so Constable Straw comes on duty.' },
     { name: 'A burrow next door', brings: 'Kwobble digs a room under the house. A clocktower goes up beside it: ring it once a day, and every clock on the farm jumps half an hour. There are bees to keep, too, and they’ll see off scrumpers.' },
     { name: 'A brick farmhouse', brings: 'Deer moves in to mind the gate, so there\u2019s less for scrumpers to get away with. There\u2019s a Village Show every Sunday, and Sunshine Blues to plant.' },
     { name: 'Blueberry Manor', who: 'kiwi', brings: 'A proper manor house, and the clocktower grows into Big Bob, who can be rung every 12 hours. There\u2019s room for an eighth patch, and for an owlery, so there are owls to see off scrumpers as well.' },
@@ -3873,7 +3873,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     TOP: 10,
     start: { coins: 60, berries: 0 },
     secsPer1000: [0, 10, 10, 20, 20, 30, 30, 60, 60, 90, 90],
-    bigCoins: { at: [5000, 10000, 20000, 25000, 30000], every: 2000 },
+    bigCoins: { every: [[0, 4000], [20000, 3000], [32000, 2000]], open: 23000 },
     first: { crop: 1, pan: 1 },
     farmhouse: {
       coins: [0, 0, 40, 130, 600, 2500, 11500, 52000, 180000, 230000, 350000],
@@ -3903,11 +3903,11 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     patchMins: [0, 0, 0, 5, 20, 60, 180, 360, 720, 1080, 1440, 1440],
     soil: { berries: [0, 0, 60, 300, 900, 2500, 6000, 12000, 22000, 40000, 70000], mins: [0, 0, 5, 45, 150, 360, 720, 1440, 2160, 2880, 4320], speed: [0, 1, 1.2, 1.2, 1.4, 1.4, 1.6, 1.6, 1.8, 1.8, 2], gives: [0, 1, 1, 1.3, 1.3, 1.6, 1.6, 2, 2, 2.5, 2.5], maxAt: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
     kitchen: { from: 2, coins: [0, 0, 60, 400, 8000, 35000], mins: [0, 0, 20, 180, 2160, 5760], maxAt: [0, 0, 1, 2, 3, 3, 4, 4, 5, 5, 5], pans: [0, 2, 4, 6, 8, 10] },
-    post: { from: 3, coins: [0, 0, 120, 1200, 17000, 50000], mins: [0, 0, 30, 360, 2880, 7200], maxAt: [0, 0, 0, 1, 2, 3, 3, 4, 4, 5, 5], orders: [0, 2, 3, 4, 4, 5], worth: [0, 40, 90, 180, 350, 600], more: 5, easy: 0.75 },
-    local: { from: 2, orders: [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 3], worth: [0, 0, 25, 30, 40, 60, 90, 120, 160, 220, 300] },
+    post: { from: 3, coins: [0, 0, 120, 1200, 17000, 50000], mins: [0, 0, 30, 360, 2880, 7200], maxAt: [0, 0, 0, 1, 2, 3, 3, 4, 4, 5, 5], orders: [0, 2, 3, 4, 5, 6], worth: [0, 40, 90, 180, 350, 600], more: 6, easy: 0.75 },
+    local: { from: 2, orders: [0, 0, 1], worth: [0, 0, 25] },
     tree: { from: 1, coins: [0, 0, 80, 1000, 14000, 45000], mins: [0, 0, 20, 240, 2160, 5760], maxAt: [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], berries: [0, 24, 120, 300, 700, 1200], golden: [0, 20, 25, 30, 35, 40], more: [0, 0, 25, 50, 75, 100] },
     wells: { at: [3, 7], coins: [0, 60, 3000, 12000], mins: [0, 30, 720, 2880], maxAt: [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3], reach: 2.6, gives: [0, 0.25, 0.6, 1.2] },
-    hives: { at: [4, 8], coins: [0, 200, 6000, 24000], mins: [0, 60, 720, 2160], maxAt: [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3] },
+    hives: { at: [4, 8], coins: [0, 200, 6000, 24000], mins: [0, 120, 720, 2160], maxAt: [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3] },
     owleries: { at: [6], coins: [0, 200, 6000, 24000], mins: [0, 60, 720, 2160], maxAt: [0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 3] },
     fair: {
       from: 3, coins: [0, 100], mins: [0, 30], maxAt: [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -3934,7 +3934,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     wins: { mission: [0, 10, 15, 20, 30, 50, 90, 150, 220, 320, 440], rank: [0, 20, 30, 40, 60, 100, 180, 300, 440, 640, 880], house: [0, 0, 20, 30, 60, 150, 400, 1000, 2000, 3000, 5000] },
     basketMins: 60,
     xp: { room: 300, cool: 10, epic: 15, fabtastic: 25 },
-    boost: { cool: 25, epic: 50, fabtastic: 100 },
+    boost: { cool: 25, epic: 50, fabtastic: 200 },
     album: { pair: { cool: 40, epic: 200, fabtastic: 1000 }, row: { cool: 250, epic: 1500, fabtastic: 6000 } },
     grounds: { each: 5 },
     bell: { from: 4, big: 6, mins: [0, 0, 0, 0, 30, 60, 60, 120, 120, 120, 120], every: [0, 0, 0, 0, 1440, 1440, 720, 720, 360, 180, 60] },
@@ -3972,8 +3972,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       add(n === R.kitchen.from, 'kitchen', 'The Jam Kitchen');
       add(goods.length, goods.length && goods[0].id, (goods.length > 1 ? 'New recipes: ' : 'A new recipe: ') + names(goods));
       add(n === R.local.from, 'stall', 'Local Orders at the gate, to sell what\u2019s been cooked');
-      add(n === R.post.from, 'post', 'The Pigeon Post, for bigger orders from London');
-      add(n > R.local.from && R.local.orders[n] > R.local.orders[n - 1], 'stall', (R.local.orders[n] === 2 ? 'Two' : 'Three') + ' Local Orders at a time');
+      add(n === R.post.from, 'post', 'The Pigeon Post takes over from Local Orders, with bigger orders from London');
       add(n === R.daily.from, 'daily', 'The Daily Challenge, a one-minute game that pays Bobcoins');
       add(n === R.fair.from, 'fair', 'The old fair can be mended, and then there are three games to play for Bobcoins');
       add(n === R.scrump.from, 'sack', 'Scrumping, both ways');
@@ -4017,9 +4016,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     sureCost: function (won) { return R.spin.sure[Math.min(R.spin.sure.length - 1, Math.floor(won / R.spin.every))]; },
     dailyCoins: function (points, fh) { return Math.floor(points * R.daily.pays[fh] / R.daily.usual); },
     nextBigCoin: function (m) {
-      var c = R.bigCoins, last = c.at[c.at.length - 1];
-      for (var i = 0; i < c.at.length; i++) if (c.at[i] > m) return c.at[i];
-      return last + (Math.floor((m - last) / c.every) + 1) * c.every;
+      var s = R.bigCoins.every.filter(function (x) { return m >= x[0]; }).pop();
+      return s[0] + (Math.floor((m - s[0]) / s[1]) + 1) * s[1];
     },
     tower: function (fh) {
       var b = R.bell, off = b.mins[fh], every = b.every[fh] / 60;
@@ -4094,7 +4092,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   'use strict';
   var BAF = (window.BAF = window.BAF || {});
   var FAIR = BAF.Rules.fair;
-  var SAFE = FAIR.mounds - FAIR.moles, TOP = 1e9;
+  var SAFE = FAIR.mounds - FAIR.moles, TOP = 1e9, GAMES = ['drop', 'moles', 'pobble'];
   function S() { return BAF.Storage.raw(); }
   function mine() { return S().farm.fair; }
   function save() { BAF.Storage.touch(true); }
@@ -4113,7 +4111,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   var all = null;
   function stakes() { return all || again(); }
   function again() {
-    var d = mine().dig, now = range(purse() + (d ? d.stake : 0));
+    var d = mine().dig, now = range(purse() + (d && !d.free ? d.stake : 0));
     if (!all || all.join() !== now.join()) all = now;
     return all;
   }
@@ -4124,6 +4122,15 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   function stake() { return stakes()[picked()]; }
   function choose(i) { mine().stake = stakes()[whole(i, stakes().length - 1)]; save(); }
+  function today() { return BAF.Farm.dayName(); }
+  function dayReady() { var day = mine().day; return isOpen() && !(day >= today() && day <= BAF.Farm.dayName(-26 * 36e5)); }
+  function free(game) {
+    if (!isOpen()) return '';
+    return !tried(game) && !BAF.Farm.knows(game) ? 'try' : dayReady() ? 'day' : '';
+  }
+  function tried(game) { return mine().tried.indexOf(game) !== -1; }
+  function top() { var l = stakes(); return l[l.length - 1]; }
+  function stakeOn(game) { return free(game) ? top() : stake(); }
   function luck(n) {
     var f = mine();
     if (f.goes <= FAIR.lucky && f.gift + extra(n) <= FAIR.gift * 100) return FAIR.back.lucky;
@@ -4141,15 +4148,22 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function extra(n) { return n * (FAIR.back.lucky - 100 + FAIR.edge); }
   var falling = 0;
   function purse() { return S().coins - falling; }
-  function put(n) {
-    var f = mine();
-    if (!(purse() >= n) || !BAF.Storage.stake(n)) return false;
+  function put(game) {
+    var f = mine(), kind = free(game), n = stakeOn(game);
+    if (kind) {
+      if (kind === 'try') f.tried.push(game); else f.day = today();
+    } else {
+      if (!(purse() >= n) || !BAF.Storage.stake(n)) return null;
+      f.put += n;
+    }
     f.goes++;
-    f.put += n;
-    return true;
+    return { stake: n, free: kind };
   }
-  function win(n, staked) {
+  function over(n, staked) {
     var f = mine();
+    if (n < staked) f.lost += staked - n;
+    else f.won += n - staked;
+    if (!n) return;
     BAF.Storage.prize(n);
     f.got += n;
     if (n > staked) f.best = Math.max(f.best, n);
@@ -4163,16 +4177,16 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     return back > 100 && below(100 * pays) < (back - 100) * n ? (below(2) ? 1 : ROWS - 1) : -1;
   }
   function drop() {
-    var n = stake(), way = [];
-    if (!put(n)) return null;
+    var p = put('drop'), n = p && p.stake, way = [];
+    if (!p) return null;
     var back = luck(n), to = rolls(n, back), right = to;
     had(n, back);
     while (way.length < ROWS) { var on = to < 0 ? below(2) : below(ROWS - way.length) < right ? 1 : 0; way.push(on); right -= on; }
     var prize = jarPrize(n, jarOf(way));
-    if (prize) win(prize, n);
+    over(prize, p.free ? 0 : n);
     falling += prize;
     save();
-    return { stake: n, way: way, jar: jarOf(way), prize: prize };
+    return { stake: n, way: way, jar: jarOf(way), prize: prize, free: Boolean(p.free) };
   }
   function landed(prize) { falling = Math.max(0, falling - prize); }
   function more(prize, dug) {
@@ -4180,12 +4194,12 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     return { low: low, over: prize * left - low * of, of: of };
   }
   function startDig() {
-    var f = mine(), n = stake(), moles = [];
-    if (f.dig || !put(n)) return null;
+    var f = mine(), p = f.dig ? null : put('moles'), n = p && p.stake, moles = [];
+    if (!p) return null;
     while (moles.length < FAIR.moles) { var m = below(FAIR.mounds); if (moles.indexOf(m) === -1) moles.push(m); }
     var back = luck(n);
     had(n, back);
-    f.dig = { stake: n, prize: n, moles: moles, dug: [], back: back };
+    f.dig = { stake: n, prize: n, moles: moles, dug: [], back: back, free: Boolean(p.free) };
     save();
     return f.dig;
   }
@@ -4203,8 +4217,9 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (!d.dug.length) burrow(d, i);
     if (d.moles.indexOf(i) !== -1) {
       f.dig = null;
+      over(0, d.free ? 0 : d.stake);
       save();
-      return { mole: true, moles: d.moles, dug: d.dug, prize: d.prize, stake: d.stake };
+      return { mole: true, moles: d.moles, dug: d.dug, prize: d.prize, stake: d.stake, free: d.free };
     }
     var m = more(d.prize, d.dug.length);
     d.prize = m.low + (below(m.of) < m.over ? 1 : 0);
@@ -4217,27 +4232,28 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     var f = mine(), d = f.dig;
     if (!d || !d.dug.length) return null;
     f.dig = null;
-    win(d.prize, d.stake);
+    over(d.prize, d.free ? 0 : d.stake);
     save();
-    return { moles: d.moles, dug: d.dug, prize: d.prize, stake: d.stake };
+    return { moles: d.moles, dug: d.dug, prize: d.prize, stake: d.stake, free: d.free };
   }
   function holds(n, u) { return Math.min(n * FAIR.most, Math.floor(n / u)); }
   function grown(n, secs) { return Math.min(n * FAIR.most, Math.floor(n * Math.pow(2, secs / FAIR.double))); }
   var fed = null;
   function feed() {
-    var n = stake();
-    if (fed || !put(n)) return null;
+    var f = mine(), p = fed ? null : put('pobble'), n = p && p.stake;
+    if (!p) return null;
     var back = luck(n), room = below(100) < 100 - back ? 0 : holds(n, (1 - Math.random()) * 100 / Math.max(100, back));
-    fed = { stake: n, holds: room, most: n * FAIR.most, back: back };
-    mine().fed = n;
+    fed = { stake: n, holds: room, most: n * FAIR.most, back: back, free: Boolean(p.free) };
+    if (p.free) f.lent = p.free === 'try' ? 'pobble' : 'day'; else f.fed = n;
     save();
     return fed;
   }
   function stop(prize) {
     if (!fed) return;
-    if (prize) win(prize, fed.stake);
+    over(prize, fed.free ? 0 : fed.stake);
     had(fed.stake, fed.back);
     mine().fed = 0;
+    mine().lent = '';
     fed = null;
     save();
   }
@@ -4248,24 +4264,36 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     o = o && typeof o === 'object' ? o : {};
     var top = TOP, d = o.dig || {}, n = whole(d.stake, top), backs = Object.keys(FAIR.back).map(function (k) { return FAIR.back[k]; });
     var moles = spots(d.moles), dug = spots(d.dug).filter(function (i) { return moles.indexOf(i) === -1; });
-    return {
-      stake: whole(o.stake, top), goes: whole(o.goes), put: whole(o.put), got: whole(o.got), best: whole(o.best), gift: whole(o.gift, FAIR.gift * 100),
+    var out = {
+      stake: whole(o.stake, top), goes: whole(o.goes), put: whole(o.put), got: whole(o.got), won: whole(o.won), lost: whole(o.lost), best: whole(o.best), gift: whole(o.gift, FAIR.gift * 100),
       runs: (Array.isArray(o.runs) ? o.runs.slice(0, 10) : []).map(function (r) {
         var len = Array.isArray(r) ? whole(r[1], FAIR.run[1]) : 0;
         return len >= FAIR.run[0] && whole(r[0]) < len * 2 ? [whole(r[0]), len] : null;
       }),
-      dig: n && moles.length === FAIR.moles && dug.length < SAFE ? { stake: n, prize: Math.max(n, whole(d.prize, n * 100)), moles: moles, dug: dug, back: backs.indexOf(d.back) === -1 ? FAIR.back.even : d.back } : null,
-      fed: whole(o.fed, top)
+      dig: n && moles.length === FAIR.moles && dug.length < SAFE ? { stake: n, prize: Math.max(n, whole(d.prize, n * 100)), moles: moles, dug: dug, back: backs.indexOf(d.back) === -1 ? FAIR.back.even : d.back, free: d.free === true } : null,
+      fed: whole(o.fed, top),
+      day: /^\d{4}-\d\d-\d\d$/.test(o.day) ? o.day : '',
+      tried: GAMES.filter(function (g) { return Array.isArray(o.tried) && o.tried.indexOf(g) !== -1; }),
+      lent: o.lent === 'day' || GAMES.indexOf(o.lent) !== -1 ? o.lent : ''
     };
+    if (o.won === undefined) {
+      var up = out.got + out.fed + (out.dig ? out.dig.stake : 0) - out.put;
+      out[up > 0 ? 'won' : 'lost'] = Math.abs(up);
+    }
+    return out;
   }
   function giveBack(f) {
     var n = f.fed;
-    if (n) { f.fed = 0; f.goes = whole(f.goes - 1); f.put = whole(f.put - n); }
+    if (n || f.lent) f.goes = whole(f.goes - 1);
+    if (n) { f.fed = 0; f.put = whole(f.put - n); }
+    if (f.lent === 'day') f.day = ''; else if (f.lent) f.tried = f.tried.filter(function (g) { return g !== f.lent; });
+    f.lent = '';
     return n;
   }
   BAF.Odds = {
     clean: clean, giveBack: giveBack,
     isOpen: isOpen, mine: mine, stakes: stakes, again: again, range: range, picked: picked, stake: stake, choose: choose, purse: purse,
+    free: free, tried: tried, dayReady: dayReady, stakeOn: stakeOn,
     ROWS: ROWS, SAFE: SAFE, jarOf: jarOf, jarPrize: jarPrize, drop: drop, landed: landed,
     luck: luck, more: more, startDig: startDig, dig: dig, takeDig: takeDig,
     holds: holds, grown: grown, feed: feed, stop: stop
@@ -16414,14 +16442,21 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     var it = BAF.WARDROBE.outfits[m[0]].filter(function (x) { return x.id === m[0] + '_outfit_' + m[1]; })[0];
     return it ? it.ensemble : id;
   }
-  function wearing(f) { var id = F().worn[f]; return id && isPair(id) ? id : R.FIRST[f]; }
+  function wearing(f) { var id = F().worn[f]; return id && ownsSet(id) ? id : R.FIRST[f]; }
+  function halfOn(f) { var h = halves(wearing(f)); return h.hat && h.outfit ? '' : h.hat ? 'hat' : 'outfit'; }
+  function theirs(n, f) {
+    var g = gear(n.worn[f], true), half = n.half && n.half[f];
+    if (half) g[half === 'hat' ? 'outfitId' : 'hatId'] = 'none';
+    return g;
+  }
+  function wornName(id, half) { return (half ? 'just the ' + half + ' from the ' : 'the ') + setName(id); }
   function worth(id) { return R.boost[R.rarity(id)]; }
-  function task(f) { return lives(f) ? worth(wearing(f)) : 0; }
+  function task(f) { return lives(f) && isPair(wearing(f)) ? worth(wearing(f)) : 0; }
   function others(f) { return setsOf(f).filter(function (id) { return id !== wearing(f) && isPair(id); }); }
   function better(f) { return others(f).filter(function (id) { return worth(id) > task(f); }).pop() || ''; }
   function wear(id) {
     var f = R.isSet(id) && R.SET[id].who;
-    if (!f || !lives(f) || !isPair(id) || wearing(f) === id) return false;
+    if (!f || !lives(f) || !ownsSet(id) || wearing(f) === id) return false;
     F().worn[f] = id;
     F().changed = true;
     save();
@@ -16544,7 +16579,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     save();
     return { things: things, won: won };
   }
-  function places(s, where) { return where === 'post' ? (s.post ? R.post.orders[s.post] : 0) : R.local.orders[s.fh]; }
+  function places(s, where) { return where === 'post' ? R.post.orders[s.post] : s.post ? 0 : R.local.orders[s.fh] || 0; }
   function slots(where) { return places(F(), where); }
   function ordersAt(where) { return where === 'post' ? F().orders : F().local; }
   function orderWorth(where) { var s = F(); return where === 'post' ? R.post.worth[s.post] : R.local.worth[s.fh]; }
@@ -16555,10 +16590,10 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (!S().stats.sent && !here.length) return { note: 'potts', good: 'jam', n: 1 };
     var others = asked(where, ordersAt(where)[k]);
     var most = orderWorth(where);
-    var shelf = anything(where, others, true) && (!post || no || !here.some(canSend) || Math.random() < R.post.easy);
+    var shelf = anything(others, true) && (!post || no || !here.some(canSend) || Math.random() < R.post.easy);
     var sorts = sells().map(function (g) {
       var got = Math.max(0, spare(g.id, others, shelf));
-      var w = !wants(where, g) || (!got && (shelf || !post || g.fh > s.fh)) ? 0 : !post ? 1 : (got ? 4 : 1) * Math.min(1, g.coins * 5 / most) + (got > 5 ? 2 : 0);
+      var w = (!got && (shelf || !post || g.fh > s.fh)) ? 0 : !post ? 1 : (got ? 4 : 1) * Math.min(1, g.coins * 5 / most) + (got > 5 ? 2 : 0);
       here.forEach(function (o) { if (o.good === g.id) w *= got ? 0.7 : 0.35; });
       if (no && was.good === g.id) w *= 0.02;
       if (post && g.coins > most * 2) w *= 0.4;
@@ -16575,20 +16610,21 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     var many = Math.max(1, Math.min(Math.max(5, Math.min(12, it.got)), Math.floor(most / it.g.coins)));
     var n = Math.max(1, Math.round(many * (0.5 + Math.random() * 0.6)));
     if (shelf || !post || it.g.fh > s.fh) n = Math.max(1, Math.min(n, it.got));
-    return { note: BAF.Notes.pick(it.g.id, s.local.concat(s.orders, was || []).map(function (o) { return o.note; })).id, good: it.g.id, n: n };
+    return { note: BAF.Notes.pick(it.g.id, ordersAt(where).concat(was || []).map(function (o) { return o.note; })).id, good: it.g.id, n: n };
   }
-  function asked(where, o) { return (where === 'post' ? F().orders : F().orders.concat(F().local)).filter(function (x) { return x !== o && x.good; }); }
+  function asked(where, o) { return ordersAt(where).filter(function (x) { return x !== o && x.good; }); }
   function spare(id, orders, now) {
     var n = F().shelf[id] + (now ? 0 : F().pans.filter(function (p) { return p.good === id; }).length);
     orders.forEach(function (o) { if (o.good === id) n -= o.n; });
     return n;
   }
-  function anything(where, orders, now) { return sells().some(function (g) { return wants(where, g) && spare(g.id, orders, now) > 0; }); }
-  function wants(where, g) { return where === 'post' || g.coins <= Math.max(25, orderWorth('local')) || !F().orders.some(canSend); }
+  function anything(orders, now) { return sells().some(function (g) { return spare(g.id, orders, now) > 0; }); }
   function fillOrders() {
-    var fresh = false;
+    var fresh = false, s = F();
+    if (s.post && s.step === 1) { s.step = 2; BAF.Storage.addCoins(R.start.coins); }
     ['post', 'local'].forEach(function (where) {
       var all = ordersAt(where);
+      all.length = Math.min(all.length, slots(where));
       while (all.length < slots(where)) all.push({});
       all.forEach(function (o, i) { if (!o.good || gone(where, o)) { all[i] = newOrder(where, i, o); fresh = true; } });
     });
@@ -16598,10 +16634,10 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     var others = asked(where, o);
     if (!S().stats.sent || canSend(o)) return false;
     if (R.good(o.good).fh > F().fh) return true;
-    if (where === 'post') return !F().orders.some(canSend) && spare(o.good, []) <= 0 && anything(where, others, true);
-    return anything(where, others, true) || (spare(o.good, others) < o.n && anything(where, others, false));
+    if (where === 'post') return !F().orders.some(canSend) && spare(o.good, []) <= 0 && anything(others, true);
+    return anything(others, true) || (spare(o.good, others) < o.n && anything(others, false));
   }
-  function over(where) { return task('pigeon') + (where === 'post' ? R.post.more * F().post + groundsBonus() : 0); }
+  function over(where) { return where === 'post' ? task('pigeon') + R.post.more * F().post + groundsBonus() : 0; }
   function pay(where, o) { return Math.round(o.n * R.good(o.good).coins * (1 + over(where) / 100)); }
   function canSend(o) { return Boolean(o && o.good) && F().shelf[o.good] >= o.n; }
   function sendOrder(where, i) {
@@ -16860,7 +16896,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       ripe: s.patches.filter(isRipe).length, bare: bare(), growing: s.patches.length,
       pans: s.pans.filter(isDone).length, empty: s.pans.filter(function (p) { return !p.good; }).length,
       orders: s.orders.filter(canSend).length, local: s.local.filter(canSend).length, basket: basket().ready, bell: Boolean(bell() && bell().ready), daily: Boolean(daily() && daily().ready), news: s.news.length,
-      dress: home().filter(better)[0] || '', prizes: prizes().length
+      dress: home().filter(function (f) { return !halfOn(f) && better(f); })[0] || '',
+      prizes: prizes().length
     };
   }
   function soonest() {
@@ -16879,7 +16916,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     groundsOwned: groundsOwned, groundsBonus: groundsBonus,
     isOut: function (id) { return S().decorPlaced.indexOf(id) !== -1; },
     halves: halves, gear: gear, ownsSet: ownsSet, isPair: isPair, worth: worth, allSets: allSets, mySets: mySets, setsOf: setsOf, matched: matched, setName: setName,
-    wearing: wearing, others: others, better: better, wear: wear, task: task, prizes: prizes, collect: collect, statue: statue,
+    wearing: wearing, halfOn: halfOn, theirs: theirs, wornName: wornName, others: others, better: better, wear: wear, task: task, prizes: prizes, collect: collect, statue: statue,
     richness: richness, speed: speed, near: near, helps: helps, yieldOf: yieldOf, pulled: pulled, stage: stage, crops: crops, bare: bare, empties: empties, isRipe: isRipe,
     plant: plant, cropMins: cropMins, cookMins: cookMins, pick: pickPatch, nextPatch: nextPatch, dig: dig,
     goods: goods, cook: cook, takePans: takePans, isDone: isDone, slots: slots, orders: ordersAt, orderWorth: orderWorth, pay: pay, over: over, canSend: canSend, send: sendOrder, bin: binOrder,
@@ -16887,6 +16924,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     tick: tick, hurry: hurry, rush: rush, rushCost: rushCost, climbed: climbed, basket: basket, takeBasket: takeBasket, goldenSeconds: goldenSeconds, bell: bell, ring: ring,
     daily: daily, startDaily: startDaily, keepDaily: keepDaily, endDaily: endDaily,
     ready: ready, soonest: soonest,
+    dayName: dayName,
     knows: function (what) { return Boolean(F().learnt[what]); },
     learn: function (what) { if (!F().learnt[what]) { F().learnt[what] = 1; save(); } },
     takeNews: function () { var n = F().news; if (n.length) { F().news = []; save(); } return n; },
@@ -17870,12 +17908,13 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function isIn() { return Boolean(me.name && me.refresh && !me.leaving); }
   function practice() { return Boolean(BAF.Storage.raw().dev); }
   function handIn(open) {
-    var raw = BAF.Storage.raw(), f = raw.farm, t = BAF.Clock.now(), s = f.scrump, secs = function (ms) { return Math.max(0, Math.ceil(ms / 1000)); };
+    var raw = BAF.Storage.raw(), f = raw.farm, worn = {}, half = {}, t = BAF.Clock.now(), s = f.scrump, secs = function (ms) { return Math.max(0, Math.ceil(ms / 1000)); };
+    BAF.Farm.home().forEach(function (who) { worn[who] = BAF.Farm.wearing(who); if (BAF.Farm.halfOn(who)) half[who] = BAF.Farm.halfOn(who); });
     return {
       practice: practice(), open: open, fh: f.fh, straw: f.straw, deer: BAF.Scrump.deer(),
       coins: raw.coins, berries: raw.totalBlueberries, shelf: f.shelf,
       patches: f.patches.map(function (p, i) { return p.crop ? [p.lv, p.crop, secs(p.at - t), BAF.Farm.yieldOf(i, p.crop).berries, p.no, secs(p.at - p.from)] : [p.lv, '', 0, 0, 0, 0]; }),
-      look: { best: raw.highScore, streak: raw.streak, kitchen: f.kitchen, post: f.post, tree: f.tree, wells: f.wells, hives: f.hives, owleries: f.owleries, fair: f.tent, worn: f.worn, statues: R.WHO.map(BAF.Farm.statue), placed: raw.decorPlaced },
+      look: { best: raw.highScore, streak: raw.streak, kitchen: f.kitchen, post: f.post, tree: f.tree, wells: f.wells, hives: f.hives, owleries: f.owleries, fair: f.tent, worn: worn, half: half, statues: R.WHO.map(BAF.Farm.statue), placed: raw.decorPlaced },
       goals: BAF.Show.goals(), heard: s.heard
     };
   }
@@ -17891,7 +17930,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function readId(v) { return /^[0-9a-f-]{36}$/i.test(v) ? String(v) : ''; }
   function ids(v) { return list(v).map(readId).filter(Boolean); }
   function readFarm(o) {
-    var look = dict(o.look), fh = clip(o.fh, 1, R.TOP), worn = dict(look.worn), out;
+    var look = dict(o.look), fh = clip(o.fh, 1, R.TOP), worn = dict(look.worn), half = dict(look.half), out;
     if (!readId(o.id)) return null;
     out = {
       id: o.id, name: readName(o.name), fh: fh, straw: clip(o.straw, 0, 5), deer: Math.max(0, Math.min(30, Number(o.deer) || 0)),
@@ -17899,9 +17938,9 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       wells: R.wells.at.map(function (at, i) { return clip(list(look.wells)[i], 0, 3); }), hives: R.hives.at.map(function (at, i) { return clip(list(look.hives)[i], 0, 3); }),
       owleries: R.owleries.at.map(function (at, i) { return clip(list(look.owleries)[i], 0, 3); }),
       fair: look.fair === undefined ? (fh > R.fair.from ? 1 : 0) : clip(look.fair, 0, 1),
-      worn: {}, placed: [], may: String(o.may), owed: o.owed === true, each: readSteps(o.each), home: o.home === true, away: clip(o.away, 0, 1e9), pins: ids(o.pins), goals: clip(o.goals, 0, 4)
+      worn: {}, half: {}, placed: [], may: String(o.may), owed: o.owed === true, each: readSteps(o.each), home: o.home === true, away: clip(o.away, 0, 1e9), pins: ids(o.pins), goals: clip(o.goals, 0, 4)
     };
-    R.WHO.slice(0, Math.min(R.WHO.length, fh)).forEach(function (f) { out.worn[f] = R.isSet(worn[f]) && R.SET[worn[f]].who === f ? worn[f] : R.FIRST[f]; });
+    R.WHO.slice(0, Math.min(R.WHO.length, fh)).forEach(function (f) { out.worn[f] = R.isSet(worn[f]) && R.SET[worn[f]].who === f ? worn[f] : R.FIRST[f]; if (half[f] === 'hat' || half[f] === 'outfit') out.half[f] = half[f]; });
     out.statues = R.WHO.map(function (f, i) { var tier = list(look.statues)[i]; return [f, !out.worn[f] ? null : R.TIERS.indexOf(tier) !== -1 ? tier : '']; });
     out.placed = list(look.placed).filter(function (id) { return typeof id === 'string' && Boolean(BAF.House.get(id)); });
     out.beds = list(o.patches).slice(0, R.place.patches.length).map(function (p) {
@@ -18173,7 +18212,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       return all;
     },
     lines: function () {
-      return BAF.Online.neighbours().filter(function (n) { return n.best; }).map(function (n) { return { name: n.name, m: n.best, gear: BAF.Farm.gear(n.worn.bear, true) }; })
+      return BAF.Online.neighbours().filter(function (n) { return n.best; }).map(function (n) { return { name: n.name, m: n.best, gear: BAF.Farm.theirs(n, 'bear') }; })
         .sort(function (a, b) { return a.m - b.m; });
     },
     rival: function () {
@@ -21757,6 +21796,25 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       for (var k = 0; k <= 12; k++) if (Math.sin(t * 4 - k * 1.05) > 0.45) { var b = eave(k * STRIP); K.glow(c, b[0], b[1] + 1, night ? 9 : 7, '#FFE58A', night ? 0.95 : 0.8); }
     });
   }
+  var halo = null;
+  function lit() {
+    var c, g;
+    if (halo) return halo;
+    halo = document.createElement('canvas'); halo.width = halo.height = 128;
+    c = halo.getContext('2d'); g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+    [[0, '00'], [0.42, '00'], [0.58, 'E6'], [0.7, '96'], [1, '00']].forEach(function (p) { g.addColorStop(p[0], '#FFE27A' + p[1]); });
+    c.fillStyle = g; c.fillRect(0, 0, 128, 128);
+    return halo;
+  }
+  (window.BAF.kept = window.BAF.kept || []).push(function () { halo = null; });
+  function bigTopGlow(c, t, still) {
+    at(c, 0, 36, 1, 0, function () {
+      var k, b, u, pulse = still ? 0.9 : 0.78 + 0.22 * Math.sin(t * 2.6), r = 92 + (still ? 0 : Math.sin(t * 2.6) * 4), up = (TOP.wall + TOP.peak) / 2;
+      c.save(); c.globalAlpha = pulse; c.drawImage(lit(), -r, -up - r, r * 2, r * 2); c.restore();
+      for (k = 0; k <= 12; k++) { b = eave(k * STRIP); K.glow(c, b[0], b[1] + 1, 9, '#FFE58A', 0.9); }
+      for (k = 0; k < 7; k++) { u = still ? 0.2 + k * 0.1 : (t * 0.3 + k / 7) % 1; K.star5(c, (k & 1 ? 1 : -1) * (56 + (k * 7) % 17), 8 - u * (TOP.wall + TOP.peak + 14), 5.4 * Math.sin(u * Math.PI), t + k, '#FFE58A', 1.1); }
+    });
+  }
   function ring(c, w, h, sky, floor) {
     var cx = w / 2, wide = w / 7, k, x0, x1;
     c.save(); c.beginPath(); c.rect(0, 0, w, h); c.clip();
@@ -21910,7 +21968,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     });
   }
   Object.assign(B, {
-    bigTop: bigTop, oldTop: oldTop, bigTopLive: bigTopLive,
+    bigTop: bigTop, oldTop: oldTop, bigTopLive: bigTopLive, bigTopGlow: bigTopGlow,
     fair: { ring: ring, bulbs: bulbs, banner: banner, booth: booth, toadstool: toadstool, jamJar: jamJar, pegboard: pegboard, trapeze: trapeze, mound: mound, hole: hole, mole: mole, podium: podium, bowl: bowl, speech: speech, bang: bang, sum: sum }
   });
 })();
@@ -22031,7 +22089,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (b0.kitchen) add(KITCHEN[0], KITCHEN[1], 3, 3, function (c) { B.kitchen(c, b0.kitchen, o.jam); }, 0, 140);
     else { bit(1.6, 10.6, function (c, x, y) { B.rock(c, x, y, 1.2, 1); }); bit(2.4, 11.2, function (c, x, y) { B.log(c, x, y, 1.1); }); }
     if (b0.post) add(POST[0], POST[1], 2, 2, function (c) { B.post(c, b0.post); }, 0, 130); else { bit(7.5, 15.1, function (c, x, y) { B.rock(c, x, y, 1.1, 3); }); bit(8.3, 14.7, function (c, x, y) { B.log(c, x, y, 1); }); }
-    add(STALL[0], STALL[1], 1.7, 1.3, function (c) { B.stall(c); });
+    if (!b0.post) add(STALL[0], STALL[1], 1.7, 1.3, function (c) { B.stall(c); });
     add(FAIR[0], FAIR[1], 2.4, 2.4, function (c) { if (b0.fair) B.bigTop(c); else B.oldTop(c); }, 0, 90);
     add(BARN[0], BARN[1], 3.2, 3.2, function (c) { B.barn(c, b0.barn); }, -0.4, 170);
     bit(PLAQUE[0], PLAQUE[1], function (c, x, y) { B.gardenSign(c, x, y, 1); });
@@ -22090,7 +22148,6 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       if (sticks(lv) && x > g[2] - m && x < GARDEN[0] + m && y > LAND[2][1] - m && y < GARDEN[1] + m) continue;
       if (Math.abs(x - 6.35) < 1.3 && y > g[3]) continue;
       if (x > 3.4 && x < 6.35 && y > g[3] && y < 19.6) continue;
-      if (x > STALL[0] - 1.2 && x < STALL[0] + 2.7 && y > g[3] && y < STALL[1] + 3) continue;
       if (x > 6 && x < FAIR[0] + 4.2 && y > g[3] && y < FAIR[1] + 4.9) continue;
       if (o.clear && o.clear(sx(x, y), sy(x, y))) continue;
       if (o.pond !== false && Math.pow((x + 3.4) / 2.7, 2) + Math.pow((y - 8.4) / 2.7, 2) < 1.25) continue;
@@ -22196,8 +22253,17 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       fn(c);
     });
   }
+  function callout(c, x, y, s, t, words, col, tail) {
+    at(c, x, y + Math.sin(t * 3 + x) * 1.8, s, 0, function () {
+      c.font = '900 13px ' + B.ROUND; c.textAlign = 'center'; c.textBaseline = 'middle';
+      var w = c.measureText(words).width / 2 + 9, p = tail || 0;
+      c.beginPath(); c.moveTo(-w + 10, -11); c.lineTo(w - 10, -11); c.quadraticCurveTo(w, -11, w, 0); c.quadraticCurveTo(w, 11, w - 10, 11); c.lineTo(p + 5, 11); c.lineTo(p, 18); c.lineTo(p - 5, 11); c.lineTo(-w + 10, 11);
+      c.quadraticCurveTo(-w, 11, -w, 0); c.quadraticCurveTo(-w, -11, -w + 10, -11); c.closePath(); finish(c, col || '#FFFDF5', 1.6);
+      c.fillStyle = K.INK; c.fillText(words, 0, 0.6);
+    });
+  }
   window.BAF.FarmScene = { LAND: LAND, GARDEN: GARDEN, PATCHES: PATCHES, PATCHES_AT: PATCHES_AT, HOUSE: HOUSE, TREE: TREE, KITCHEN: KITCHEN, POST: POST, STALL: STALL, BARN: BARN, SPIN: SPIN, BOARD: BOARD, FIRE: FIRE, SIGN: SIGN, FOUNTAIN: FOUNTAIN, WELLS: WELLS, HIVES: HIVES, OWLERIES: OWLERIES, STRAW: STRAW, SHOW: SHOW, STONE: STONE, STATUES: STATUES, TABLE: TABLE, FAIR: FAIR, things: things,
-    KITCHEN_LV: KITCHEN_LV, POST_LV: POST_LV, cropFor: cropFor, enter: enter, bake: bake, live: live, who: who, flyer: flyer, bubble: bubble };
+    KITCHEN_LV: KITCHEN_LV, POST_LV: POST_LV, cropFor: cropFor, enter: enter, bake: bake, live: live, who: who, flyer: flyer, bubble: bubble, callout: callout };
 })();
 </script>
 <script data-file="farm/pieces.js">
@@ -24194,7 +24260,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     var now = F.level(res.formId);
     var xp = '+' + R.xp[res.rarity] + ' XP for ' + name + (now > res.was ? ', who\u2019s Level ' + now + ' now! ' : '. ');
     if (F.isPair(id)) return xp + 'And it\u2019s a match! There\u2019s a prize in the album. ' + R.TASK[res.formId].more(R.pct(F.worth(id))) + ' while ' + name + ' wears it.';
-    return xp + 'Win the ' + (res.slot === 'hat' ? 'outfit' : 'hat') + ' that goes with it, and ' + name + ' can wear them.';
+    return xp + name + ' can wear it on its own, but it only helps once you\u2019ve won the ' + (res.slot === 'hat' ? 'outfit' : 'hat') + ' that goes with it.';
   }
   function render(res) {
     var theme = 'miss';
@@ -25233,6 +25299,10 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         tile('Bobcoins pinched', num(st.pinched));
         tile('Berries scrumped', num(st.scrumped));
       }
+      if (BAF.Odds.isOpen()) {
+        tile('Fair Bobcoins won', num(save.farm.fair.won));
+        tile('Fair Bobcoins lost', num(save.farm.fair.lost));
+      }
       if (BAF.Show.open()) tile('Village Shows won', num(BAF.Show.won()));
       body.appendChild(tiles);
       bars(body, 'Friends called on', R.WHO.slice(1).map((f) => ({ form: f, name: R.NAME[f], n: st['form_' + f] })), '', 'No friends called on yet.');
@@ -25471,19 +25541,19 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function lately() { if (stack[stack.length - 1] === 'friends' && !friends.asking && !friends.busy && !(document.activeElement && document.activeElement.className === 'nick') && friends.now() !== friends.key) friends.render(); }
   FR.onChange(() => lately());
   const HOW = [
-    ['tree', 'Climb', 'Steer left and right, bounce on ledges and catch blueberries. Now and then, a long way up, there’s a big shiny Bobcoin to catch as well. Every 1,000m takes seconds off every clock on the farm, and more of them the grander the farmhouse. A better tree brings more blueberries home.'],
+    ['tree', 'Climb', 'Steer left and right, bounce on ledges and catch blueberries. Now and then, a long way up, there’s a big shiny Bobcoin to catch as well. It’s worth two to Kwobble, and one more in a Golden Rush. Every 1,000m takes seconds off every clock on the farm, and more of them the grander the farmhouse. A better tree brings more blueberries home.'],
     ['bluecrop', 'Grow', 'Every patch can have something different in it. Tap a seed to plant one patch, or hold it to plant every empty one. When they’re ripe, slide a finger across them. Nothing ever goes off. New patches cost blueberries, and somebody has to dig them.'],
     ['patch', 'Better soil', 'Tap a patch to improve its soil. One level makes everything there grow faster, for good, and the next makes it give more. Nothing new can be planted there until it’s done. Each Farmhouse Level brings another level of soil, all the way to Level 10.'],
     ['well', 'Wells', 'A well makes the patches beside it give more, and a deeper one makes them give more still.'],
     ['jam', 'Cook', 'Blueberries go into the Jam Kitchen. When something’s ready, open the kitchen and tap it on the shelf to take it.'],
-    ['coin', 'Sell', 'Local Orders come from people passing the gate, who buy what you’ve cooked. From Farmhouse Level 3 there’s the Pigeon Post as well: bigger orders from customers in London, who pay more. There’s never a wait: fill an order or turn it down, and there’s another straight away. Every piece for the hall, the garden and the blueberry store makes Pigeon Post customers pay 5% more, up to 125%.'],
+    ['coin', 'Sell', 'Local Orders come from people passing the gate, who buy what you’ve cooked. At Farmhouse Level 3 the Pigeon Post takes over: bigger orders from customers in London, who pay more. There’s never a wait: fill an order or turn it down, and there’s another straight away. Every piece for the hall, the garden and the blueberry store makes Pigeon Post customers pay 5% more, up to 125%.'],
     ['chair', 'Furnish', 'Bobcoins buy furniture, and every piece gives that friend XP. XP makes levels, and levels make them better in climbs and quicker at building. Tap the level beside their name to see what every one of them gives. Half of it comes from furniture and half from outfits, and Level 10 takes the lot.'],
     ['hanger', 'Collect outfits', 'They’re all kept in the barn. Every friend has nine of their own: three Cool, three Epic and three Fabtastic. Each hat and each outfit gives XP for good, whether it’s worn or not. Match the two and the album pays a prize, and all three in a row pays a bigger one and puts up a statue in the Statue Garden. The rarer the outfits, the grander the statue.'],
-    ['star', 'Dress up', 'Everybody’s got one job, and their clothes make them better at it. Bob gets more blueberries from the patches, Pobble cooks quicker, Pigeozzle gets more Bobcoins out of customers, Kwobble gets everything built quicker, and Deer gets more from every plant you scrump. It only matters how rare an outfit is: ' + R.TIERS.map((t) => R.TIER[t] + ' ones help ' + R.pct(R.boost[t])).join(', ') + '. Tap one to put it on, as often as you like.'],
+    ['star', 'Dress up', 'Everybody’s got one job, and their clothes make them better at it. Bob gets more blueberries from the patches, Pobble cooks quicker, Pigeozzle gets more Bobcoins out of customers, Kwobble gets everything built quicker, and Deer gets more from every plant you scrump. It only matters how rare an outfit is: ' + R.TIERS.map((t) => R.TIER[t] + ' ones help ' + R.pct(R.boost[t])).join(', ') + '. Tap one to put it on, as often as you like. Just a hat or just an outfit can be worn too, but it only helps once you’ve got them both.'],
     ['house', 'Build', 'When everybody’s good enough, build the next Farmhouse Level. Every one brings something new to do and a present of Bobcoins, and up to Level 5 a new friend moves in. They’re all on a list in the farmhouse, with what they give. If you can’t wait for something to be built, blueberries will finish it there and then: ' + num(R.rush.berries) + ' for every ' + R.rush.mins + ' minutes that are left.'],
     ['spin', 'Spin', 'Blueberries buy a turn on the Spin Machine beside the barn, which is where hats and outfits come from, for whoever lives here. The more it gives away, the more it asks for. Three misses in a row turn the next spin golden, and a golden one always wins a prize.'],
     ['daily', 'The Daily Challenge', 'From Farmhouse Level 3 there’s a game on the picnic table, once a day. It costs some blueberries, and you get one minute. Swap two that are side by side to get three in a row, and every one wins Bobcoins. Four in a line makes one that clears a whole row, a corner or a T makes one that bursts, and five in a line makes a bell that takes every one of a kind. The better you do, the more you win, and it’s worth more at every Farmhouse Level.'],
-    ['fair', 'The Very Fair Fair', 'There’s an old fair in the meadow, and it’s seen better days. From Farmhouse Level ' + R.fair.from + ' somebody can mend it, and then there are three games in the big top to play for Bobcoins. Luck comes in runs, good and bad, and your first few goes are lucky ones. What you can put on a go depends on how many Bobcoins you’ve got. It’s only for fun, and it’s up to you when to stop.'],
+    ['fair', 'The Very Fair Fair', 'There’s an old fair in the meadow, and it’s seen better days. From Farmhouse Level ' + R.fair.from + ' somebody can mend it, and then there are three games in the big top to play for Bobcoins. Luck comes in runs, good and bad, and your first few goes are lucky ones. There’s a free try every day, on whichever game you like: when the big top’s glowing, it’s waiting. What you can put on a go depends on how many Bobcoins you’ve got. It’s only for fun, and it’s up to you when to stop.'],
     ['sign', 'Friends on the lane', 'Everybody who plays is down the lane, under their nickname, with their own farm. Tap one to have a look round it. You can send the game to a friend from there as well, or change your nickname.'],
     ['sack', 'Go scrumping', 'Scrumping is pinching fruit from somebody else’s garden. From Farmhouse Level ' + R.scrump.from + ' you get one go a day at everybody’s, for thirty seconds up their biggest bush in the dark. There’s a star every 3,000m, and three will get you ' + R.scrump.coins + '% of their Bobcoins, ' + R.scrump.berries + '% of their blueberries, every ripe plant and everything that’s ready to sell. One star’s a third of that. A torch, a bee or an owl ends it, but you keep the stars you’ve reached.'],
     ['straw', 'Guard your own', 'Your friends come round to yours, too, but only while you’re out. So spend it, plant it or cook it before you go! Furniture, clothes and anything still growing or cooking are always safe. Constable Straw puts another torch in their way with every level, a beehive puts another bee, and the owlery puts another owl. With Deer guarding the gate, they get less. And whoever’s been, you can go straight round to theirs and get even.'],
@@ -25915,14 +25985,14 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (next && next.ready) for (let i = s.patches.length; i < R.patchesAt[s.fh]; i++) { const o = patchAt(i); put('dig' + i, 'dig', i, next.on && i === next.i ? 'A new patch, being dug' : 'Room for another patch', [o[0], o[1], 94, 60], true); }
     if (s.straw) put('straw', 'straw', '', 'Constable Straw, Level ' + s.straw + (signs.came ? ', with something to tell you' : ''), at(F.STRAW, -23, 34, 52));
     if (s.post) put('post', 'post', '', 'The Pigeon Post' + (r.orders ? ', ' + n(r.orders, 'order') + ' ready to send' : ''), boxFor('post', s.post, F.POST, 0.8, 0.92));
-    put('local', 'local', '', 'Local Orders, at the stall by the gate' + (r.local ? ', ' + n(r.local, 'order') + ' ready to sell' : BAF.Guide.coinsDue() ? ', with something in the jar' : ''), [spotFor('local')[0], spotFor('local')[1] + 4, 82, 72]);
-    put('fair', 'fair', '', BAF.Fair.isOpen() ? 'The Very Fair Fair, with games to play for Bobcoins' : 'The old fair, boarded up and full of holes', [spotFor('fair')[0], spotFor('fair')[1] + 2, 104, 106]);
+    else put('local', 'local', '', 'Local Orders, at the stall by the gate' + (r.local ? ', ' + n(r.local, 'order') + ' ready to sell' : BAF.Guide.coinsDue() ? ', with something in the jar' : ''), [spotFor('local')[0], spotFor('local')[1] + 4, 82, 72]);
+    put('fair', 'fair', '', BAF.Fair.isOpen() ? 'The Very Fair Fair, with ' + (signs.free ? 'a free try waiting' : 'games to play for Bobcoins') : 'The old fair, boarded up and full of holes', [spotFor('fair')[0], spotFor('fair')[1] + 2, 104, 106]);
     if (Store.oldBest()) put('stone', 'stone', '', 'A stone with your old best on it', at(F.STONE, -14, 40, 42));
     if (BAF.Show.open()) put('show', 'show', '', 'The table for the Village Show, with ' + n(BAF.Show.count('me'), 'rosette') + ' on it' + (BAF.Show.cup().indexOf('me') !== -1 ? ' and the cup' : ''), at(F.SHOW, -13, 42, 42));
     if (r.basket) put('basket', 'basket', '', 'A full basket at the foot of the tree', [BASKET[0], BASKET[1] - 4, 50, 46]);
     Object.keys(crew).forEach((f) => { const m = crew[f]; put(f, 'friend', f, R.NAME[f], [sx(m.x, m.y), sy(m.x, m.y) - 21, 40, 50]); });
     if (s.kitchen && !signs.pan && signs.cooking && !Farm.buildOf('kitchen')) { const o = over('kitchen', s.kitchen, F.KITCHEN); out.push({ id: 'kitchen time', act: 'kitchen', arg: '', box: [o[0] + 2, o[1] + 104, 56, 28], over: true }); }
-    hanging().forEach((b) => out.push({ id: b.id + ' over', act: b.act, arg: b.arg, box: b.bar ? [b.x, b.y - 4, 68, 32] : [b.x, b.y + 2 * b.size, 30 * b.size, 34 * b.size], over: true }));
+    hanging().forEach((b) => out.push({ id: b.id + ' over', act: b.act, arg: b.arg, box: b.bar ? [b.x, b.y - 4, 68, 32] : b.words ? [b.x, b.y + 2 * b.size, 78 * b.size, 32 * b.size] : [b.x, b.y + 2 * b.size, 30 * b.size, 34 * b.size], over: true }));
     return out;
   }
   const buttons = {};
@@ -26142,7 +26212,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     const cooking = s.pans.filter((p) => p.good && !Farm.isDone(p)).sort((a, b) => a.at - b.at)[0];
     signs = {
       pan: done ? done.good : '', cooking, orders: r.orders, local: r.local, basket: r.basket, bell: r.bell, daily: r.daily && Store.raw().totalBlueberries >= Farm.daily().berries,
-      gift: BAF.Guide.coinsDue(), house: !plan.why && Farm.afford(plan), fair: !mend.why && Farm.afford(mend), spin: Store.raw().freeBoxes > 0, clothes: r.prizes > 0 || Boolean(r.dress) || Store.raw().fresh.length > 0, news: Store.raw().news, came: BAF.Scrump.unread().length
+      gift: BAF.Guide.coinsDue(), house: !plan.why && Farm.afford(plan), fair: !mend.why && Farm.afford(mend), free: BAF.Odds.dayReady() && Farm.knows('fair'), spin: Store.raw().freeBoxes > 0, clothes: r.prizes > 0 || Boolean(r.dress) || Store.raw().fresh.length > 0, news: Store.raw().news, came: BAF.Scrump.unread().length
     };
   }
   function hanging() {
@@ -26163,6 +26233,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (signs.daily) bubble('daily', 'daily', '', spotFor('daily')[0], spotFor('daily')[1] - 34, 1.2, 1.5, mark('daily'));
     if (signs.house) { const o = origin([6.4, 6.4]); bubble('house', 'house', '', o[0] - 12, o[1] - 118, 1.5, 0, mark('hammer')); }
     if (signs.fair) bubble('fair', 'fair', '', spotFor('fair')[0], spotFor('fair')[1] - 56, 1.3, 2, mark('hammer'));
+    if (signs.free) out.push({ id: 'fair', act: 'fair', arg: '', x: spotFor('fair')[0] - 24, y: spotFor('fair')[1] - 62, size: 1.1, beat: 2, words: 'Free try!', tail: 21.5 });
     if (signs.bell) bubble('bell', 'bell', '', belfry()[0], belfry()[1] - 18, 1.4, 0, mark('bell'));
     if (signs.spin) { const o = origin(F.SPIN); bubble('spin', 'spin', '', o[0], o[1] - 82, 1.25, 3, mark('spin')); }
     if (signs.news) { const o = origin(F.BOARD); bubble('board', 'board', '', o[0], o[1] - 62, 1.1, 4, mark('star')); }
@@ -26178,6 +26249,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   function overFarm(c, t) {
     const s = farm(), time = Clock.now();
+    if (signs.free) { const o = origin(F.FAIR); c.save(); c.translate(o[0], o[1]); B.bigTopGlow(c, t, calm.matches); c.restore(); }
     s.patches.forEach((p, i) => { if (p.crop && p.at > time && !Farm.buildOf('soil', i)) A.pill(c, patchAt(i)[0], patchAt(i)[1] + 6, Clock.left(p.at - time)); });
     if (s.kitchen && !signs.pan && signs.cooking && !Farm.buildOf('kitchen')) { const o = over('kitchen', s.kitchen, F.KITCHEN); A.pill(c, o[0] + 2, o[1] + 104, Clock.left(signs.cooking.at - time)); }
     const bell = Farm.bell();
@@ -26190,7 +26262,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     const next = Farm.nextPatch();
     if (next && next.ready) for (let i = s.patches.length; i < R.patchesAt[s.fh]; i++) if (!next.on || i !== next.i) A.plus(c, patchAt(i)[0], patchAt(i)[1] - 3, 1.1, t + i);
     hanging().forEach((b) => {
-      if (b.bar) A.works(c, b.x, b.y, b.foot, 1 - (b.bar.at - time) / Math.max(1, b.bar.at - b.bar.from), Clock.left(b.bar.at - time), t);
+      if (b.words) F.callout(c, b.x, b.y, b.size, t + b.beat, b.words, HONEY, b.tail);
+      else if (b.bar) A.works(c, b.x, b.y, b.foot, 1 - (b.bar.at - time) / Math.max(1, b.bar.at - b.bar.from), Clock.left(b.bar.at - time), t);
       else F.bubble(c, b.x, b.y, b.size, t + b.beat, b.fn, HONEY);
     });
     if (signs.clothes) { const o = over('barn', Math.ceil(s.fh / 2), F.BARN); K.O(c, o[0] + 3, o[1] + 24, 9, 9, '#FF5A4E', 2.4); }
@@ -26744,15 +26817,15 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     },
     local: {
       key: () => orderKey('local'),
+      gone: () => !Farm.slots('local'),
       make: (i, again) => [head('Local Orders', 'Whoever’s passing asks for what you’ve cooked, and pays on the spot.'), h('div.sh-list', null, orderCards('local', again)),
-        h('p.sh-sub', null, farm().post ? 'Pigeon Post customers pay ' + R.pct(Math.round(100 * (100 + Farm.over('post')) / (100 + Farm.over('local')) - 100)) + ' more for the same things.'
-          : 'At Farmhouse Level 3, Pigeozzle brings the Pigeon Post, for bigger orders from London.')]
+        h('p.sh-sub', null, 'At Farmhouse Level ' + R.post.from + ', Pigeozzle’s Pigeon Post takes over, with bigger orders from London.')]
     },
     post: {
       key: () => farm().post + '|' + orderKey('post'),
       make: (i, again) => {
-        const s = farm(), more = Math.round(Farm.over('post') - Farm.over('local'));
-        return [head('The Pigeon Post', 'Level ' + s.post + '. Customers in London order more than the locals, and pay ' + R.pct(more) + ' extra.'), h('div.sh-list', null, orderCards('post', again)), upgrade('post', 0, again)];
+        const s = farm();
+        return [head('The Pigeon Post', 'Level ' + s.post + '. Customers in London write to say what they’d like, and pay ' + R.pct(Math.round(Farm.over('post'))) + ' extra.'), h('div.sh-list', null, orderCards('post', again)), upgrade('post', 0, again)];
       }
     },
     tree: {
@@ -27360,7 +27433,9 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   function put(id) {
     Store.lookAt(id);
-    if (Farm.wear(id)) { hop[who] = puffs[who] = secs(); Audio.playHatBuy(); BAF.Lessons.look(); } else Audio.playTap(2);
+    const need = Farm.halves(id).hat ? 'outfit' : 'hat', on = Farm.wear(id);
+    if (!on && !Farm.isPair(id)) UI.toast('This one still needs its ' + need + ' before it helps. Win it on the Spin Machine.', 2800);
+    if (on) { hop[who] = puffs[who] = secs(); Audio.playHatBuy(); BAF.Lessons.look(); } else Audio.playTap(2);
     Rooms.again();
   }
   function collect(key, b) {
@@ -27376,20 +27451,18 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function cell(id, prize) {
     const have = Farm.halves(id), pair = have.hat && have.outfit, some = have.hat || have.outfit, tier = R.rarity(id), name = Farm.setName(id);
     const miss = have.hat ? 'outfit' : 'hat', on = Farm.wearing(who) === id, made = tier === 'fabtastic' && !pair, n = made ? bolts(id) : 0;
-    const note = pair ? (on ? 'Wearing' : 'Wear') : made ? n + ' of ' + BOLTS + ' bolts' : some ? 'Needs ' + miss : 'Not won';
+    const mine = have.hat ? 'hat' : 'outfit', note = some ? (on ? 'Wearing' : pair ? 'Wear' : 'Wear ' + mine) : made ? n + ' of ' + BOLTS + ' bolts' : 'Not won';
     return h('button.tile.fit.r-' + tier + (pair ? '' : some ? '.is-half' : '.is-none') + (prize ? '.is-prize' : ''), {
-      'data-quiet': true, 'data-k': id, pressed: pair ? (on ? true : 'no') : undefined,
-      label: name + ', ' + R.TIER[tier] + ', ' + (prize ? 'a matching pair: collect ' + D.words('coins', prize.coins) : pair ? (on ? 'wearing it now' : 'put it on') : note) + (!on && Store.isFresh(id) ? ', just won' : ''),
+      'data-quiet': true, 'data-k': id, pressed: some ? (on ? true : 'no') : undefined,
+      label: name + ', ' + R.TIER[tier] + ', ' + (prize ? 'a matching pair: collect ' + D.words('coins', prize.coins) : some ? (on ? 'wearing ' : 'put on ') + (pair ? 'it' : 'just the ' + mine) + (on ? ' now' : '') + (pair ? '' : ', and it needs its ' + miss + ' before it helps') : note) + (!on && Store.isFresh(id) ? ', just won' : ''),
       go: (ev, b) => {
         if (prize) { collect(prize.key, b); return; }
-        if (pair) { put(id); return; }
+        if (some) { put(id); return; }
         Audio.playBoxMiss();
-        if (some) Store.lookAt(id);
-        UI.toast(made ? name + ' takes ' + BOLTS + ' bolts of cloth from the Spin Machine, and you’ve got ' + (n || 'none') + '.' : some ? name + ' still needs its ' + miss + '. Win it on the Spin Machine, and ' + R.NAME[who] + ' can wear it.' : 'Win the ' + name + ' on the Spin Machine.', 2800);
-        if (some) Rooms.again();
+        UI.toast(made ? name + ' takes ' + BOLTS + ' bolts of cloth from the Spin Machine, and you’ve got ' + (n || 'none') + '.' : 'Win the ' + name + ' on the Spin Machine.', 2800);
       }
     }, picture(id, 74, 62), h('span.name', null, short(name)),
-    prize ? h('span.prize', null, D.price('coins', prize.coins)) : made ? h('span.bolts', null, D.bar(n / BOLTS), h('b', null, n + '/' + BOLTS)) : h('span.state', null, note),
+    prize ? h('span.prize', null, D.price('coins', prize.coins)) : [made ? h('span.bolts', null, D.bar(n / BOLTS), h('b', null, n + '/' + BOLTS)) : null, some || !made ? h('span.state', null, note) : null],
     !on && Store.isFresh(id) ? h('i.dot') : null);
   }
   function row(tier, prizes) {
@@ -27399,7 +27472,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         : h('small', null, done ? 'The statue’s up!' : ['All three: ', D.price('coins', R.album.row[tier]), ' and a statue'])),
     h('div.tiles', null, ids.map((id) => cell(id, prizes.filter((p) => p.key === id)[0])))];
   }
-  const job = () => h('div.jobline', null, D.icon(A.jobIcon(who)), h('span', null, h('b', null, R.NAME[who] + '’s job: ' + R.TASK[who].name.toLowerCase()), h('small', null, R.TASK[who].d)), h('b.gives', null, '+' + R.pct(Farm.task(who))));
+  const job = () => h('div.jobline', null, D.icon(A.jobIcon(who)), h('span', null, h('b', null, R.NAME[who] + '’s job: ' + R.TASK[who].name.toLowerCase()), h('small', null, Farm.halfOn(who) ? 'Only a whole outfit helps, and this one needs its ' + (Farm.halfOn(who) === 'hat' ? 'outfit' : 'hat') + '.' : R.TASK[who].d)), h('b.gives', null, '+' + R.pct(Farm.task(who))));
   let W = 0, top = 0, sky = 60, wide = false;
   function stand() {
     const home = Farm.home(), n = home.length, room = W - 16, each = Math.min(room / n, 104), foot = top - 17, s = Math.min(1.5, (foot - sky - (wide ? 40 : 4)) / 82, each / 58);
@@ -27418,7 +27491,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     leave: () => { Object.keys(seen).forEach((f) => Farm.setsOf(f).forEach((id) => { if (Store.isFresh(id)) Store.lookAt(id); })); },
     key: () => { const s = Store.raw(), f = s.farm; return Farm.home().map(Farm.wearing).join() + '|' + s.fresh.length + '|' + Object.keys(f.album).length + '|' + s.decorOwned.length; },
     layout: (w, hi, over) => { W = w; sky = over; wide = $('stage').clientWidth > w; top = wide ? hi : parseFloat($('stage').style.getPropertyValue('--pic')) || 200; },
-    hot: () => stand().map((p) => { return { name: R.NAME[p.f] + ', in ' + Farm.setName(Farm.wearing(p.f)) + ', ' + R.TASK[p.f].name + ' +' + R.pct(Farm.task(p.f)) + (p.f === who ? ', chosen' : ''), x: p.x - p.w / 2, y: p.y - 78 * p.s, w: p.w, h: 78 * p.s + 14, go: () => pick(p.f) }; }),
+    hot: () => stand().map((p) => { return { name: R.NAME[p.f] + ', in ' + Farm.wornName(Farm.wearing(p.f), Farm.halfOn(p.f)) + ', ' + R.TASK[p.f].name + ' +' + R.pct(Farm.task(p.f)) + (p.f === who ? ', chosen' : ''), x: p.x - p.w / 2, y: p.y - 78 * p.s, w: p.w, h: 78 * p.s + 14, go: () => pick(p.f) }; }),
     pane: () => {
       const prizes = Farm.prizes(), p = Farm.progress(who);
       return [Rooms.head(who, p), Rooms.tabs(who, 'outfits'),
@@ -27580,13 +27653,14 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     return ids.length ? h('div.towin.r-' + tier, null, ids.map((id) => h('span', { title: BAF.Farm.setName(id), role: 'img', label: BAF.Farm.setName(id) + ', for ' + R.NAME[R.SET[id].who] }, D.face(R.SET[id].who, 40, BAF.Farm.gear(id, true)))))
       : h('p', null, BAF.Farm.home().length < R.WHO.length ? 'You’ve won all of these. The rest come with friends.' : 'You’ve won all of these!');
   };
+  const FREE = ['fair', 'One free try a day', 'It’s for whichever game you like, with the most on it that you could put on yourself. When the big top’s glowing, it’s waiting for you.'];
   const LUCK = ['star', 'How your luck runs', 'Your first few goes ever are lucky ones. After that luck comes in runs, good and bad, whatever you’ve won or lost.'];
   const ABOUT = {
     outfits: () => ({ title: 'How outfits work', sub: 'The rarer it is, the more it helps', list: [
       ['patch', 'Everybody’s got a job', 'Whatever a friend’s wearing makes them better at it.', tasks],
       ['star', 'The rarer, the better', 'It only matters how rare an outfit is. All of somebody’s ' + R.TIER.cool + ' ones help the same, so wear whichever you like.', worth],
-      ['hanger', 'Change whenever you like', 'Tap an outfit, and it’s on. There’s no waiting.'],
-      ['spin', 'Win more', 'Hats and outfits come from the Spin Machine. Win both halves of one, and it can be worn. ' + R.TIER.fabtastic + ' ones are made from bolts of cloth, ' + WORDS[2 * R.spin.bolts] + ' for each, and the bar under it shows how many you’ve got.'],
+      ['hanger', 'Change whenever you like', 'Tap an outfit, and it’s on. There’s no waiting. Just a hat or just an outfit can be worn too, but it only helps once you’ve got them both.'],
+      ['spin', 'Win more', 'Hats and outfits come from the Spin Machine. Win both halves of one, and it starts to help. ' + R.TIER.fabtastic + ' ones are made from bolts of cloth, ' + WORDS[2 * R.spin.bolts] + ' for each, and the bar under it shows how many you’ve got.'],
       ['coin', 'Finish a row', 'Every whole outfit pays Bobcoins. All three in a row pay a lot more, and put up a statue in the Statue Garden. The rarer the outfits, the grander the statue.'],
       ['house', 'XP for good', 'Every hat and every outfit gives its friend XP, whether it’s worn or not. Nobody gets to Level ' + R.MAX_LEVEL + ' without all nine outfits.']
     ] }),
@@ -27602,19 +27676,19 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       ['coin', 'Pick your stake', 'That’s how many Bobcoins each berry costs. Every jar pays more for a bigger one, and the more you’ve got, the more you can put on.'],
       ['berry', 'Drop a berry', 'Pigeozzle lets go, and it bounces left or right off every toadstool on the way down. You can drop up to ten at once.'],
       ['jam', 'See where it lands', 'The number on the jar is what you get back. The two at the edges pay the most, ' + FAIR.jars[0] / 10 + ' times your stake, and they’re the hardest to reach. The one in the middle’s empty!'],
-      LUCK
+      FREE, LUCK
     ] }),
     moles: () => ({ title: 'Mind the Moles', sub: 'How to play', list: [
       ['coin', 'Pick your stake', 'Then press Start digging. There are ' + WORDS[FAIR.mounds] + ' mounds, and moles asleep under ' + WORDS[FAIR.moles] + ' of them.'],
       ['patch', 'Tap a mound', 'Kwobble digs it up. If there are Bobcoins in it, your winnings go up, and each one’s worth more than the last.'],
       ['mole', 'Mind the moles', 'Wake one up, and it has the lot. So press Take whenever you’ve got enough, and it’s yours. Find all ' + WORDS[FAIR.mounds - FAIR.moles] + ', and you win the most there is.'],
-      LUCK
+      FREE, LUCK
     ] }),
     pobble: () => ({ title: 'Pop Goes Pobble', sub: 'How to play', list: [
       ['coin', 'Pick your stake', 'Then press Feed Pobble.'],
       ['berry', 'Watch it go up', 'The more Pobble eats, the more you’d win, and it goes up faster and faster. It can get to ' + FAIR.most + ' times your stake.'],
       ['pop', 'Stop before the pop', 'Press Stop, and you win whatever it says. But there’s only so much room in there, it’s different every time, and nobody knows how much. If Pobble pops first, your stake’s gone.'],
-      LUCK
+      FREE, LUCK
     ] })
   };
   let which = 'outfits';
@@ -27752,7 +27826,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   const poor = () => {
     const have = Odds.purse(), least = Odds.stakes()[0];
-    return have < least ? 'It’s ' + coins(least) + ' a go. Selling what you cook brings them in.' : '';
+    return !Odds.free(Rooms.view()) && have < least ? 'It’s ' + coins(least) + ' a go. Selling what you cook brings them in.' : '';
   };
   function afford() {
     due = -1;
@@ -27781,18 +27855,19 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   const put = (n, words) => { if (n.textContent !== words) n.textContent = words; };
   function sync() {
     if (!ui) return;
-    const s = ui.game.state(), have = Odds.purse(), n = Odds.stake(), dear = s.cost && have < n;
+    const s = ui.game.state(), have = Odds.purse(), gift = Boolean(s.free || (!s.locked && Odds.free(ui.game.is))), n = Odds.stake(), dear = s.cost && !gift && have < n;
+    ui.free = gift;
     ui.chips.forEach((b, i) => {
-      const on = Odds.picked() === i, off = s.locked || (!on && have < ui.all[i]);
+      const on = gift ? i === ui.all.length - 1 : Odds.picked() === i, off = s.locked || (!on && (gift || have < ui.all[i]));
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       if (b.disabled !== off) b.disabled = off;
     });
     put(ui.name, s.title);
-    const price = s.cost ? num(n) : '';
+    const price = s.cost ? gift ? 'Free' : num(n) : '';
     if (ui.cost.dataset.is !== price) {
       ui.cost.dataset.is = price;
       D.empty(ui.cost);
-      if (price) D.add(ui.cost, [D.icon('coin'), price]);
+      if (price) D.add(ui.cost, [gift ? null : D.icon('coin'), price]);
       ui.cost.style.display = price ? '' : 'none';
     }
     const off = Boolean(s.off || dear), cls = 'sb-btn ' + (s.cls || 'sb-btn-play');
@@ -27801,15 +27876,26 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (dear && due < 0) say(poor() || 'You’ve got ' + coins(have) + ', and it’s ' + num(n) + ' a go.');
   }
   let due = -1;
-  function went(words) { say(words); due = now + 1.2; }
+  function went(words) { say(words); due = now + (Farm.knows(ui.game.is) ? 1.2 : 2.2); }
   function rest() {
     if (due < 0 || now < due || ui.game.state().locked) return;
     due = -1;
     afford();
     sync();
+    BAF.Lessons.look();
   }
+  const busy = () => berries.length > 0 || Boolean(act || go) || (Rooms.view() === 'moles' && Boolean(round())) || due >= 0;
   const key = () => String(Store.raw().farm.fh);
-  const back = (prize, stake) => num(prize) + ' back from ' + num(stake);
+  function changed() {
+    const was = ui.free, will = Boolean(Odds.free(ui.game.is));
+    if (was === will) return false;
+    afford();
+    sync();
+    return true;
+  }
+  const gratis = (game) => { const f = Odds.free(game); return f ? (f === 'try' ? 'Your first try’s free, with ' : 'Today’s free try has ') + coins(Odds.stakeOn(game)) + ' on it!' : ''; };
+  const PHEW = ' Good job that one was free.';
+  const back = (prize, stake, free) => free ? coins(prize) + ' from a free try' : num(prize) + ' back from ' + num(stake);
   function pay(prize, stake, x, y) {
     if (!prize) return;
     const p = onPage(x, y), times = prize / stake;
@@ -27837,7 +27923,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     return at;
   }
   function dropOne() {
-    if (berries.length >= ENOUGH) return;
+    if (berries.length >= ENOUGH || changed()) return;
     const got = Odds.drop();
     if (!got) { Audio.playBoxMiss(); sync(); return; }
     UI.syncPurse('coins');
@@ -27848,12 +27934,12 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   const lean = () => calm.matches ? 0 : Math.sin(now * 1.25) * 7;
   function landed(b) {
-    const { prize, stake, jar } = b.got;
+    const { prize, stake, jar, free } = b.got;
     Odds.landed(prize);
     plops[jar] = now;
     Audio.playPlop();
     pay(prize, stake, pegX(ROWS, jar), shelf.foot - 46);
-    went(!prize ? 'An empty jar! There go your ' + coins(stake) + '.' : back(prize, stake) + (prize >= stake * 10 ? '! What a drop!' : prize > stake ? '!' : '.'));
+    went(!prize ? 'An empty jar!' + (free ? PHEW : ' There go your ' + coins(stake) + '.') : back(prize, stake, free) + (prize >= stake * 10 ? '! What a drop!' : free || prize > stake ? '!' : '.'));
   }
   function fall() {
     berries = berries.filter((b) => {
@@ -27877,13 +27963,15 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     return [x0 + (x1 - x0) * q, y0 + (y1 - y0) * ((1 + hop) * q * q - hop * q)];
   }
   const settling = (t0, d) => { const q = t0 === undefined ? 1 : (now - t0) / d; return q >= 1 || calm.matches ? 0 : Math.cos(q * 9) * (1 - q) * (1 - q); };
+  const gifted = () => berries.some((b) => b.got.free);
   const DROP = {
+    is: 'drop',
     title: () => 'Look Out Below',
     key,
     lively: () => berries.length > 0 || now - flap < 1,
-    state: () => ({ title: 'Drop a berry', cost: true, locked: berries.length > 0, off: berries.length >= ENOUGH }),
+    state: () => ({ title: 'Drop a berry', cost: true, locked: berries.length > 0, off: berries.length >= ENOUGH || gifted(), free: gifted() }),
     press: dropOne,
-    enter: () => { berries = []; hits = {}; plops = {}; afford(); say(poor() || 'Which jar will it land in?'); },
+    enter: () => { berries = []; hits = {}; plops = {}; afford(); say(gratis('drop') || poor() || 'Which jar will it land in?'); },
     leave: () => {
       if (berries.length) {
         const n = berries.length, all = berries.reduce((a, b) => a + b.got.prize, 0);
@@ -27903,7 +27991,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       fall();
       if (flying !== berries.length) sync();
       rest();
-      const top = shelf.first - 38, stake = Odds.stake();
+      const top = shelf.first - 38, stake = berries.length ? berries[berries.length - 1].got.stake : Odds.stakeOn('drop');
       backdrop(c, 'drop', (q) => {
         tent(q, shelf.foot + 5, Math.max(g.sky * 0.7, g.sky + top * g.k - 26));
         into(q);
@@ -27950,6 +28038,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     return 'One more makes it ' + (m.over ? 'about ' : '') + num(m.over * 2 >= m.of ? m.low + 1 : m.low) + '.';
   };
   function startDigging() {
+    if (changed()) return;
     const d = Odds.startDig();
     if (!d) { Audio.playBoxMiss(); sync(); return; }
     UI.syncPurse('coins');
@@ -27991,7 +28080,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     got.moles.forEach((i, n) => { seen[i] = { is: 'asleep', t: now + 0.25 + n * 0.16 }; });
     hopTo(HOME());
     pay(got.prize, got.stake, BOARD, land() - 44);
-    went((lot ? 'Every single one! ' : '') + back(got.prize, got.stake) + (got.prize > got.stake ? '!' : '.'));
+    went((lot ? 'Every single one! ' : '') + back(got.prize, got.stake, got.free) + (got.free || got.prize > got.stake ? '!' : '.'));
     relabel();
     sync();
   }
@@ -28008,7 +28097,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       seen[i] = { is: 'mole', t: now };
       got.moles.forEach((m) => { if (m !== i) seen[m] = { is: 'asleep', t: now + 0.55 }; });
       Audio.playMole();
-      went('A mole! It’s having the lot.');
+      went('A mole! It’s having the lot.' + (got.free ? PHEW : ''));
       const p = HOME();
       hopTo({ x: p.x, y: p.y, flip: 1 });
       relabel();
@@ -28033,6 +28122,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     [...$('place-hot').children].forEach((n, i) => n.setAttribute('aria-label', 'Mound ' + (i + 1) + (seen[i] ? NAME[seen[i].is] : '')));
   }
   const MOLES = {
+    is: 'moles',
     title: () => 'Mind the Moles',
     key,
     lively: () => now - bird.t < 1 || Boolean(act) || now - oi < 2 || now - cheer < 2 || now - fresh < 1,
@@ -28040,7 +28130,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       const d = round();
       if (!d && !act) return { title: 'Start digging', cost: true };
       const any = seen.some((x) => x && x.is === 'hole');
-      return { title: any ? 'Take ' + num(so) : 'Pick a mound', off: !any, locked: true, cls: 'sb-btn-honey' };
+      return { title: any ? 'Take ' + num(so) : 'Pick a mound', off: !any, locked: true, cls: 'sb-btn-honey', free: d ? d.free : act.got.free };
     },
     press: () => { if (act) return; if (round()) takeIt(); else if (now - Math.max(oi, cheer) > 0.6) startDigging(); },
     enter: () => {
@@ -28053,7 +28143,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       bird = { x: HOME().x, y: HOME().y, from: null, t: -9, flip: 1 };
       so = d ? d.prize : 0;
       if (d) d.dug.forEach((i) => { seen[i] = { is: 'hole', t: -9 }; }); else afford();
-      say(!d ? poor() || 'There’s a mole in two of these mounds.' : d.dug.length ? mostly() : 'Tap a mound, and Kwobble will dig it up.');
+      say(!d ? gratis('moles') || poor() || 'There’s a mole in two of these mounds.' : d.dug.length ? mostly() : 'Tap a mound, and Kwobble will dig it up.');
     },
     leave: () => {
       if (act) {
@@ -28137,10 +28227,11 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   const roundness = (m) => (1 - Math.pow(Math.max(1, m), -0.6)) / (1 - Math.pow(FAIR.most, -0.6));
   const SAYS = [[1, 'Pobble’s only getting started.'], [1.5, 'Getting rounder.'], [2.2, 'It’s all gone a bit tight.'], [4, 'That’s very round indeed.'], [8, 'Something’s creaking.'], [16, 'Everybody stand back!']];
   function feedPobble() {
+    if (changed()) return;
     const f = Odds.feed();
     if (!f) { Audio.playBoxMiss(); sync(); return; }
     UI.syncPurse('coins');
-    go = { stake: f.stake, holds: f.holds, most: f.most, t: now, worth: f.stake };
+    go = { stake: f.stake, holds: f.holds, most: f.most, free: f.free, t: now, worth: f.stake };
     end = null;
     bite = 0;
     if (go.holds < go.stake) { popPobble(); return; }
@@ -28150,22 +28241,22 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   function stopPobble(how) {
     if (!go) return;
-    const prize = go.worth, big = roundness(times()), { stake, holds, most } = go;
+    const prize = go.worth, big = roundness(times()), { stake, holds, most, free } = go;
     Odds.stop(prize);
     go = null;
     end = { how, t: now, stake, prize, big };
     pay(prize, stake, 0, 34);
     Audio.playBurp(big);
-    went(how === 'full' ? 'Not one more berry! ' + back(prize, stake) + '!' : back(prize, stake) + (prize > stake ? '!' : '.') + ' There was room for ' + (holds >= most ? 'the lot' : num(holds)) + '.');
+    went(how === 'full' ? 'Not one more berry! ' + back(prize, stake, free) + '!' : back(prize, stake, free) + (free || prize > stake ? '!' : '.') + ' There was room for ' + (holds >= most ? 'the lot' : num(holds)) + '.');
     sync();
   }
   function popPobble() {
-    const { stake } = go, big = roundness(times());
+    const { stake, free } = go, big = roundness(times());
     Odds.stop(0);
     go = null;
     end = { how: 'pop', t: now, stake, prize: 0, big };
     Audio.playPop();
-    went('Pop! Pobble’s fine. Your ' + coins(stake) + ' aren’t.');
+    went('Pop! Pobble’s fine.' + (free ? PHEW : ' Your ' + coins(stake) + ' aren’t.'));
     sync();
   }
   function eating() {
@@ -28186,17 +28277,18 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   document.addEventListener('visibilitychange', () => { if (document.hidden) called(); });
   window.addEventListener('pagehide', called);
   const POBBLE = {
+    is: 'pobble',
     title: () => 'Pop Goes Pobble',
     key,
     lively: () => Boolean(go) || (end && now - end.t < 2.4),
-    state: () => go ? { title: 'Stop at ' + num(go.worth), locked: true, cls: 'sb-btn-honey' } : { title: 'Feed Pobble', cost: true },
+    state: () => go ? { title: 'Stop at ' + num(go.worth), locked: true, cls: 'sb-btn-honey', free: go.free } : { title: 'Feed Pobble', cost: true },
     touch: () => { took = Boolean(go); if (go) stopPobble('take'); },
     press: (ev) => {
       if (took) { took = false; if (ev && ev.detail) return; }
       if (go) { stopPobble('take'); return; }
       if (!end || now - end.t > 0.7) feedPobble();
     },
-    enter: () => { go = null; end = null; took = false; afford(); say(poor() || 'Stop before Pobble pops, and it’s all yours.'); },
+    enter: () => { go = null; end = null; took = false; afford(); say(gratis('pobble') || poor() || 'Stop before Pobble pops, and it’s all yours.'); },
     leave: () => {
       if (go) {
         stopPobble('take');
@@ -28260,12 +28352,13 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   const LOBBY = {
     title: () => 'The Very Fair Fair',
-    key: () => key() + '|' + Odds.mine().goes + '|' + (round() ? round().prize : ''),
+    key: () => key() + '|' + Odds.mine().goes + '|' + (round() ? round().prize : '') + '|' + GAMES.map((x) => Odds.free(x.view)).join(),
     pane: () => {
       const f = Odds.mine();
-      return h('div.card.fair-lobby', null, h('p', null, 'Three games to play for Bobcoins. Luck comes in runs, and your first few goes are lucky ones!'),
+      return h('div.card.fair-lobby', null, h('p', null, Odds.dayReady() ? 'Today’s free try is waiting! Have it on whichever game you like.' : 'Three games to play for Bobcoins. Luck comes in runs, and your first few goes are lucky ones!'),
         GAMES.map((x) => h('button.row', { 'data-quiet': true, 'data-k': x.view, go: () => visit(x.view) }, D.pic(x.icon, 40),
-          h('span.mid', null, h('b', null, x.name), h('small', null, x.view === 'moles' && round() ? 'Half way through, with ' + num(round().prize) + ' dug up.' : x.text)))),
+          h('span.mid', null, h('b', null, x.name), h('small', null, x.view === 'moles' && round() ? 'Half way through, with ' + num(round().prize) + ' dug up.' : x.text)),
+          Odds.free(x.view) && !(x.view === 'moles' && round()) && h('span.free-tag', null, 'Free try'))),
         h('p.fine', null, f.goes ? many(f.goes, 'go', 'goes').replace(/^\d+/, num) + ' so far: ' + num(f.put) + ' Bobcoins in, ' + num(f.got) + ' out.' : 'It’s all for Bobcoins, and you choose how many.'));
     },
     layout: () => { measure(196); },
@@ -28313,7 +28406,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     const a = onPage(d[0], d[1]), z = onPage(d[2], d[3]);
     return { left: a[0], top: a[1], right: z[0], bottom: z[1], width: z[0] - a[0], height: z[1] - a[1] };
   }
-  BAF.Fair = { isOpen: Odds.isOpen, area, now: () => ({ view: Rooms.view(), berries: berries.length, eating: go && Object.assign({}, go), end: end && Object.assign({}, end), act: act && act.i }) };
+  BAF.Fair = { isOpen: Odds.isOpen, area, busy, now: () => ({ view: Rooms.view(), berries: berries.length, eating: go && Object.assign({}, go), end: end && Object.assign({}, end), act: act && act.i }) };
 })();
 </script>
 <script data-file="farm/moonlit.js">
@@ -29196,7 +29289,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (days === 1) return hr >= 21 ? 'Last night' : 'Yesterday ' + part;
     return days < 7 ? 'On ' + DAYS[d.getDay()] : days < 14 ? 'Last week' : 'A while ago';
   }
-  const faceOf = (n, size) => D.face('bear', size || 42, Farm.gear(n.worn.bear, true));
+  const faceOf = (n, size) => D.face('bear', size || 42, Farm.theirs(n, 'bear'));
   const rose = (col, w, there) => D.cv(w, Math.round(w * 1.44), (c) => { if (!there) c.globalAlpha = 0.24; A.rosette(c, w / 2, w / 2, w / 47, there ? col : '#8A7556'); });
   const stars = (n, size) => Array.from({ length: n }, () => D.cv(size, size, (c) => { c.scale(size / 40, size / 40); A.ICON.star(c); }));
   function at(what) {
@@ -29316,7 +29409,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (g.torches) on.push(chip(D.icon('torch'), g.torches, 'Constable Straw’s on duty, with ' + many(g.torches, 'torch', 'torches')));
     if (g.bees) on.push(chip(D.icon('bee'), g.bees, many(g.bees, 'bee') + ' up the bush'));
     if (g.owls) on.push(chip(D.icon('owl'), g.owls, many(g.owls, 'owl') + ' in the tree'));
-    if (g.deer) on.push(chip(D.face('deer', 25, Farm.gear(n.worn.deer, true)), R.pct(g.deer) + ' less', 'Deer’s guarding the gate, so you’ll get ' + R.pct(g.deer) + ' less'));
+    if (g.deer) on.push(chip(D.face('deer', 25, Farm.theirs(n, 'deer')), R.pct(g.deer) + ' less', 'Deer’s guarding the gate, so you’ll get ' + R.pct(g.deer) + ' less'));
     if (Scrump.extra() && Scrump.worth(n, 3).plants) on.push(chip(D.icon('hanger'), R.pct(Scrump.extra()) + ' more', 'There’s ' + R.pct(Scrump.extra()) + ' more on every plant that’s pulled up, for what Deer’s wearing'));
     return h('div.guards', null, on.length ? on : h('span', null, 'Nobody’s on guard'));
   }
@@ -29475,7 +29568,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   function muster(n) {
     crew = Object.keys(n.worn).map((f, i) => {
-      const g = Farm.gear(n.worn[f], true), p = abed() ? ASLEEP[i] : BAF.Home.spots[f][0];
+      const g = Farm.theirs(n, f), p = abed() ? ASLEEP[i] : BAF.Home.spots[f][0];
       return { form: f, i, x: p[0], y: p[1], s: 0.8, flip: p[0] > 8 || p[1] > 15 ? -1 : 1, hat: g.hatId, fit: g.outfitId, asleep: abed() };
     });
   }
@@ -29556,7 +29649,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     hot: () => {
       const o = [K.sx(F.HOUSE[0], F.HOUSE[1]), K.sy(F.HOUSE[0], F.HOUSE[1])], r = BAF.FarmArt.reach('farmhouse', who.fh), b = pic.box(o[0] + r.x + r.w / 2, o[1] + r.y + r.h / 2, r.w * 0.84, r.h * 0.9);
       const out = [{ name: 'View farmhouse', x: b.left, y: b.top, w: b.width, h: b.height, go: () => { Audio.playDoor(); Rooms.open('peek', who.id); } }];
-      crew.forEach((m) => { const q = pic.box(K.sx(m.x, m.y), K.sy(m.x, m.y) - 21, 40, 50); out.push({ name: R.NAME[m.form] + ', in ' + Farm.setName(who.worn[m.form]), x: q.left, y: q.top, w: q.width, h: q.height, go: () => { Audio.playTap(3); UI.toast(R.NAME[m.form] + ' is ' + (m.asleep ? 'fast asleep.' : 'wearing the ' + Farm.setName(who.worn[m.form]) + '.'), 2400); } }); });
+      crew.forEach((m) => { const q = pic.box(K.sx(m.x, m.y), K.sy(m.x, m.y) - 21, 40, 50); out.push({ name: R.NAME[m.form] + ', in ' + Farm.wornName(who.worn[m.form], who.half[m.form]), x: q.left, y: q.top, w: q.width, h: q.height, go: () => { Audio.playTap(3); UI.toast(R.NAME[m.form] + ' is ' + (m.asleep ? 'fast asleep.' : 'wearing ' + Farm.wornName(who.worn[m.form], who.half[m.form]) + '.'), 2400); } }); });
       window.setTimeout(slide, 0);
       return out;
     },
@@ -29576,7 +29669,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     draw: (c, w, hi, t) => {
       if (!z) return;
       const gear = {};
-      Object.keys(who.worn).forEach((f) => { gear[f] = Farm.gear(who.worn[f], true); });
+      Object.keys(who.worn).forEach((f) => { gear[f] = Farm.theirs(who, f); });
       Rooms.drawHouse(c, w, hi, t, { fh: who.fh, placed: owned(who), gear, berries: 100 * Math.pow(3, who.fh), night: dark(), up: !abed() }, z);
     }
   });
@@ -29826,6 +29919,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     }
     const fix = worthBuilding(house);
     if (fix) return fix;
+    if (s.totalBlueberries >= Store.boxCost() && Store.hasPrizesLeft()) return { key: 'spin', icon: 'spin', text: 'You’ve enough blueberries for a go on the Spin Machine!', go: act('spin') };
     if (!house.top && !house.on && !house.short.length && s.coins < house.coins && f.pans.some((p) => p.good)) return { key: 'run' + house.to, icon: 'tree', text: num(house.coins - s.coins) + ' more Bobcoins for ' + R.LEVELS[house.to].name + '. Climb, to hurry the kitchen up!', go: climb };
     const new1 = Farm.mySets().filter((id) => Store.isFresh(id))[0];
     if (new1) return { key: 'fresh' + new1, icon: 'hanger', text: 'Something new in the album: ' + Farm.setName(new1) + '.', go: act('wardrobe', R.SET[new1].who) };
@@ -30678,19 +30772,23 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     return onFarm(at, step(what, more, { hot: what === 'tree' ? 'tree' : what + '0', later: what }));
   }
   const GAMES = {
-    drop: { area: 'jars', first: 'Pigeozzle drops a berry, and it bounces down through the toadstools into one of these jars. The number on the jar is what you get back.', then: 'First choose how many Bobcoins to put on each berry. The more you put on, the more every jar pays. Then drop one!' },
-    moles: { area: 'mounds', first: 'There are Bobcoins under these mounds, but two of them have got a mole asleep inside. Tap a mound, and Kwobble digs it up.', then: 'Choose how many Bobcoins to put on it, and start digging. Every good mound adds to your winnings. Take them whenever you like: wake a mole, and it has the lot!' },
-    pobble: { area: 'pobble', first: 'The more Pobble eats, the more you win. But there’s only so much room in there, and then: pop!', then: 'Choose how many Bobcoins to put on it, and press this to start. Press it again to stop, and you win whatever it says. Leave it too long, and your Bobcoins are gone.' }
+    drop: { area: 'jars', first: 'Pigeozzle drops a berry, and it bounces down through the toadstools into one of these jars. The number on the jar is what you get back.', then: 'You choose how many Bobcoins to put on each berry. The more you put on, the more every jar pays.', free: 'Drop a berry, and see where it lands!' },
+    moles: { area: 'mounds', first: 'There are Bobcoins under these mounds, but two of them have got a mole asleep inside. Tap a mound, and Kwobble digs it up.', then: 'You choose how many Bobcoins to put on it. Every good mound adds to your winnings, and you can take them whenever you like. But wake a mole, and it has the lot!', free: 'Press this, dig up a few mounds, and take what you’ve won before you wake a mole!' },
+    pobble: { area: 'pobble', first: 'The more Pobble eats, the more you win. But there’s only so much room in there, and then: pop!', then: 'You choose how many Bobcoins to put on it, and press this to start. Press it again to stop, and you win whatever it says. Leave it too long, and your Bobcoins are gone.', free: 'Press this to start, and press it again to stop before the pop!' }
   };
+  const DAILY = 'there’s a free try every day, on whichever game you like! When the big top’s glowing, it’s waiting for you.';
   const plays = {};
   const game = (g) => ({
     in: g, due: () => true,
     at: (at) => {
       if (at !== g) { plays[g] = 0; return null; }
-      const n = plays[g] || 0, more = { got: true, gives: () => { plays[g] = n + 1; } };
-      return n === 0 ? step(g + 'a', GAMES[g].first, Object.assign({ area: () => BAF.Fair.area(GAMES[g].area) }, more))
-        : n === 1 ? step(g + 'b', GAMES[g].then, Object.assign({ el: q('#place-pane .fair-play') }, more))
-          : step(g + 'c', 'That’s all there is to it. If you ever want reminding, it’s all behind this question mark.', { el: $('btn-ask'), got: g, gives: () => { plays[g] = 0; } });
+      if (BAF.Fair.busy()) return null;
+      const O = BAF.Odds, n = Math.max(plays[g] || 0, O.tried(g) ? 3 : 0), more = { got: true, gives: () => { plays[g] = n + 1; } };
+      if (n === 0) return step(g + 'a', GAMES[g].first, Object.assign({ area: () => BAF.Fair.area(GAMES[g].area) }, more));
+      if (n === 1) return step(g + 'b', GAMES[g].then, Object.assign({ el: q('#place-pane .fair-play') }, more));
+      if (n === 2 && O.free(g)) return step(g + 'c', 'Your first try’s free, with ' + D.words('coins', O.stakeOn(g)) + ' on it. ' + GAMES[g].free, { el: q('#place-pane [data-k="go"]') });
+      if (n < 4) return step(g + 'd', 'That’s all there is to it. If you ever want reminding, it’s all behind this question mark.', { el: $('btn-ask'), got: knows('freego') ? g : true, gives: () => { plays[g] = knows('freego') ? 0 : 4; } });
+      return step(g + 'e', 'And ' + DAILY, { el: q('#place-pane .fair-play'), got: 'freego', gives: () => { plays[g] = 0; Farm.learn(g); } });
     }
   });
   const room = (what, kind) => farm().fh >= R[kind].at[0] && !farm()[kind][0] && !Farm.buildOf(what, 0);
@@ -30708,7 +30806,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
           const id = newest(), f = R.SET[id].who, n = tile(id), have = Farm.halves(id), it = have.hat ? 'hat' : 'outfit';
           if (!n) return step('whose', 'What you won is for ' + R.NAME[f] + '. Tap here.', { el: face(f), later: 'album' });
           if (!knows('won')) return step('won', have.hat && have.outfit ? 'Here’s what you won, and it’s a matching pair: a hat, and the outfit that goes with it. So ' + R.NAME[f] + ' can wear them!'
-            : 'Here’s the ' + it + ' you won! Win the ' + (it === 'hat' ? 'outfit' : 'hat') + ' that matches as well, and then ' + R.NAME[f] + ' can wear the two of them.', { el: n, got: 'won' });
+            : 'Here’s the ' + it + ' you won! ' + R.NAME[f] + ' can wear it on its own, if you like. But it only helps once you’ve won the ' + (it === 'hat' ? 'outfit' : 'hat') + ' that matches.', { el: n, got: 'won' });
           if (!knows('row')) return step('row', 'Each pair you match wins Bobcoins. All three in a row win a lot more, and a statue for the farm. The lower rows are harder to win, and they help more.', { el: n.parentNode.previousElementSibling, got: 'row', stay: true });
           if (!knows('helps')) return helps('helps');
           return step('xp', 'Every hat and every outfit gives ' + R.NAME[f] + ' XP as well. That’s for good, even if it’s never worn. XP makes levels, and nobody gets to Level ' + R.MAX_LEVEL + ' without all nine outfits.', { el: q('#place-pane .rm-meter'), got: 'album' });
@@ -30736,10 +30834,10 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     post: {
       due: () => Boolean(farm().post) && (knows('sent') ? doing === 'post' : Farm.ready().orders > 0),
       at: (at) => {
-        if (at === 'sheet post') return knows('sent') ? step('posted', 'It’s on its way, and the Bobcoins are yours! Local Orders will always be at the gate as well, so see what everybody’s after before you sell.', { el: q('#sheet .sheet-card'), got: 'post' })
-          : step('send', 'Customers in London order more than the locals, and pay more too. You’ve got what they’re after here, so press Send!', { el: inSheet('[data-sell]:not(:disabled)') });
+        if (at === 'sheet post') return knows('sent') ? step('posted', 'It’s on its way, and the Bobcoins are yours! Everything you cook can go to London now, and there’s always somebody waiting for more.', { el: q('#sheet .sheet-card'), got: 'post' })
+          : step('send', 'Customers in London order more than the locals did, and pay more too. You’ve got what they’re after here, so press Send!', { el: inSheet('[data-sell]:not(:disabled)') });
         if (knows('sent')) { Farm.learn('post'); return null; }
-        return onFarm(at, step('post', 'Pigeozzle’s opened the Pigeon Post, and there’s an order from London that you can fill already. Tap it.', { hot: 'post' }));
+        return onFarm(at, step('post', 'Pigeozzle’s opened the Pigeon Post! It takes over from Local Orders, and there’s an order from London that you can fill already. Tap it.', { hot: 'post' }));
       }
     },
     plot: {
@@ -30784,10 +30882,14 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     },
     fair: {
       due: () => BAF.Odds.isOpen(),
-      at: (at) => at === 'fair' ? step('games', 'Three games to play for Bobcoins, and your first few goes are lucky ones. Pick one!', { el: q('#place-pane .card'), got: 'fair' })
+      at: (at) => at === 'fair' ? step('games', 'Three games to play for Bobcoins. Your first try of each one’s free, and your first few goes are lucky ones. Pick one!', { el: q('#place-pane .card'), got: 'fair' })
         : onFarm(at, step('fair', 'The fair’s open! Tap the big top to see what’s on.', { hot: 'fair', later: 'fair' }))
     },
     drop: game('drop'), moles: game('moles'), pobble: game('pobble'),
+    freego: {
+      in: 'fair', due: () => knows('fair') && Object.keys(GAMES).some((g) => knows(g)) && BAF.Odds.dayReady(),
+      at: (at) => at === 'fair' ? step('freego', DAILY.charAt(0).toUpperCase() + DAILY.slice(1), { el: q('#place-pane .card'), got: 'freego' }) : null
+    },
     bell: {
       due: () => { const b = Farm.bell(); return Boolean(b && b.ready); },
       at: (at) => onFarm(at, step('bell', (R.tower(farm().fh).big ? 'Big Bob’s up in the tower. Tap him to ring the bell, and ' : 'That’s your very own clocktower. Tap it to ring the bell, and ') + R.tower(farm().fh).off + ' comes off every clock on the farm. The time above it is how long until it can be rung again.', { hot: 'bell', learns: 'bell' }))
@@ -30844,12 +30946,12 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function laterLessons(at) {
     if (doing) {
       const l = LATER[doing], name = l.name ? l.name() : doing;
-      if (!knows(name) && l.due()) return l.at(at);
+      if (!knows(name) && l.due()) { const s = l.at(at); if (s || !l.in || l.in === at) return s; }
       doing = '';
       if (at !== 'wardrobe' && !GAMES[at]) return null;
     }
-    if (at !== 'farm' && at !== 'wardrobe' && !GAMES[at]) return null;
-    const k = Object.keys(LATER).filter((x) => (LATER[x].in ? LATER[x].in === at : at === 'farm' || (LATER[x].barn && !GAMES[at])) && !knows(LATER[x].name ? LATER[x].name() : x) && LATER[x].due())[0];
+    if (at !== 'farm' && at !== 'wardrobe' && at !== 'fair' && !GAMES[at]) return null;
+    const k = Object.keys(LATER).filter((x) => (LATER[x].in ? LATER[x].in === at : at === 'farm' || (LATER[x].barn && at === 'wardrobe')) && !knows(LATER[x].name ? LATER[x].name() : x) && LATER[x].due())[0];
     if (!k) return null;
     doing = k;
     return LATER[k].at(at);
@@ -31885,6 +31987,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   let berries = [];
   let bigCoins = [];
   let nextCoinAt = 0;
+  let coinNear = false;
   let orbs = [];
   let hazards = [];
   let knockedHazards = [];
@@ -32303,6 +32406,18 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       width: lerp(a[5], b[5], t)
     };
   }
+  function openSpot(x, x2, margin, most) {
+    const spots = [], ledges = [];
+    for (let at = 45; at <= W - 45; at += 5) if (wrapDistX(at, x) >= 105 && wrapDistX(at, x) <= 140) spots.push(at);
+    for (let at = margin; at <= W - margin; at += 5) if (wrapDistX(at, x) <= most) ledges.push(at);
+    let best = null;
+    spots.forEach((at) => [x2].concat(ledges).forEach((next) => {
+      const apart = wrapDistX(at, next);
+      const score = Math.min(apart, 105) * 10 - Math.abs(next - x2) + rand(0, 40);
+      if (!best || score > best.score) best = { x: at, next, score };
+    }));
+    return best;
+  }
   function populateUpTo(targetY) {
     let guard = 0;
     while (highestLoadbearingY > targetY && guard < 110) {
@@ -32332,8 +32447,10 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         if (roll < 0.14) type = 'bouncy';
         else if (roll < 0.58) type = 'moving';
       }
-      const coinHere = mAlt >= nextCoinAt;
-      if (coinHere && type === 'moving') type = 'normal';
+      const inOpen = nextCoinAt >= window.BAF.Rules.bigCoins.open;
+      const coinHere = inOpen ? coinNear : mAlt >= nextCoinAt;
+      const coinSoon = inOpen && !coinNear && mAlt >= nextCoinAt - 170;
+      if (coinSoon || (coinHere && type === 'moving')) type = 'normal';
       const w = type === 'bouncy' ? rand(74, 84) : rand(spacing.width, spacing.width + 10);
       const margin = w * 0.5 + 14;
       const maxSide = leap ? MAX_PERM_HORIZ_DIST : lerp(MAX_PERM_HORIZ_DIST, 128, clamp((gap - 112) / 36, 0, 1));
@@ -32349,13 +32466,15 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         const dir = wrapDeltaX(highestLoadbearingX, targetX) >= 0 ? 1 : -1;
         targetX = clamp(highestLoadbearingX + dir * (maxSide - 10), margin, W - margin);
       }
+      const spot = coinHere && inOpen ? openSpot(highestLoadbearingX, targetX, margin, maxSide - 8) : null;
+      if (spot) targetX = spot.next;
       createPlatform(targetX, newY, w, type, mAlt, false);
       let foe = null;
-      if (mAlt >= enemyStart && newY <= nextHazardY && !coinHere) {
+      if (mAlt >= enemyStart && newY <= nextHazardY && !coinHere && !coinSoon) {
         foe = spawnHazard(highestLoadbearingX, highestLoadbearingY, targetX, newY, mAlt);
         nextHazardY = newY - getEnemySpacingForAltitude(mAlt);
       }
-      if (!leap && foe !== 'storm' && gap >= 76 && Math.random() < spacing.bonus) {
+      if (!leap && foe !== 'storm' && gap >= 76 && !(inOpen && (coinHere || coinSoon)) && Math.random() < spacing.bonus) {
         const bonusType = Math.random() < 0.5 ? 'vanishing' : 'breakable';
         const bonusW = rand(68, 82);
         const bonusMargin = bonusW * 0.5 + 12;
@@ -32365,10 +32484,13 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         createPlatform(bonusX, bonusY, bonusW, bonusType, mAlt, false);
       }
       if (coinHere) {
-        bigCoins.push({ id: entityIdSeq++, x: targetX, y: newY - 66, baseY: newY - 66, r: 29, phase: rand(0, Math.PI * 2) });
+        const coin = { id: entityIdSeq++, x: spot ? spot.x : targetX, y: spot ? highestLoadbearingY - rand(122, 142) : newY - 66, r: 29 };
+        bigCoins.push(coin);
+        berries = berries.filter((b) => Math.hypot(wrapDistX(b.x, coin.x), (b.baseY || b.y) - coin.y) > 46);
         nextCoinAt = window.BAF.Rules.nextBigCoin(nextCoinAt);
       }
-      if (coinHere) {
+      coinNear = coinSoon;
+      if (coinHere && !inOpen) {
       } else if (type === 'bouncy' && Math.random() < 0.6) {
         spawnBerryColumn(targetX, newY - 42, randInt(4, 5), 34);
       } else if (Math.random() < Math.min(0.7, gap / 182)) {
@@ -32420,6 +32542,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     runBerries = 0;
     runCoins = 0;
     nextCoinAt = window.BAF.Rules.nextBigCoin(0);
+    coinNear = false;
     bobSaves = perks.bear.saves;
     secondLifeUsed = false;
     lives = maxLives;
@@ -32762,12 +32885,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (audio && typeof audio.playBlueberry === 'function') {
       audio.playBlueberry(berryCombo, isGolden);
     }
-    if (formId === 'redpanda' && !b.loose && puff < perks.redpanda.boom) {
-      puff++;
-      player.squash = 0.2;
-      if (audio && typeof audio.playPuff === 'function') audio.playPuff(puff / perks.redpanda.boom);
-      if (isFull()) spawnSparkleRing(player.x, player.y - 34, '#FFE066', 60);
-    }
+    if (!b.loose) fillUp();
     if (berryRow === 10 || berryRow === ROW_RUSH_AT || (berryRow >= 40 && berryRow % 20 === 0)) {
       const rush = berryRow === ROW_RUSH_AT;
       const bonus = rush ? 0 : (berryRow === 10 ? ROW_PAY : ROW_PAY_LONG);
@@ -32797,11 +32915,21 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       spawnPopup(b.x, b.y - 12, '+' + value, isGolden ? '#FFE066' : '#BFD0FF', isGolden ? 1.08 : 0.92);
     }
   }
+  function fillUp() {
+    if (formId !== 'redpanda' || puff >= perks.redpanda.boom) return;
+    puff++;
+    player.squash = 0.2;
+    const audio = safeAudio();
+    if (audio && typeof audio.playPuff === 'function') audio.playPuff(puff / perks.redpanda.boom);
+    if (isFull()) spawnSparkleRing(player.x, player.y - 34, '#FFE066', 60);
+  }
   function collectBigCoin(coin) {
-    runCoins++;
-    safeStorage().addCoins(1);
+    const worth = (formId === 'kiwi' ? 2 : 1) + (rushLeft > 0 ? 1 : 0);
+    runCoins += worth;
+    safeStorage().addCoins(worth);
     const audio = safeAudio();
     if (audio && typeof audio.playCoins === 'function') audio.playCoins(7);
+    fillUp();
     spawnSparkleRing(coin.x, coin.y, '#FFE066', 62);
     spawnParticles(coin.x, coin.y, 18, {
       colors: ['#FFE066', '#FFF8D6', '#F6C233'],
@@ -32814,10 +32942,9 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       gravity: 200,
       shape: 'star'
     });
-    spawnPopup(clamp(coin.x, 100, W - 100), coin.y - 34, '+1 Bobcoin!', '#FFE066', 1.4);
+    spawnPopup(clamp(coin.x, 100, W - 100), coin.y - 34, '+' + worth + (worth > 1 ? ' Bobcoins!' : ' Bobcoin!'), '#FFE066', 1.4);
   }
-  function drawBigCoin(c, coin, t) {
-    const bits = window.BAF.FarmBits;
+  function drawBigCoin(c, coin) {
     const r = coin.r;
     c.save();
     c.translate(coin.x, coin.y);
@@ -32828,21 +32955,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     c.beginPath();
     c.arc(0, 0, r * 2.1, 0, Math.PI * 2);
     c.fill();
-    c.save();
-    c.rotate(t * 0.5);
-    c.fillStyle = 'rgba(255, 246, 200, 0.6)';
-    c.beginPath();
-    for (let i = 0; i < 8; i++) {
-      const a = i * Math.PI / 4;
-      const far = r * (i % 2 ? 1.65 : 1.95);
-      c.moveTo(Math.cos(a - 0.13) * r, Math.sin(a - 0.13) * r);
-      c.lineTo(Math.cos(a) * far, Math.sin(a) * far);
-      c.lineTo(Math.cos(a + 0.13) * r, Math.sin(a + 0.13) * r);
-    }
-    c.fill();
-    c.restore();
-    c.scale(Math.cos(Math.sin(t * 1.7) * 1.05), 1);
-    bits.bobcoin(c, 0, 0, r, t);
+    window.BAF.FarmBits.bobcoin(c, 0, 0, r);
     c.restore();
   }
   function startRush(secs, label) {
@@ -33503,8 +33616,6 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     }
     for (let i = bigCoins.length - 1; i >= 0; i--) {
       const coin = bigCoins[i];
-      coin.phase += dt * 2.4;
-      coin.y = coin.baseY + Math.sin(coin.phase) * 5;
       if (Math.hypot(wrapDistX(player.x, coin.x), playerCenterY - coin.y) < coin.r + 26) {
         bigCoins.splice(i, 1);
         collectBigCoin(coin);
@@ -34131,7 +34242,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     }
     for (let i = 0; i < bigCoins.length; i++) {
       const syC = bigCoins[i].y - cameraY;
-      if (syC > -60 && syC < H + 60) drawBigCoin(ctx, bigCoins[i], time + bigCoins[i].id);
+      if (syC > -60 && syC < H + 60) drawBigCoin(ctx, bigCoins[i]);
     }
     if (formId === 'bear') {
       for (let i = 0; i < orbs.length; i++) {
@@ -34386,7 +34497,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       chars.drawBlueberry(g, 0, 0, 10, false, 0);
       chars.drawBlueberry(g, 0, 0, 10, true, 0);
       chars.drawHeartPickup(g, 0, 0, 16, 0);
-      drawBigCoin(g, { x: 0, y: 0, r: 29 }, 0);
+      drawBigCoin(g, { x: 0, y: 0, r: 29 });
     });
     [5000, 9500, 17500].forEach((m) => warmJobs.push(() => {
       world.drawBackground(g, logicalW, logicalH, -m / METERS_PER_PX, m, 0, bgState);
@@ -34526,6 +34637,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     }
     nextOwlAt = Math.max(OWL_START_METERS, targetM);
     nextCoinAt = window.BAF.Rules.nextBigCoin(targetM);
+    coinNear = false;
     for (let i = 0; i < platforms.length; i++) {
       platforms[i].biomeIdx = getBiomeIndexForMeters(yToMeters(platforms[i].y));
     }

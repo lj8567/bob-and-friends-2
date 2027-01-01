@@ -2232,9 +2232,12 @@ html, body {
 #btn-scrump.is-hidden { display: none; }
 #btn-scrump small { position: absolute; right: -5px; top: -9px; display: grid; place-items: center; min-width: 27px; height: 27px; padding: 0 6px; border: 2.6px solid var(--ink); border-radius: 99px; background: #FFFDF5; color: var(--ink); font-size: 15px; font-weight: 900; line-height: 1; text-shadow: none; }
 #btn-climb.is-golden { animation: none; background: linear-gradient(180deg, #FFF0A8 0%, #FFC83D 65%, #F0A41E 100%); color: #6A3B00; }
-#climb-star { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; margin: -.3em .1em -.3em -.4em; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px #FFF6D2; vertical-align: middle; font-size: .62em; line-height: 1; animation: bafGolden 700ms cubic-bezier(.2, 1.9, .4, 1) both; }
-#climb-star.is-hidden { display: none; }
-@media (prefers-reduced-motion: reduce) { #climb-star { animation: none; } }
+#btn-climb { flex-direction: column; gap: 0; }
+#climb-golden { margin: 1px 0 -7px; font-size: 14px; line-height: 1; white-space: nowrap; }
+#btn-climb #climb-golden:not(.is-hidden) { animation: bafGolden 700ms cubic-bezier(.2, 1.9, .4, 1) both; }
+#climb-golden.is-hidden { display: none; }
+.climb-word:has(+ #climb-golden:not(.is-hidden)) { margin-top: -5px; }
+@media (prefers-reduced-motion: reduce) { #btn-climb #climb-golden:not(.is-hidden) { animation: none; } }
 #farm.has-sheet .farm-foot, #farm.has-sheet #farm-faces { visibility: hidden; }
 #farm.is-quiet .farm-foot, #farm.is-quiet #farm-faces { visibility: hidden; }
 #job { position: absolute; z-index: 61; left: 50%; top: calc(max(var(--safe-top), 6px) + 54px); width: min(372px, calc(100% - 20px)); display: grid; padding: 9px 11px 10px; border: 3px solid var(--ink); border-radius: 21px; background: linear-gradient(180deg, #FFFDF5 0%, #E2F6DB 100%); box-shadow: 0 5px 0 var(--ink); text-align: left; pointer-events: none; opacity: 0; transform: translate(-50%, -26px) scale(.92); transition: opacity 180ms ease, transform 240ms ease-in; }
@@ -2321,7 +2324,10 @@ button.row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); 
 .pan canvas { width: 40px; height: 38px; display: block; }
 .pan.is-empty { border-style: dashed; background: rgba(255, 248, 231, .5); }
 button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-action: manipulation; }
+.pans.is-ready { touch-action: none; }
 .pan.is-done { background: linear-gradient(180deg, #FFF6CC, #FFDF7A); }
+.pan.is-done.is-taken { border-style: dashed; background: rgba(255, 248, 231, .5); color: transparent; }
+.pan.is-done.is-taken canvas { visibility: hidden; animation: none; }
 .pan.is-done canvas { animation: panReady 900ms ease-in-out infinite alternate; }
 @keyframes panReady { from { transform: translateY(1px); } to { transform: translateY(-5px) rotate(3deg); } }
 .pan.is-off { grid-row: span 2; align-content: center; gap: 5px; border-style: dotted; background: rgba(74, 46, 27, .28); color: #FFEFD2; font-size: 11px; box-shadow: none; }
@@ -2477,8 +2483,13 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
 .tile .bolts { position: relative; display: block; width: calc(100% - 10px); margin-top: 2px; }
 .tile .bolts .bar { height: 18px; }
 .tile .bolts b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11.5px; font-weight: 900; line-height: 1; }
-.tile .prize { display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px 3px 5px; border: 2px solid var(--ink); border-radius: 99px; background: linear-gradient(180deg, #FFE48A, #F5BC45); font-size: 12.5px; font-weight: 900; animation: prizeWaits 1.1s ease-in-out infinite alternate; }
-.tile .prize .ic { width: 16px; height: 16px; margin: 0; }
+.tile .prize { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; justify-content: center; max-width: 100%; padding: 3px 7px; white-space: nowrap; border: 2px solid var(--ink); border-radius: 99px; background: linear-gradient(180deg, #FFE48A, #F5BC45); font-size: 12.5px; font-weight: 900; animation: prizeWaits 1.1s ease-in-out infinite alternate; }
+.tile .prize span { display: inline-flex; align-items: center; gap: 2px; }
+.tile .prize .ic { width: 15px; height: 15px; margin: 0; }
+@media (max-width: 385px) { .tier:has(.pay) .dots { display: none; } }
+.tile.r-fabtastic .prize { gap: 2px; padding: 3px 4px; font-size: 11.5px; letter-spacing: -.2px; }
+@media (max-width: 385px) { .tile .prize { gap: 2px; padding: 3px 4px; font-size: 11.5px; letter-spacing: -.2px; } .tile.r-fabtastic .prize { gap: 1px; padding: 3px 2px; font-size: 11px; letter-spacing: -.4px; } .tile.r-fabtastic .prize .ic { width: 13px; height: 13px; } }
+@media (max-width: 345px) { .tile .prize { padding: 3px 2px; font-size: 11px; letter-spacing: -.4px; } .tile .prize .ic { width: 13px; height: 13px; } .tile.r-fabtastic .prize { gap: 0 2px; padding: 2px 9px; border-radius: 14px; line-height: 1.15; } }
 @keyframes prizeWaits { from { transform: scale(1); } to { transform: scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { .tile .prize, .tier .pay { animation: none; } }
 .pay.to-album { width: 100%; min-height: 50px; margin-top: 10px; gap: 9px; }
@@ -2735,6 +2746,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   [data-view="inside"] .builders { margin-top: 5px; gap: 2px; }
   [data-view="inside"] .pay.is-wide { min-height: 42px; margin-top: 7px; font-size: 16px; padding: 4px 10px 5px; }
   #btn-climb { padding: 9px 30px 11px; font-size: 23px; }
+  #climb-golden { margin-bottom: -5px; font-size: 12.5px; }
   .foot-ways.is-two > #btn-climb, .foot-ways.is-two > #btn-scrump { padding: 9px 6px 11px; font-size: 22px; }
   #farm-next { min-height: 42px; font-size: 13.5px; }
   #farm-next canvas { width: 32px; height: 32px; }
@@ -3238,7 +3250,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         <div class="farm-foot">
           <button type="button" id="farm-next"><canvas id="farm-next-face" aria-hidden="true"></canvas><span id="farm-next-text"></span></button>
           <div class="foot-ways" id="foot-ways">
-            <button type="button" class="sb-btn is-golden" id="btn-climb"><span id="climb-star" class="is-hidden" aria-hidden="true">⭐</span> Climb!</button>
+            <button type="button" class="sb-btn is-golden" id="btn-climb"><span class="climb-word">Climb!</span><small id="climb-golden" class="is-hidden">Golden Start!</small></button>
             <button type="button" class="sb-btn sb-btn-red is-hidden" id="btn-scrump">Scrump!<small id="scrumps-left" aria-hidden="true"></small></button>
           </div>
         </div>
@@ -3780,7 +3792,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       <div id="baf-toast" role="status" aria-live="polite"></div>
     </div>
   </div>
-<script>window.BAF = { VERSION: "2.17.0", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
+<script>window.BAF = { VERSION: "2.18.0", MANIFEST: {"name":"Bob and Friends 2","short_name":"Bob & Friends 2","description":"A blueberry farm, a very tall tree, and five friends to dress up.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#CBEBFB","theme_color":"#CBEBFB","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]} };</script>
 <script data-file="clock.js">
 (function () {
   'use strict';
@@ -3906,7 +3918,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     post: { from: 3, coins: [0, 0, 120, 1200, 17000, 50000], mins: [0, 0, 30, 360, 2880, 7200], maxAt: [0, 0, 0, 1, 2, 3, 3, 4, 4, 5, 5], orders: [0, 2, 3, 4, 5, 6], worth: [0, 40, 90, 180, 350, 600], more: 6, easy: 0.75 },
     local: { from: 2, orders: [0, 0, 1], worth: [0, 0, 25] },
     tree: { from: 1, coins: [0, 0, 80, 1000, 14000, 45000], mins: [0, 0, 20, 240, 2160, 5760], maxAt: [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], berries: [0, 24, 120, 300, 700, 1200], golden: [0, 20, 25, 30, 35, 40], more: [0, 0, 25, 50, 75, 100] },
-    wells: { at: [3, 7], coins: [0, 60, 3000, 12000], mins: [0, 30, 720, 2880], maxAt: [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3], reach: 2.6, gives: [0, 0.25, 0.6, 1.2] },
+    wells: { at: [3, 7], coins: [0, 60, 3000, 12000], mins: [0, 30, 720, 2880], maxAt: [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3], gives: [0, 0.25, 0.6, 1.2] },
     hives: { at: [4, 8], coins: [0, 200, 6000, 24000], mins: [0, 120, 720, 2160], maxAt: [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3] },
     owleries: { at: [6], coins: [0, 200, 6000, 24000], mins: [0, 60, 720, 2160], maxAt: [0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 3] },
     fair: {
@@ -3922,8 +3934,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       most: 50, double: 4.5
     },
     place: {
-      patches: [[8.9, 8.9], [8.9, 11.3], [11.3, 8.9], [8.9, 13.7], [11.3, 13.7], [13.7, 8.9], [13.7, 11.3], [13.7, 13.7], [2.5, 13.7], [16.1, 8.9], [0.1, 13.7], [16.1, 13.7]],
-      wells: [[11.55, 11.55], [16.35, 11.55]]
+      patches: [[8.9, 8.9], [8.9, 11.3], [11.3, 8.9], [8.9, 13.7], [11.3, 13.7], [13.7, 8.9], [13.7, 11.3], [13.7, 13.7], [2.5, 13.7], [16.1, 8.9], [0.1, 13.7], [16.1, 13.7]]
     },
     daily: {
       from: 3, secs: 60, usual: 1700,
@@ -3984,7 +3995,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       add(n > bob.big && bob.every[n] < bob.every[n - 1], 'bell', 'Big Bob can be rung every ' + tower.every);
       add(crops.length, crops.length && crops[0].id, (crops.length > 1 ? 'Blueberries to grow: ' : 'A new blueberry: ') + names(crops) + (crops.length && crops[0].id === R.scrump.glass ? ', which nobody can scrump' : ''));
       add(true, 'patch', n === 1 ? R.patchesAt[1] + ' patches' : 'Room for a' + (R.patchesAt[n] === 8 || R.patchesAt[n] === 11 ? 'n ' : ' ') + R.patchesAt[n] + 'th patch');
-      add(well >= 0, 'well', 'Room for a ' + ALSO[well] + 'well' + (well ? '' : ', so the patches round it give more'));
+      add(well >= 0, 'well', 'Room for a ' + ALSO[well] + 'well' + (well ? '' : ', so every patch gives more'));
       add(hive >= 0, 'hive', 'Room for a ' + ALSO[hive] + 'beehive, so there’s ' + (hive ? 'another bee or three' : 'a bee') + ' for scrumpers to get past');
       add(owls >= 0, 'owlery', 'Room for an owlery, so there’s an owl for scrumpers to get past');
       add(n === 1 || R.secsPer1000[n] > R.secsPer1000[n - 1], 'clock', 'Every 1,000m climbed takes ' + R.climbWords(n) + ' off every clock');
@@ -15962,8 +15973,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
       text: function (m) { return 'Collect ' + num(m.n) + ' berries in one climb'; }
     },
     row: {
-      once: true, icon: '\u26A1', hard: 30,
-      target: function (pal) { return neat(Math.min(120, Math.max(10, pal.berries * between(0.07, 0.14)))); },
+      once: true, icon: '\u26A1', hard: 30, most: 80,
+      target: function (pal) { return neat(Math.min(this.most, Math.max(10, pal.berries * between(0.07, 0.14)))); },
       text: function (m) { return 'Grab ' + m.n + ' berries in a quick row'; }
     },
     friends: {
@@ -16055,7 +16066,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     for (var i = 0; i < SLOTS; i++) {
       var m = Array.isArray(list) ? list[i] : null;
       var kind = m && Object.prototype.hasOwnProperty.call(KINDS, m.k) ? KINDS[m.k] : null;
-      var n = m ? Math.floor(Number(m.n)) : 0;
+      var n = m ? Math.min(Math.floor(Number(m.n)), (kind && kind.most) || Infinity) : 0;
       if (!kind || !(n >= 1 && n <= 1e7) || (kind.only ? kind.only.indexOf(m.f) === -1 : m.f !== undefined)) {
         out.push(null);
         continue;
@@ -16482,10 +16493,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     return p;
   }
   function statue(f) { return R.TIERS.filter(function (tier) { return F().album[f + ' ' + tier]; }).pop() || ''; }
-  function beside(i, k) { var a = R.place.patches[i], b = R.place.wells[k]; return Math.hypot(a[0] + 0.25 - b[0], a[1] + 0.25 - b[1]) <= R.wells.reach; }
-  function near(i) { return F().wells.reduce(function (best, lv, k) { return beside(i, k) ? Math.max(best, lv) : best; }, 0); }
-  function helps(k) { return F().patches.filter(function (p, i) { return beside(i, k); }).length; }
-  function richness(i) { return R.soil.gives[F().patches[i].lv] * (1 + R.wells.gives[near(i)]); }
+  function water() { return F().wells.reduce(function (sum, lv) { return sum + R.wells.gives[lv]; }, 0); }
+  function richness(i) { return R.soil.gives[F().patches[i].lv] * (1 + water()); }
   function speed(i) { return R.soil.speed[F().patches[i].lv]; }
   function isRipe(p) { return Boolean(p.crop) && p.at <= now(); }
   function yieldOf(i, crop) {
@@ -16917,7 +16926,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     isOut: function (id) { return S().decorPlaced.indexOf(id) !== -1; },
     halves: halves, gear: gear, ownsSet: ownsSet, isPair: isPair, worth: worth, allSets: allSets, mySets: mySets, setsOf: setsOf, matched: matched, setName: setName,
     wearing: wearing, halfOn: halfOn, theirs: theirs, wornName: wornName, others: others, better: better, wear: wear, task: task, prizes: prizes, collect: collect, statue: statue,
-    richness: richness, speed: speed, near: near, helps: helps, yieldOf: yieldOf, pulled: pulled, stage: stage, crops: crops, bare: bare, empties: empties, isRipe: isRipe,
+    richness: richness, speed: speed, water: water, yieldOf: yieldOf, pulled: pulled, stage: stage, crops: crops, bare: bare, empties: empties, isRipe: isRipe,
     plant: plant, cropMins: cropMins, cookMins: cookMins, pick: pickPatch, nextPatch: nextPatch, dig: dig,
     goods: goods, cook: cook, takePans: takePans, isDone: isDone, slots: slots, orders: ordersAt, orderWorth: orderWorth, pay: pay, over: over, canSend: canSend, send: sendOrder, bin: binOrder,
     levelOf: levelOf, plan: plan, afford: afford, build: build, buildOf: buildOf, idle: idle, minsWith: minsWith, bestBuilder: bestBuilder, reach: reach, fixClothes: fixClothes,
@@ -18833,7 +18842,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         var m = S.missions[i];
         if (!m || m.done || BAF.Missions.key(m) !== key) continue;
         m.p = Math.min(m.n, BAF.Missions.once(m) ? Math.max(m.p, now) : m.p + now - before);
-        if (BAF.Missions.once(m) ? now >= m.n : m.p >= m.n) {
+        if (m.p >= m.n) {
           var done = finishMission(m, i);
           climbWon.push(done);
           done.count = climbWon.length;
@@ -25544,8 +25553,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     ['tree', 'Climb', 'Steer left and right, bounce on ledges and catch blueberries. Now and then, a long way up, there’s a big shiny Bobcoin to catch as well. It’s worth two to Kwobble, and one more in a Golden Rush. Every 1,000m takes seconds off every clock on the farm, and more of them the grander the farmhouse. A better tree brings more blueberries home.'],
     ['bluecrop', 'Grow', 'Every patch can have something different in it. Tap a seed to plant one patch, or hold it to plant every empty one. When they’re ripe, slide a finger across them. Nothing ever goes off. New patches cost blueberries, and somebody has to dig them.'],
     ['patch', 'Better soil', 'Tap a patch to improve its soil. One level makes everything there grow faster, for good, and the next makes it give more. Nothing new can be planted there until it’s done. Each Farmhouse Level brings another level of soil, all the way to Level 10.'],
-    ['well', 'Wells', 'A well makes the patches beside it give more, and a deeper one makes them give more still.'],
-    ['jam', 'Cook', 'Blueberries go into the Jam Kitchen. When something’s ready, open the kitchen and tap it on the shelf to take it.'],
+    ['well', 'Wells', 'A well makes every patch on the farm give more, and a deeper one makes them give more still. A second one helps as much again.'],
+    ['jam', 'Cook', 'Blueberries go into the Jam Kitchen. When something’s ready, open the kitchen and tap it on the shelf to take it. Or slide a finger through the kitchen, and take the lot.'],
     ['coin', 'Sell', 'Local Orders come from people passing the gate, who buy what you’ve cooked. At Farmhouse Level 3 the Pigeon Post takes over: bigger orders from customers in London, who pay more. There’s never a wait: fill an order or turn it down, and there’s another straight away. Every piece for the hall, the garden and the blueberry store makes Pigeon Post customers pay 5% more, up to 125%.'],
     ['chair', 'Furnish', 'Bobcoins buy furniture, and every piece gives that friend XP. XP makes levels, and levels make them better in climbs and quicker at building. Tap the level beside their name to see what every one of them gives. Half of it comes from furniture and half from outfits, and Level 10 takes the lot.'],
     ['hanger', 'Collect outfits', 'They’re all kept in the barn. Every friend has nine of their own: three Cool, three Epic and three Fabtastic. Each hat and each outfit gives XP for good, whether it’s worn or not. Match the two and the album pays a prize, and all three in a row pays a bigger one and puts up a statue in the Statue Garden. The rarer the outfits, the grander the statue.'],
@@ -26090,6 +26099,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function pick(i) {
     const got = Farm.pick(i);
     if (!got) return;
+    if (press) press.picked = true;
     const t = secs(), p = onScreen('patch', i);
     run = t - runAt < 1.2 ? run + 1 : 0;
     runAt = t;
@@ -26114,7 +26124,18 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function gather(i) {
     press.picking = true;
     if (BAF.Sheets.isOpen()) BAF.Sheets.close();
-    pick(i);
+    if (i === 'kitchen') empty(); else pick(i);
+  }
+  const baked = () => farm().kitchen > 0 && farm().pans.some(Farm.isDone);
+  const inKitchen = (x, y) => document.elementsFromPoint(x, y).some((n) => n.closest('#farm-hot [data-act="kitchen"]'));
+  function empty() {
+    const got = Farm.takePans(), n = got.things.length;
+    if (!n) return;
+    const p = onScreen('kitchen');
+    UI.burst(p.x, p.y - 12, n > 1 ? n + ' things to sell!' : R.good(got.things[0]).name + '!', 6 + 2 * n);
+    Audio.playPick(n);
+    won(got.won);
+    refresh();
   }
   function down(ev) {
     if (press || (ev.button && ev.pointerType === 'mouse')) return;
@@ -26123,7 +26144,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     slide.x = slide.y = 0;
     camTo = null;
     const b = ev.target.closest('[data-act]');
-    press = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, cx: pic.cam.x, cy: pic.cam.y, moved: false, picking: false, behind: -1, lx: ev.clientX, ly: ev.clientY, lt: performance.now(), vx: 0, vy: 0, on: b };
+    press = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, cx: pic.cam.x, cy: pic.cam.y, moved: false, picking: false, picked: false, behind: -1, lx: ev.clientX, ly: ev.clientY, lt: performance.now(), vx: 0, vy: 0, on: b };
+    if (b && b.dataset.act === 'kitchen' && baked()) { press.behind = 'kitchen'; return; }
     const f = b && b.dataset.act === 'friend' ? b.dataset.arg : '', i = f ? patchUnder(ev.clientX, ev.clientY) : b && b.dataset.act === 'patch' ? Number(b.dataset.arg) : -1;
     if (i < 0 || !Farm.isRipe(farm().patches[i])) return;
     const job = f && Farm.building(f);
@@ -26133,12 +26155,12 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (!press || ev.pointerId !== press.id) return;
     if (press.picking) {
       const i = patchUnder(ev.clientX, ev.clientY);
-      if (i >= 0 && Farm.isRipe(farm().patches[i])) pick(i);
+      if (i >= 0 && Farm.isRipe(farm().patches[i])) pick(i); else if (baked() && inKitchen(ev.clientX, ev.clientY)) empty();
       return;
     }
     const dx = ev.clientX - press.x, dy = ev.clientY - press.y;
     if (!press.moved && Math.hypot(dx, dy) < 7) return;
-    if (press.behind >= 0) { gather(press.behind); return; }
+    if (press.behind !== -1) { gather(press.behind); return; }
     press.moved = true;
     const now = performance.now(), gap = now - press.lt;
     if (gap >= 4) {
@@ -26157,7 +26179,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     const p = press;
     press = null;
     tapped = { on: ev.type === 'pointerup' ? p.on : null, t: performance.now() };
-    if (p.picking) { quietUntil = performance.now() + 400; window.setTimeout(sowNext, 420); return; }
+    if (p.picking) { quietUntil = performance.now() + 400; if (p.picked) window.setTimeout(sowNext, 420); return; }
     if (p.moved) {
       quietUntil = performance.now() + 400;
       if (!calm.matches && performance.now() - p.lt < 90) { slide.x = clamp(p.vx, -1800, 1800); slide.y = clamp(p.vy, -1800, 1800); }
@@ -26338,7 +26360,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   }
   function showClimb() {
     const b = $('btn-climb'), gold = Boolean(Store.raw().boost);
-    $('climb-star').classList.toggle('is-hidden', !gold);
+    $('climb-golden').classList.toggle('is-hidden', !gold);
     b.setAttribute('aria-label', gold ? 'Climb, with a Golden Start' : 'Climb');
     const Scrump = BAF.Scrump, left = Farm.knows('scrumping') ? Scrump.rounds().reduce((n, x) => n + Scrump.goes(x.id), 0) : 0, s = $('btn-scrump'), had = document.activeElement === s;
     s.classList.toggle('is-hidden', !left);
@@ -26624,8 +26646,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (what === 'straw') return [many(to, 'torch', 'torches') + ' for scrumpers to get past, up from ' + (to - 1), ['', '', 'A torch of his own', 'A pigeon to keep him company', 'A lantern, for foggy nights', 'His stripes, and a medal'][to]];
     if (what === 'hive' || what === 'owlery') { const was = BAF.Scrump.watch(s)[what === 'hive' ? 'bees' : 'owls']; return [many(was + 1, what === 'hive' ? 'bee' : 'owl') + ' for scrumpers to get past' + (was ? ', up from ' + was : '')]; }
     if (what === 'fair') return ['Three games in the big top, to play for Bobcoins', 'Mended once, it’s open for good'];
-    const n = Farm.helps(i);
-    return [pc(R.wells.gives[to] * 100) + ' more from every patch beside it' + (to > 1 ? ', up from ' + pc(R.wells.gives[to - 1] * 100) : '') + (n ? '. That’s ' + many(n, 'patch', 'patches') + ' so far' : '')];
+    return [pc(R.wells.gives[to] * 100) + ' more from every patch on the farm' + (to > 1 ? ', up from ' + pc(R.wells.gives[to - 1] * 100) : ''), s.wells.some((lv, k) => lv && k !== i) ? 'On top of what the other well gives' : ''].filter(Boolean);
   }
   const soilDoes = (lv) => R.soil.speed[lv] > R.soil.speed[lv - 1] ? 'speed' : 'gives';
   const soilMore = (key, lv) => R.pct(R.soil[key][lv] * 100 - 100) + (key === 'speed' ? ' faster' : ' more');
@@ -26811,7 +26832,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
             } }, D.price('berries', g.berries)));
         });
         const shelf = R.goods.filter((g) => s.shelf[g.id]).map((g) => h('span', { title: g.name, 'data-has': g.id }, goodPic(g.id, 26, 24), s.shelf[g.id]));
-        return [head('The Jam Kitchen', done ? 'Something’s ready! Tap it on the shelf to take it.' : 'Level ' + s.kitchen + '. Blueberries in, things to sell out.'), h('div.pans', null, slots),
+        return [head('The Jam Kitchen', done > 1 ? 'They’re ready! Slide a finger over them to take the lot.' : done ? 'Something’s ready! Tap it on the shelf to take it.' : 'Level ' + s.kitchen + '. Blueberries in, things to sell out.'), wiped(h('div.pans' + (done ? '.is-ready' : ''), null, slots), again),
           shelf.length ? h('div.shelf', null, h('b', { css: 'font-size:13px;align-self:center' }, 'Ready to sell'), shelf) : null, h('p.sh-sub', null, empty ? 'What shall we cook?' : 'Every shelf’s full'), h('div.sh-list', null, rows), upgrade('kitchen', 0, again)];
       }
     },
@@ -26904,6 +26925,39 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (chip) chip.classList.add('is-new');
     BAF.Home.refresh();
   }
+  let wiping = null;
+  function wiped(pans, again) {
+    const from = (ev) => { wiping = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, lx: ev.clientX, ly: ev.clientY, got: [] }; };
+    const at = (x, y) => { const n = document.elementFromPoint(x, y), b = n && n.closest('.pan.is-done:not(.is-taken)'); if (b && pans.contains(b)) grab(b); };
+    const grab = (b) => {
+      const p = D.middle(b), got = Farm.takePans(Number(b.dataset.slot));
+      if (!got.things.length) return;
+      b.classList.add('is-taken');
+      Audio.playPick(wiping.got.length);
+      UI.burst(p[0], p[1], R.good(got.things[0]).name + '!', 8);
+      wiping.got.push(got.things[0]);
+      BAF.Home.won(got.won);
+    };
+    pans.addEventListener('pointerdown', (ev) => { if (!wiping && !(ev.button && ev.pointerType === 'mouse') && pans.querySelector('.is-done')) from(ev); });
+    pans.addEventListener('pointermove', (ev) => {
+      const w = wiping;
+      if (!w || ev.pointerId !== w.id || (!w.on && Math.hypot(ev.clientX - w.x, ev.clientY - w.y) < 9)) return;
+      const n = Math.max(1, Math.ceil(Math.hypot(ev.clientX - w.lx, ev.clientY - w.ly) / 14));
+      if (!w.on) { w.on = true; at(w.x, w.y); }
+      for (let k = 1; k <= n; k++) at(w.lx + (ev.clientX - w.lx) * k / n, w.ly + (ev.clientY - w.ly) * k / n);
+      w.lx = ev.clientX; w.ly = ev.clientY;
+    });
+    return pans;
+  }
+  function lifted(ev) {
+    const w = wiping;
+    if (!w || ev.pointerId !== w.id) return;
+    wiping = null;
+    if (!w.got.length) return;
+    again();
+    w.got.forEach((id) => { const chip = $('sheet-body').querySelector('[data-has="' + id + '"]'); if (chip) chip.classList.add('is-new'); });
+    BAF.Home.refresh();
+  }
   let came = { key: '', at: 0 };
   const next = (where, k) => { came = { key: where + k, at: performance.now() }; };
   const tooSoon = (where, k) => came.key === where + k && performance.now() < came.at + 220;
@@ -26919,8 +26973,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     });
   }
   function well(i, again) {
-    const lv = farm().wells[i], n = Farm.helps(i);
-    return [head(lv ? 'The well' : 'Dig a well', lv ? 'Level ' + lv + '. ' + (n ? many(n, 'patch gives', 'patches give') + ' ' + R.pct(R.wells.gives[lv] * 100) + ' more for being beside it.' : 'There’s nothing planted beside it yet.') : 'Water makes the patches beside it give more.'), upgrade('well', i, again)];
+    const lv = farm().wells[i];
+    return [head(lv ? 'The well' : 'Dig a well', lv ? 'Level ' + lv + '. Every patch on the farm gives ' + R.pct(R.wells.gives[lv] * 100) + ' more.' : 'Water makes every patch on the farm give more.'), upgrade('well', i, again)];
   }
   function guards(what, i, again) {
     const lv = Farm.levelOf(what, i), bees = what === 'hive', n = BAF.Scrump.watch(farm())[bees ? 'bees' : 'owls'];
@@ -26930,8 +26984,8 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function worth(i, y, c) {
     const s = farm(), out = [], p = s.patches[i];
     soilHas(p.lv).forEach((t) => out.push('It ' + t + ' for Level ' + p.lv + ' soil'));
-    const w = Farm.near(i);
-    if (w) out.push(R.pct(R.wells.gives[w] * 100) + ' more for the well beside it');
+    const w = Farm.water();
+    if (w) out.push(R.pct(w * 100) + ' more for the ' + (s.wells.filter(Boolean).length > 1 ? 'wells' : 'well'));
     const g = Farm.task('bear');
     if (g) out.push(R.pct(g) + ' more for what Bob’s wearing');
     return h('ul.facts', null, h('li', null, 'It’ll be ', h('b', null, D.words('berries', y.berries)), out.length ? '' : ', the same as any ' + c.name), out.map((t) => h('li', null, t)));
@@ -26980,7 +27034,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   function close() {
     if (!open) return;
     const back = document.activeElement && $('sheet').contains(document.activeElement) && document.activeElement.matches(':focus-visible');
-    open = null;
+    open = wiping = null;
     clocks = [];
     $('sheet').classList.add('is-hidden');
     D.empty($('sheet-body'));
@@ -26990,7 +27044,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
   let wired = false;
   BAF.Sheets = {
     open: (name, i) => {
-      if (!wired) { wired = true; $('btn-sheet-close').addEventListener('click', close); }
+      if (!wired) { wired = true; $('btn-sheet-close').addEventListener('click', close); ['pointerup', 'pointercancel'].forEach((k) => window.addEventListener(k, lifted)); }
       if (CARDS[name].gone && CARDS[name].gone(i || 0)) return;
       show(name, i);
     },
@@ -27007,7 +27061,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     name: () => open ? open.name : '',
     about: () => open ? open.i : -1,
     tick: () => {
-      if (!open) return;
+      if (!open || wiping) return;
       const card = CARDS[open.name];
       if (card.gone && card.gone(open.i)) { close(); return; }
       if (card.key(open.i) !== open.key) { fill(); return; }
@@ -27217,7 +27271,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         return card;
       }
       const next = R.LEVELS[p.to];
-      D.add(card, [h('h2', null, 'Level ' + p.to + ': ' + next.name), h('p', null, (next.who ? R.NAME[next.who] + '’s idea. ' : '') + next.brings + ' ', seeAll())]);
+      D.add(card, [h('h2', null, 'Level ' + s.fh + ': ' + R.LEVELS[s.fh].name), h('p', null, h('b', { css: 'color:var(--ink)' }, 'Next: '), next.name + (next.who ? ', which is ' + R.NAME[next.who] + '’s idea. ' : '. ') + next.brings + ' ', seeAll())]);
       if (p.on) { D.add(card, [progress(p.on)]); return card; }
       if (p.why === 'friends') {
         D.add(card, [h('div.need', null, Farm.home().map((f) => {
@@ -27454,7 +27508,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     const mine = have.hat ? 'hat' : 'outfit', note = some ? (on ? 'Wearing' : pair ? 'Wear' : 'Wear ' + mine) : made ? n + ' of ' + BOLTS + ' bolts' : 'Not won';
     return h('button.tile.fit.r-' + tier + (pair ? '' : some ? '.is-half' : '.is-none') + (prize ? '.is-prize' : ''), {
       'data-quiet': true, 'data-k': id, pressed: some ? (on ? true : 'no') : undefined,
-      label: name + ', ' + R.TIER[tier] + ', ' + (prize ? 'a matching pair: collect ' + D.words('coins', prize.coins) : some ? (on ? 'wearing ' : 'put on ') + (pair ? 'it' : 'just the ' + mine) + (on ? ' now' : '') + (pair ? '' : ', and it needs its ' + miss + ' before it helps') : note) + (!on && Store.isFresh(id) ? ', just won' : ''),
+      label: name + ', ' + R.TIER[tier] + ', ' + (prize ? 'a matching pair: claim ' + D.words('coins', prize.coins) : some ? (on ? 'wearing ' : 'put on ') + (pair ? 'it' : 'just the ' + mine) + (on ? ' now' : '') + (pair ? '' : ', and it needs its ' + miss + ' before it helps') : note) + (!on && Store.isFresh(id) ? ', just won' : ''),
       go: (ev, b) => {
         if (prize) { collect(prize.key, b); return; }
         if (some) { put(id); return; }
@@ -27462,13 +27516,13 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
         UI.toast(made ? name + ' takes ' + BOLTS + ' bolts of cloth from the Spin Machine, and you’ve got ' + (n || 'none') + '.' : 'Win the ' + name + ' on the Spin Machine.', 2800);
       }
     }, picture(id, 74, 62), h('span.name', null, short(name)),
-    prize ? h('span.prize', null, D.price('coins', prize.coins)) : [made ? h('span.bolts', null, D.bar(n / BOLTS), h('b', null, n + '/' + BOLTS)) : null, some || !made ? h('span.state', null, note) : null],
+    prize ? h('span.prize', null, 'Claim', h('span', null, D.price('coins', prize.coins), '!')) : [made ? h('span.bolts', null, D.bar(n / BOLTS), h('b', null, n + '/' + BOLTS)) : null, some || !made ? h('span.state', null, note) : null],
     !on && Store.isFresh(id) ? h('i.dot') : null);
   }
   function row(tier, prizes) {
     const ids = R.row(who, tier), key = who + ' ' + tier, due = prizes.filter((p) => p.key === key)[0], done = Farm.statue(who) && Store.raw().farm.album[key];
     return [h('div.tier.r-' + tier, null, h('b', null, R.TIER[tier]), h('span.gives', null, '+' + R.pct(R.boost[tier])), h('span.dots', { 'aria-hidden': 'true' }, ids.map((id) => h('i' + (Farm.isPair(id) ? '.is-on' : '')))),
-      due ? h('button.pay.is-honey', { 'data-quiet': true, 'data-k': key, label: 'All three ' + R.TIER[tier] + ' outfits: collect ' + D.words('coins', due.coins) + ' and a statue', go: (ev, b) => collect(key, b) }, 'Collect ', D.price('coins', due.coins))
+      due ? h('button.pay.is-honey', { 'data-quiet': true, 'data-k': key, label: 'All three ' + R.TIER[tier] + ' outfits: claim ' + D.words('coins', due.coins) + ' and a statue', go: (ev, b) => collect(key, b) }, 'Claim ', D.price('coins', due.coins), '!')
         : h('small', null, done ? 'The statue’s up!' : ['All three: ', D.price('coins', R.album.row[tier]), ' and a statue'])),
     h('div.tiles', null, ids.map((id) => cell(id, prizes.filter((p) => p.key === id)[0])))];
   }
@@ -30659,7 +30713,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     if (!st.plays) {
       if (!knows('basket')) {
         if (r.basket) return onFarm(at, step('basket', 'There’s a basket at the foot of the tree. It fills up with blueberries by itself, every hour. Tap it to empty it.', { hot: 'basket' }));
-        return onFarm(at, step('golden', 'Emptying it does something else as well: your next climb is a golden one. For the first ' + Farm.goldenSeconds() + ' seconds of a Golden Start, every blueberry is worth more. The star on the button says there’s one waiting.', { el: $('btn-climb'), got: 'basket' }));
+        return onFarm(at, step('golden', 'Emptying it does something else as well: your next climb is a golden one. For the first ' + Farm.goldenSeconds() + ' seconds of a Golden Start, every blueberry is worth more. The button says when there’s one waiting.', { el: $('btn-climb'), got: 'basket' }));
       }
       if (!knows('missions')) {
         if (at !== 'page missions') return onFarm(at, step('board', 'Before you go up, have a look at the noticeboard.', { hot: 'board' }));
@@ -30825,7 +30879,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
           const f = Farm.home().filter((x) => Farm.better(x))[0] || Farm.home().filter((x) => Farm.others(x).length)[0], id = f && (Farm.better(f) || Farm.others(f).pop()), n = tile(id);
           if (n && !n.classList.contains('is-prize')) return step('try', 'You’ve got the hat and the outfit, so ' + R.NAME[f] + ' can wear this one. Tap it, and it’s on.', { el: n, learns: 'wore', later: 'dressing' });
           if (!n && face(f)) return step('who', R.NAME[f] + ' has got something else to wear. Tap here.', { el: face(f), later: 'dressing' });
-          return step('prize', 'First, collect the prize for matching them.', { el: q('#place-pane .is-prize'), later: 'dressing' });
+          return step('prize', 'First, claim the prize for matching them.', { el: q('#place-pane .is-prize'), later: 'dressing' });
         }
         if (knows('wore')) { Farm.learn('dressing'); return null; }
         return onFarm(at, step('dress', 'Somebody’s got something else to wear! Everybody’s clothes are in the barn. Tap it.', { hot: 'barn', later: 'dressing' }));
@@ -30847,7 +30901,7 @@ button.pan { font: 900 12px/1.2 var(--font-storybook); cursor: pointer; touch-ac
     },
     well: {
       due: () => room('well', 'wells'),
-      at: (at) => building(at, 'well', 'A well makes the patches beside it give more: ' + R.pct(R.wells.gives[1] * 100) + ' to begin with, and more with every level.', 'There’s room for a well now! Tap here.')
+      at: (at) => building(at, 'well', 'A well makes every patch on the farm give more: ' + R.pct(R.wells.gives[1] * 100) + ' to begin with, and more with every level.', 'There’s room for a well now! Tap here.')
     },
     hive: {
       due: () => room('hive', 'hives'),
